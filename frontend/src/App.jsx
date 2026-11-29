@@ -1,37 +1,12 @@
-import { useEffect, useState } from 'react'
-import { api } from './api'
-import Play from './Play'
-import Teacher from './Teacher'
+import KidApp from './kid/KidApp'
+import TeacherApp from './teacher/TeacherApp'
+import Guardian from './Guardian'
+import Verify from './Verify'
 
+// Two separate apps behind two addresses: children use "/", teachers use "/teacher".
+// Neither screen links to the other, so a child can't wander into the teacher view.
 export default function App() {
-  const [tab, setTab] = useState(location.hash === '#teacher' ? 'teacher' : 'play')
-  const [mock, setMock] = useState(false)
-  const [online, setOnline] = useState(true)
-
-  useEffect(() => {
-    api.health().then((h) => setMock(h.mock_mode)).catch(() => setOnline(false))
-  }, [])
-
-  const go = (t) => { setTab(t); location.hash = t === 'teacher' ? 'teacher' : '' }
-
-  return (
-    <div className="app">
-      <header>
-        <div className="brand">
-          <img src="/icon.svg" alt="" width="34" height="34" />
-          <div>
-            <h1>बोली सेतु</h1>
-            <small>Boli Setu · घर की बोली → स्कूल की भाषा</small>
-          </div>
-        </div>
-        <nav>
-          <button className={tab === 'play' ? 'active' : ''} onClick={() => go('play')}>🎮 Play</button>
-          <button className={tab === 'teacher' ? 'active' : ''} onClick={() => go('teacher')}>📊 Teacher</button>
-        </nav>
-      </header>
-      {!online && <div className="error">Backend not reachable — start it with <code>uvicorn app.main:app</code></div>}
-      <main>{tab === 'play' ? <Play mock={mock} /> : <Teacher />}</main>
-      <footer>Speech-to-text by Wispr Flow</footer>
-    </div>
-  )
+  if (location.pathname.startsWith('/verify/')) return <Verify />
+  if (location.pathname.startsWith('/parent/')) return <Guardian />
+  return location.pathname.startsWith('/teacher') ? <TeacherApp /> : <KidApp />
 }

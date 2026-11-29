@@ -5,3 +5,4 @@ rapidfuzz>=3.9
 indic-transliteration>=2.3
 python-dotenv>=1.0
 pytest>=8.0
+truststore>=0.9

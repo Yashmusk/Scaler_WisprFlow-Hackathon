@@ -17,7 +17,7 @@ def _headers() -> dict:
     return {"Authorization": f"Bearer {config.WISPR_API_KEY}", "Content-Type": "application/json"}
 
 
-async def transcribe(audio_b64: str, dictionary: list[str]) -> str:
+async def transcribe(audio_b64: str, dictionary: list[str], language: str = "hi") -> str:
     """Send a base64 16 kHz mono WAV to Wispr and return the transcript text.
 
     `dictionary` is the curriculum-aware word list for this picture (textbook
@@ -26,9 +26,9 @@ async def transcribe(audio_b64: str, dictionary: list[str]) -> str:
     """
     body = {
         "audio": audio_b64,
-        "language": [config.WISPR_LANGUAGE],
+        "language": [language],
         "context": {
-            "app": {"name": "Boli Setu", "type": "other"},
+            "app": {"name": "Bolona", "type": "other"},
             "dictionary_context": dictionary,
         },
     }
@@ -37,7 +37,7 @@ async def transcribe(audio_b64: str, dictionary: list[str]) -> str:
         if r.status_code in (400, 422) and "properties" in r.text:
             # The OpenAPI spec marks the deprecated `properties` field as required while the
             # prose docs say it's optional. If the server insists, send it (ignored when context is present).
-            body["properties"] = {"language": [config.WISPR_LANGUAGE], "dictionary": dictionary}
+            body["properties"] = {"language": [language], "dictionary": dictionary}
             r = await client.post(f"{config.WISPR_BASE_URL}/api", json=body, headers=_headers())
     if r.status_code != 200:
         raise WisprError(f"Wispr {r.status_code}: {r.text[:300]}")

@@ -1,9 +1,9 @@
 {
-  "name": "Boli Setu — बोली सेतु",
-  "short_name": "Boli Setu",
+  "name": "Bolona",
+  "short_name": "Bolona",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fff7ed",
-  "theme_color": "#f97316",
+  "background_color": "#bfe9ff",
+  "theme_color": "#ff9f1c",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

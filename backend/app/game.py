@@ -7,6 +7,7 @@
    └──unknown x2─▶ practice (word revealed)
 
 Stateless on the server: the client sends back `stage`, `tries` and `home_word`.
+Lines come from `lines.get(lang)`, so the same flow runs in every supported language.
 """
 from dataclasses import dataclass
 
@@ -24,44 +25,40 @@ class Reply:
     save_new_word: bool = False
 
 
-def step(item: dict, stage: str, tries: int, heard: str, m: Match, home_word: str | None) -> Reply:
+def step(L: dict[str, str], item: dict, stage: str, tries: int, heard: str, m: Match, home_word: str | None) -> Reply:
     tb = item["textbook"]
 
     if stage == "ask":
         if m.kind == "textbook":
-            return Reply(f"वाह! सही — {tb}! 🎉 और तुम्हारे घर में इसे क्या कहते हैं?", "home_word")
+            return Reply(L["ok_tb"].format(tb=tb), "home_word")
         if m.kind == "dialect":
-            return Reply(f"{m.word}? {item['funny']} मुझे समझाओ ना!", "explain", home_word=m.word)
+            if item.get("funny"):
+                say = f"{m.word}? {item['funny']} मुझे समझाओ ना!"
+            else:
+                say = L["dial_generic"].format(w=m.word)
+            return Reply(say, "explain", home_word=m.word)
         if tries + 1 < MAX_TRIES:
-            return Reply("हम्म... मुझे ठीक से सुनाई नहीं दिया। फिर से बोलो — ये क्या है?", "ask")
-        return Reply(f"कोई बात नहीं! किताब में इसे {tb} कहते हैं। मेरे साथ बोलो — {tb}!", "practice")
+            return Reply(L["confirm"].format(heard=heard) if heard.strip() else L["retry_ask"], "ask")
+        return Reply(L["reveal"].format(tb=tb), "practice")
 
     if stage == "explain":
-        return Reply(
-            f"अच्छा, अब समझा! 😄 तुम्हारे घर में इसे {home_word} कहते हैं — बहुत प्यारा शब्द है! "
-            f"और तुम्हारी किताब में इसे {tb} कहते हैं। बोलो — {tb}!",
-            "practice",
-            home_word=home_word,
-        )
+        return Reply(L["explain"].format(home=home_word or heard, tb=tb), "practice", home_word=home_word)
 
     if stage == "practice":
         if m.kind == "textbook":
-            both = f"{home_word} और {tb}" if home_word else tb
-            return Reply(f"शाबाश! ⭐ अब तुम जानते हो: {both}!", None, outcome="mastered")
+            both = f"{home_word} · {tb}" if home_word else tb
+            return Reply(L["mastered"].format(both=both), None, outcome="mastered")
         if tries + 1 < MAX_TRIES:
-            return Reply(f"लगभग! एक बार और — {tb}!", "practice", home_word=home_word)
-        return Reply(f"कोई बात नहीं, अगले खेल में फिर से {tb} बोलेंगे! 🙌", None, outcome="stumbled")
+            return Reply(L["retry_prac"].format(tb=tb), "practice", home_word=home_word)
+        return Reply(L["stumbled"].format(tb=tb), None, outcome="stumbled")
 
     if stage == "home_word":
         if m.kind == "dialect":
-            return Reply(f"अरे वाह! {m.word} — मैंने नया शब्द सीखा! ⭐", None, outcome="knew_textbook")
+            return Reply(L["hw_dialect"].format(w=m.word), None, outcome="knew_textbook")
         if m.kind == "textbook":
-            return Reply(f"अच्छा, घर में भी {tb}! बढ़िया ⭐", None, outcome="knew_textbook")
-        return Reply(
-            f"“{heard}” — नया शब्द! मैं ये तुम्हारी टीचर को बताऊँगा ✨",
-            None,
-            outcome="knew_textbook",
-            save_new_word=bool(heard.strip()),
-        )
+            return Reply(L["hw_tb"].format(tb=tb), None, outcome="knew_textbook")
+        if tries + 1 < MAX_TRIES and heard.strip():
+            return Reply(L["confirm"].format(heard=heard), "home_word")
+        return Reply(L["hw_new"].format(heard=heard), None, outcome="knew_textbook", save_new_word=bool(heard.strip()))
 
     raise ValueError(f"unknown stage {stage!r}")

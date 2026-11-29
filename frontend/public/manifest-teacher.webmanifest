@@ -1,0 +1,11 @@
+{
+  "name": "Bolona for Teachers",
+  "short_name": "Bolona Teacher",
+  "id": "/teacher",
+  "start_url": "/teacher",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#bfe9ff",
+  "theme_color": "#8b5cf6",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,7 +1,7 @@
 """Match what the child said against the textbook word and known dialect forms.
 
-Wispr may return Devanagari ("छाता") or Roman ("chhata"), with spelling drift.
-Everything is reduced to a rough phonetic Roman key, then fuzzy-matched.
+The speech model may return any Indic script ("छाता", "ছাতা", "છત્રી") or Roman ("chhata"), with spelling
+drift. Everything is reduced to a rough phonetic Roman key, then fuzzy-matched.
 """
 import re
 from dataclasses import dataclass
@@ -10,15 +10,28 @@ from indic_transliteration import sanscript
 from rapidfuzz import fuzz
 
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+# (unicode block, transliteration scheme) for every Indic script we accept.
+SCRIPTS = [
+    (re.compile(r"[ऀ-ॿ]"), sanscript.DEVANAGARI),
+    (re.compile(r"[ঀ-৿]"), sanscript.BENGALI),
+    (re.compile(r"[਀-੿]"), sanscript.GURMUKHI),
+    (re.compile(r"[઀-૿]"), sanscript.GUJARATI),
+    (re.compile(r"[଀-୿]"), sanscript.ORIYA),
+    (re.compile(r"[஀-௿]"), sanscript.TAMIL),
+    (re.compile(r"[ఀ-౿]"), sanscript.TELUGU),
+    (re.compile(r"[ಀ-೿]"), sanscript.KANNADA),
+    (re.compile(r"[ഀ-ൿ]"), sanscript.MALAYALAM),
+]
 MATCH_THRESHOLD = 80
 SAME_WORD_THRESHOLD = 85
 
 
-def phonetic_key(text: str) -> str:
+def phonetic_key(text: str, flap: str = "r") -> str:
     t = text.strip()
-    if DEVANAGARI.search(t):
-        t = sanscript.transliterate(t, sanscript.DEVANAGARI, sanscript.ITRANS)
-        t = t.replace(".D", "r")                     # ड़/ढ़ are usually written "r" in Roman: ladka/larka
+    scheme = next((sch for rx, sch in SCRIPTS if rx.search(t)), None)
+    if scheme:
+        t = sanscript.transliterate(t, scheme, sanscript.ITRANS)
+        t = t.replace(".D", flap)                    # ड़/ढ़ are written "r" or "d" in Roman: larka/ladka, per/ped
         t = t.replace("M", "n").replace(".N", "n")   # anusvara / chandrabindu: meMDhaka -> menDhaka
         t = re.sub(r"(?<=[^aeiouAIUEO\s])a(?=\s|$)", "", t)  # final schwa: subaha -> subah
     t = t.lower()
@@ -37,7 +50,7 @@ class Match:
 
 
 def _candidates(text: str) -> list[str]:
-    tokens = re.findall(r"[\wऀ-ॿ]+", text)
+    tokens = re.findall(r"[\wऀ-෿]+", text)
     cands = list(tokens)
     cands += [" ".join(tokens[i:i + 2]) for i in range(len(tokens) - 1)]
     return cands or [text]
@@ -63,7 +76,7 @@ def match(heard: str, item: dict, extra_variants: dict[str, list[str]] | None = 
         if not ck:
             continue
         for kind, word, dialect in targets:
-            score = fuzz.ratio(ck, phonetic_key(word))
+            score = max(fuzz.ratio(ck, phonetic_key(word, "r")), fuzz.ratio(ck, phonetic_key(word, "d")))
             # Prefer textbook on ties so a correct answer is never marked as dialect.
             if score > best.score or (score == best.score and kind == "textbook"):
                 best = Match(kind, word, dialect, score)

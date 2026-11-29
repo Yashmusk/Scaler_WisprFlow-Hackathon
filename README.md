@@ -1,73 +1,71 @@
-# 🌉 Boli Setu — from ghar ki boli to school ki bhasha
+# 🐯 Bolona — learn school words in your own boli
 
-> Voice-first learning app that helps Bhojpuri, Maithili and Marwari-speaking kids bridge their home dialect to textbook Hindi, by teaching a cartoon friend. Powered by Wispr Flow.
+> A voice-first learning app where the **child teaches a cartoon friend**. Built for children who speak Bhojpuri, Maithili, Marwari and other home dialects (and Gujarati, Bengali, Tamil, Telugu, Marathi and more), who understand the lesson but go silent because they only know the word in their home boli.
 
-Millions of children in the Hindi belt understand their lessons but go silent because they only know the word in their home dialect. Teachers can't tell whether a child doesn't know the **concept** or only doesn't know the **word**.
+**The problem:** teachers can't tell whether a child doesn't know the *concept* or only doesn't know the *word*.
 
-**Boli Setu** flips it: the child becomes the teacher.
+**How Bolona works**
 
-- 🗣️ **Chintu asks, the child answers** in their own dialect. No typing, no reading.
-- 😂 **Chintu misunderstands in a funny way**, so the child explains, which shows they know the concept.
-- 🔁 **Two words, both correct**: "तुम्हारे घर में *छाता*, किताब में *छतरी*." The home word is never called wrong.
-- 📊 **Teacher dashboard** sorts every word into three groups: knows concept + word / **knows concept, missing word** / not yet. It also lists which words to pre-teach before the chapter.
-- 🆕 **New home words** the app didn't know go to the teacher, who can approve them with one tap. From then on they're recognised.
+1. **Chintu calls first.** The child opens the app, picks up Chintu's "call", and Chintu greets them by name, remembering the last session. The child never has to start the conversation.
+2. **The child is the teacher.** Chintu shows a picture and asks what it is. The child answers by voice in their own boli.
+3. **Two words, both correct.** Chintu misunderstands the home word in a funny way, the child explains it, and Chintu says: *"at your home it's छाता, in the book it's छतरी"*. The home word is never wrong.
+4. **Memory, not retraining.** Every answer builds a per-child memory (words learned, home words taught, what's hard, small facts, a rolling summary). The next session continues from it with no break.
+5. **Teacher dashboard** (separate login) puts every word in three groups — knows concept + word / **knows concept, missing word** / not yet — lists words to pre-teach, shows each student, and lets the teacher approve new home words with one tap.
+6. **Family calls.** Children add parents and grandparents. Chintu "phones" them (a free in-app demo call), asks what they call classroom words, and the new words land in the child's **diary** and the teacher's review list.
 
-## How Wispr Flow is used
+## Run it (one command)
 
-Wispr Flow is how Boli Setu hears the child.
-
-```
-child speaks → browser records 16 kHz mono WAV → FastAPI backend
-  → Wispr Flow API  (language: hi, context.dictionary_context: this picture's textbook + dialect words)
-  → transcript → phonetic + fuzzy matcher (Devanagari or Roman) → textbook | dialect | unknown
-  → Chintu's reply (browser Hindi TTS) + saved for the teacher dashboard
-```
-
-- **`dictionary_context`** gets the curriculum words for the current picture (e.g. `छतरी, छाता, छत्ता`), plus any teacher-approved words. This helps Wispr recognise dialect words instead of "correcting" them.
-- The Wispr API key stays on the backend (`backend/app/wispr.py`). `/api/wispr-token` creates short-lived client tokens for the WebSocket streaming path (planned for longer Boli Guru recordings).
-- **Mock mode:** with no `WISPR_API_KEY`, the app runs fully with tap/typed answers, so the UI can be built and demoed before API access is approved.
-
-## Run it
-
-**Backend** (Python 3.11+):
 ```bash
-cd backend
-python -m venv .venv
-.venv/Scripts/activate        # Windows  (macOS/Linux: source .venv/bin/activate)
+docker compose up --build
+# open http://localhost:3000
+```
+
+It starts **without any keys** (practice mode: tap or type answers). To turn voice and the smart Chintu on, copy `.env.example` to `.env` and add a **free** key:
+
+| Key | Where | Used for |
+|---|---|---|
+| `GEMINI_API_KEY` | https://aistudio.google.com/apikey | speech-to-text, Chintu's replies, memory summaries (all Indian languages) |
+| `GROQ_API_KEY` | https://console.groq.com/keys | automatic fallback (Whisper + Llama) |
+| `WISPR_API_KEY` | optional | Wispr Flow transcription, if you have API access |
+
+Providers are tried in order Gemini → Groq → Wispr; if one is rate-limited the next takes over. Free tiers have rate limits, so this is a demo/pilot setup, not for thousands of children.
+
+## Two apps, two addresses
+
+| Who | URL | Notes |
+|---|---|---|
+| Children | `/` | Join with a class code. No link to the teacher side. |
+| Teachers | `/teacher` | Sign-in page exists; **credentials are not enforced yet** (dev stage). Create classes by subject and share the class code. |
+
+Subjects: EVS, Science, Maths, or All. A child can join several classes (one per subject teacher) from **Me → My classes**.
+
+## Languages
+
+Hindi-belt boli (Bhojpuri, Maithili, Marwari, Haryanvi, Awadhi) · Hindi · Bengali · Gujarati · Marathi · Tamil · Telugu · Kannada · Malayalam · Punjabi · Odia · English — lesson words and Chintu's lines are written for these. Assamese, Urdu, Nepali, Konkani, Sanskrit, Sindhi, Santali and Dogri work through the LLM when a key is set.
+
+Chintu speaks with the browser's text-to-speech, so a language needs an installed voice on the device (it falls back to a Hindi voice). The sample dialect words in `backend/data/curriculum.json` are a starting point: teachers and native speakers should verify and extend them.
+
+## Develop without Docker
+
+```bash
+cd backend && python -m venv .venv && .venv/Scripts/activate   # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-cp ../.env.example ../.env    # add WISPR_API_KEY when you have it
 uvicorn app.main:app --reload --port 8000
+
+cd frontend && npm install && npm run dev      # http://localhost:5173, proxies /api to :8000
+pytest backend                                  # 30+ tests, no keys needed
 ```
 
-**Frontend** (Node 20+):
-```bash
-cd frontend
-npm install
-npm run dev                   # http://localhost:5173 (proxies /api to :8000)
-```
+## What's real, what's a demo
 
-For a single-server demo, run `npm run build` in `frontend/`, then open http://localhost:8000. The backend serves the built app.
+- **Real:** voice answers, matching of textbook vs home words across scripts, per-child memory, class codes, teacher dashboard, approval loop.
+- **Simulated:** the family *phone call* runs inside the app. A real call to a basic keypad phone needs a paid telephony provider (Twilio / Exotel IVR); the call logic (`backend/app/routes_guru.py`) is the same a phone webhook would use.
+- **Not yet:** real teacher authentication, parental consent screens (needed under India's DPDP Act before a real pilot with children), offline mode, weekly parent updates.
 
-**Tests:** `cd backend && python -m pytest -q`
-
-## Project layout
+## Layout
 
 ```
-backend/
-  app/main.py        API: /turn, /dashboard, /new-words, /wispr-token
-  app/wispr.py       Wispr Flow client (REST transcription + client tokens)
-  app/matcher.py     Devanagari/Roman phonetic key + fuzzy match → textbook | dialect | unknown
-  app/game.py        Chintu's conversation: ask → explain → practice (→ home_word)
-  data/curriculum.json  chapter words with dialect variants
-frontend/
-  src/recorder.js    mic → 16 kHz WAV (base64) for Wispr
-  src/Play.jsx       child screen (avatar pick, picture, Chintu, mic)
-  src/Teacher.jsx    class dashboard + new-word review
+backend/app/   FastAPI: routes_kid, routes_teacher, routes_guru, game (Chintu's flow), memory, ai (Gemini/Groq/Wispr), matcher
+backend/data/  curriculum.json (14 words, 3 subjects, 10+ languages)
+frontend/src/  kid/ (play, diary, family, call), teacher/, Chintu.jsx (mascot), index.css (animations)
 ```
-
-## Notes
-
-- The dialect words in `curriculum.json` are sample data. Have teachers or native speakers verify and extend them.
-- Children's voice data: use anonymous IDs (the app uses avatar IDs, not names), and get parental consent before a real pilot (DPDP Act 2023).
-
-**Stack:** FastAPI · React (Vite) PWA · Wispr Flow API · SQLite
