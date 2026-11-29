@@ -1,0 +1,134 @@
+{
+  "_note": "Sample words for the demo. Dialect forms are starting points - have teachers/native speakers verify and extend them (the teacher dashboard can approve new ones).",
+  "chapters": [
+    {
+      "id": "evs-3-1",
+      "title": "पर्यावरण — कक्षा 3: हमारे आस-पास",
+      "items": [
+        {
+          "id": "chhatri",
+          "emoji": "☂️",
+          "textbook": "छतरी",
+          "meaning": "umbrella",
+          "dialects": {
+            "bhojpuri": [
+              "छाता"
+            ],
+            "maithili": [
+              "छत्ता",
+              "छाता"
+            ],
+            "marwari": [
+              "छत्री"
+            ]
+          },
+          "funny": "छत? घर की छत? 🏠 तुम छत को हाथ में पकड़ कर घूमते हो?!",
+          "concept_q": "बारिश में इसका क्या करते हैं?"
+        },
+        {
+          "id": "ladka",
+          "emoji": "👦",
+          "textbook": "लड़का",
+          "meaning": "boy",
+          "dialects": {
+            "bhojpuri": [
+              "लइका"
+            ],
+            "maithili": [
+              "छौड़ा"
+            ],
+            "marwari": [
+              "छोरो",
+              "छोरा"
+            ]
+          },
+          "funny": "ओह, ये कोई खिलौना है क्या? 🧸",
+          "concept_q": "ये कौन है — तुम्हारे जैसा कौन?"
+        },
+        {
+          "id": "subah",
+          "emoji": "🌅",
+          "textbook": "सुबह",
+          "meaning": "morning",
+          "dialects": {
+            "bhojpuri": [
+              "बिहान",
+              "भोर"
+            ],
+            "maithili": [
+              "भोर"
+            ],
+            "marwari": [
+              "दिनूगे",
+              "सवेरे"
+            ]
+          },
+          "funny": "अरे, ये तो किसी जादू का मंत्र लगता है! ✨",
+          "concept_q": "सूरज कब निकलता है?"
+        },
+        {
+          "id": "mendhak",
+          "emoji": "🐸",
+          "textbook": "मेंढक",
+          "meaning": "frog",
+          "dialects": {
+            "bhojpuri": [
+              "बेंग"
+            ],
+            "maithili": [
+              "बेंग"
+            ],
+            "marwari": [
+              "डेडको",
+              "मेंडको"
+            ]
+          },
+          "funny": "बैंक? ये पैसे रखता है क्या? 💰",
+          "concept_q": "ये कहाँ रहता है और कैसे चलता है?"
+        },
+        {
+          "id": "billi",
+          "emoji": "🐱",
+          "textbook": "बिल्ली",
+          "meaning": "cat",
+          "dialects": {
+            "bhojpuri": [
+              "बिलार",
+              "बिलाई"
+            ],
+            "maithili": [
+              "बिलाड़ि",
+              "बिलाइ"
+            ],
+            "marwari": [
+              "मिनकी",
+              "मिन्नी"
+            ]
+          },
+          "funny": "ये कोई मिठाई का नाम है क्या? 🍬",
+          "concept_q": "ये क्या खाती है?"
+        },
+        {
+          "id": "roti",
+          "emoji": "🫓",
+          "textbook": "रोटी",
+          "meaning": "flatbread",
+          "dialects": {
+            "bhojpuri": [
+              "रोटी"
+            ],
+            "maithili": [
+              "सोहारी"
+            ],
+            "marwari": [
+              "फलको",
+              "फुलको"
+            ]
+          },
+          "funny": "ये कोई नई गाड़ी का नाम है क्या? 🚗",
+          "concept_q": "इसे किस चीज़ से बनाते हैं?"
+        }
+      ]
+    }
+  ]
+}

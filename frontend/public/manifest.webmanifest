@@ -1,0 +1,9 @@
+{
+  "name": "Boli Setu — बोली सेतु",
+  "short_name": "Boli Setu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff7ed",
+  "theme_color": "#f97316",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
