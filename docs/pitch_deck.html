@@ -140,6 +140,16 @@ body { font-size: 21px; }
 .p13 .card li { font-size: 23px; margin: 8px 0; } .p13 .card h3 { font-size: 28px; }
 .linkbox b, .linkbox small { color: #fff !important; }
 .last .body { bottom: 64px; }
+
+.shots { display: flex; align-items: flex-start; justify-content: space-between; }
+.shot { flex: none; position: relative; }
+.shot .frame { border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 8px 0 rgba(45,31,78,.14); }
+.shot .frame.wide { border-radius: 14px; border-width: 5px; }
+.shot img { display: block; width: 100%; }
+.shot .no { position: absolute; left: -12px; top: -12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+.shot h5 { font-size: 19px; font-weight: 700; margin: 12px 0 2px; line-height: 1.15; }
+.shot p { font-size: 16.5px; color: #3f3760; line-height: 1.3; }
+.shots .go { flex: none; align-self: flex-start; width: 30px; text-align: center; font-size: 38px; font-weight: 900; color: var(--purple); line-height: 1; }
 </style>
 </head>
 <body>
@@ -351,6 +361,24 @@ body { font-size: 21px; }
   <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>7</span></div>
 </section>
 
+<!-- 8. STUDENT JOURNEY (real screenshots) -->
+<section class="page">
+  <div class="bubble b1"></div><div class="bubble b2"></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Workflow</b> · student journey</div></div>
+  <div class="head"><h2>Student journey, from the real app</h2><p>Screenshots from the live prototype on an Android phone.</p></div>
+  <div class="body"><div class="shots" style="padding-top:8px"><div class="shot" style="width:164px"><div class="no" style="background:#ff9a1f">1</div><div class="frame"><img src="screens/s1.jpg" alt=""></div><h5>Chintu calls first</h5><p>Greets Vanshika by name and opens with a picture, remembering her visits.</p></div><div class="go" style="margin-top:150px">➜</div><div class="shot" style="width:164px"><div class="no" style="background:#7c4dff">2</div><div class="frame"><img src="screens/s2.jpg" alt=""></div><h5>Talks and teaches</h5><p>She answers in Hindi. Chintu adds a fun fact and says her home word is right.</p></div><div class="go" style="margin-top:150px">➜</div><div class="shot" style="width:164px"><div class="no" style="background:#12b5a4">3</div><div class="frame"><img src="screens/s3.jpg" alt=""></div><h5>Teacher’s concept first</h5><p>Homework comes first. Chintu opens “Reproduction”, no random cards.</p></div><div class="go" style="margin-top:150px">➜</div><div class="shot" style="width:164px"><div class="no" style="background:#ff5d8f">4</div><div class="frame"><img src="screens/s4.jpg" alt=""></div><h5>Then the games</h5><p>Eight games with points. The child plays what the teacher picked.</p></div><div class="go" style="margin-top:150px">➜</div><div class="shot" style="width:164px"><div class="no" style="background:#e6a800">5</div><div class="frame"><img src="screens/s5.jpg" alt=""></div><h5>Sticker in the diary</h5><p>Every learned word becomes a sticker in Chintu’s diary.</p></div></div></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>8</span></div>
+</section>
+
+<!-- 9. MEMORY + ALERTS (real screenshots) -->
+<section class="page">
+  <div class="bubble b1"></div><div class="bubble b2"></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Workflow</b> · memory and safety</div></div>
+  <div class="head"><h2>Memory, and who is told when a child is worried</h2><p>The same child, seen by the teacher and by the parent.</p></div>
+  <div class="body"><div class="shots" style="justify-content:flex-start; gap:22px"><div class="shot" style="width:166px"><div class="no" style="background:#ff9a1f">1</div><div class="frame"><img src="screens/s6.jpg" alt=""></div><h5>Chintu’s memory</h5><p>Visits, mastered words and a short summary. Child or parent can delete it.</p></div><div class="go" style="margin-top:150px">➜</div><div class="shot" style="width:166px"><div class="no" style="background:#7c4dff">2</div><div class="frame"><img src="screens/s7.jpg" alt=""></div><h5>Teacher alert</h5><p>The teacher sees the worrying words and that the family was told.</p></div><div class="go" style="margin-top:150px">➜</div><div class="shot" style="width:520px; margin-left:8px"><div class="no" style="background:#ff5d8f">3</div><div class="frame wide"><img src="screens/s8.jpg" alt=""></div><h5>Parent page, private link</h5><p>“Please check on Vanshika”, the child’s words, and one-tap Childline 1098 and Tele-MANAS 14416 buttons. Gentle advice, no blame.</p></div></div></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>9</span></div>
+</section>
+
 <!-- 8. FEATURES CHILD -->
 <section class="page roomy">
   <div class="bubble b1"></div><div class="bubble b2"></div>
@@ -369,7 +397,7 @@ body { font-size: 21px; }
       <div class="card t-pink"><h3>🔥 Streaks and revision</h3><p>Daily streak, goals, and spaced revision of older words.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>8</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>10</span></div>
 </section>
 
 <!-- 9. FEATURES TEACHER / FAMILY -->
@@ -405,7 +433,7 @@ body { font-size: 21px; }
       <div class="card t-pink"><h3>🌐 Two separate pages</h3><p>Students open the main link. Teachers open <b>/teacher</b>. No switching, no confusion.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>9</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>11</span></div>
 </section>
 
 <!-- 10. USP -->
@@ -424,7 +452,7 @@ body { font-size: 21px; }
     </div>
     <div class="note" style="margin-top:16px">Free to run: AI keys are optional, and with no keys the app still opens and works in a scripted mode.</div>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>10</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>12</span></div>
 </section>
 
 <!-- 11. VOICE / WISPR -->
@@ -461,7 +489,7 @@ body { font-size: 21px; }
       </div>
     </div>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>11</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>13</span></div>
 </section>
 
 <!-- 12. SAFETY: EMERGENCY FLOW -->
@@ -509,7 +537,7 @@ body { font-size: 21px; }
       <text x="0" y="446" font-size="17" font-weight="700" fill="#5d557a">Parents can pause chat or delete memory.</text>
     </svg>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>12</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>14</span></div>
 </section>
 
 <!-- 13. MARKET -->
@@ -536,7 +564,7 @@ body { font-size: 21px; }
     </div>
     <p class="src" style="margin-top:10px">Sources: UDISE+ 2023-24; NEP 2020; Census 2011 language tables (to be used for sizing).</p>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>13</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>15</span></div>
 </section>
 
 <!-- 14. BUSINESS -->
@@ -555,7 +583,7 @@ body { font-size: 21px; }
       <div class="card t-yellow"><h3>Pricing, honestly</h3><p>No price is set yet. We will set it from pilot data: cost per active child and what a state or CSR budget per school can support. No revenue or user numbers are claimed today.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>14</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>16</span></div>
 </section>
 
 <!-- 15. SCOPE + LAUNCH -->
@@ -592,7 +620,7 @@ body { font-size: 21px; }
     </div>
     <div class="note" style="margin-top:14px">Runs on free tiers today (Groq, Gemini, free neural voices); every part has a fallback. Teachers join with a class code, families with a WhatsApp link.</div>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>15</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>17</span></div>
 </section>
 
 <!-- 16. TECH STACK -->
@@ -617,7 +645,7 @@ body { font-size: 21px; }
       <div class="card t-teal"><h3>✅ Tested</h3><p>115 automated tests. Starts with no keys and shows its main screen.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>16</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>18</span></div>
 </section>
 
 <!-- 17. SUMMARY + LINKS -->
@@ -643,7 +671,7 @@ body { font-size: 21px; }
     </div>
     <p style="font-size:17px; margin-top:12px; color:var(--soft)"><b style="color:var(--ink)">Code:</b> github.com/Yashmusk/Scaler_WisprFlow-Hackathon &nbsp;·&nbsp; <b style="color:var(--ink)">Run:</b> docker compose up, then open localhost:3000 &nbsp;·&nbsp; <b style="color:var(--ink)">Demo class:</b> BOL-DEMO</p>
   </div>
-  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>17</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>19</span></div>
 </section>
 
 </body>
