@@ -50,6 +50,7 @@ function Welcome({ langs, ui, t, onChangeLang, onJoined }) {
   const [classLang, setClassLang] = useState('')
   const [consent, setConsent] = useState(false)
   const [roster, setRoster] = useState(null)
+  const [demoOk, setDemoOk] = useState(false)
   const [notice] = useState(() => { const n = sessionStorage.getItem('bolona.notice'); sessionStorage.removeItem('bolona.notice'); return n })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -87,7 +88,10 @@ function Welcome({ langs, ui, t, onChangeLang, onJoined }) {
 
   async function demo() {
     setBusy(true); setError('')
-    try { const d = await api.demoSeed(); setCode(d.code) } catch (err) { setError(err.message) } finally { setBusy(false) }
+    try {
+      const d = await api.demoSeed(); setCode(d.code); setDemoOk(true)
+      setTimeout(() => { const el = document.getElementById('name'); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); el?.focus() }, 150)
+    } catch (err) { setError(err.message) } finally { setBusy(false) }
   }
 
   return (
@@ -113,6 +117,7 @@ function Welcome({ langs, ui, t, onChangeLang, onJoined }) {
       )}
       {!code.trim() && <p className="fine">{t('noCode')}</p>}
       <button type="button" className="chip demo-chip" disabled={busy} onClick={demo}>👀 {t('demo')}</button>
+      {demoOk && <p className="fine" role="status">✅ {code} — {t('newHere')}</p>}
 
       <label htmlFor="name">{t('yourName')}</label>
       <input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('namePh')} maxLength={40} required />
