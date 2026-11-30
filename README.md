@@ -91,3 +91,7 @@ backend/data/  curriculum.json (44 words, 3 subjects, 10 languages)
 frontend/src/  kid/ (talk, diary, family, settings), games/, teacher/, Chintu.jsx (mascot), index.css
 docs/          pitch deck (PDF + source) and the 3-minute demo script
 ```
+
+
+## Keeping data on free hosting (optional)
+Render's free disk is wiped on every deploy. Set `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` (free Supabase project, private Storage bucket named `bolona`) and Bolona restores its database on start and saves a snapshot a few seconds after every change and on shutdown. Without them nothing changes; local Docker keeps data in a volume. One server only (a snapshot, not a shared database).

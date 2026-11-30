@@ -3,7 +3,7 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import config
+from . import backup, config
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS teachers (
@@ -197,6 +197,8 @@ def connect():
     try:
         yield conn
         conn.commit()
+        if conn.total_changes:
+            backup.touch()
     finally:
         conn.close()
 

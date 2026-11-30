@@ -33,6 +33,9 @@ WISPR_BASE_URL = _env("WISPR_BASE_URL", "https://platform-api.wisprflow.ai/api/v
 # Optional: a webhook (Telegram/Discord/Slack/Make) that also gets safety alerts instantly.
 ALERT_WEBHOOK_URL = _env("ALERT_WEBHOOK_URL")
 
+SUPABASE_URL = _env("SUPABASE_URL", "")
+SUPABASE_SERVICE_KEY = _env("SUPABASE_SERVICE_KEY", "")
+SUPABASE_BUCKET = _env("SUPABASE_BUCKET", "bolona")
 DB_PATH = _env("DB_PATH", str(ROOT / "backend" / "bolona.db"))
 CURRICULUM_PATH = ROOT / "backend" / "data" / "curriculum.json"
 # Built frontend; in Docker it is copied next to the backend.

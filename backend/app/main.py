@@ -4,7 +4,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import config, core, db, wispr
+from . import backup, config, core, db, wispr
 from .routes_chat import router as chat_router
 from .routes_extras import router as extras_router
 from .routes_games import router as games_router
@@ -18,9 +18,16 @@ from .routes_tts import router as tts_router
 from .routes_verify import router as verify_router
 
 app = FastAPI(title="Bolona API")
+@app.on_event("shutdown")
+def _save_on_exit():
+    backup.save()
+
+
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
+backup.restore()   # free hosts wipe the disk on every deploy: bring the saved database back first
 db.init()
+backup.start()
 core.load_custom()
 app.include_router(kid_router)
 app.include_router(teacher_router)
