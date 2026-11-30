@@ -33,6 +33,10 @@ WISPR_BASE_URL = _env("WISPR_BASE_URL", "https://platform-api.wisprflow.ai/api/v
 # Optional: a webhook (Telegram/Discord/Slack/Make) that also gets safety alerts instantly.
 ALERT_WEBHOOK_URL = _env("ALERT_WEBHOOK_URL")
 
+ELEVENLABS_API_KEY = _env("ELEVENLABS_API_KEY", "")
+ELEVENLABS_VOICE_EN = _env("ELEVENLABS_VOICE_EN", "4iqKdEXMW8NRF8USiS3Q")
+ELEVENLABS_VOICE_HI = _env("ELEVENLABS_VOICE_HI", "e3FEEanj39p8QCSMe8iV")
+ELEVENLABS_MODEL = _env("ELEVENLABS_MODEL", "eleven_flash_v2_5")
 SUPABASE_URL = _env("SUPABASE_URL", "")
 SUPABASE_SERVICE_KEY = _env("SUPABASE_SERVICE_KEY", "")
 SUPABASE_BUCKET = _env("SUPABASE_BUCKET", "bolona")

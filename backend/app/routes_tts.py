@@ -3,8 +3,11 @@ unavailable the endpoint answers 503 and the app falls back to the device's own 
 import asyncio
 import re
 
+import httpx
 from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel, Field
+
+from . import config
 
 router = APIRouter(prefix="/api", tags=["tts"])
 
@@ -37,8 +40,43 @@ def voice_for(lang: str, style: str) -> str:
     return pair[1] if style == "man" else pair[0]
 
 
+_eleven_cache: dict[str, bytes] = {}   # same line twice costs no credits
+_eleven_down_until = 0.0
+
+
+async def eleven(text: str, lang: str) -> bytes | None:
+    """Optional premium voice (ElevenLabs, English and Hindi only). None means: use the free voice instead."""
+    global _eleven_down_until
+    import time
+    code = lang.split("-")[0]
+    voice = {"en": config.ELEVENLABS_VOICE_EN, "hi": config.ELEVENLABS_VOICE_HI}.get(code)
+    if not config.ELEVENLABS_API_KEY or not voice or time.time() < _eleven_down_until:
+        return None
+    key = f"{voice}|{text}"
+    if key in _eleven_cache:
+        return _eleven_cache[key]
+    try:
+        async with httpx.AsyncClient(timeout=15) as c:
+            r = await c.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}", params={"output_format": "mp3_44100_64"},
+                             headers={"xi-api-key": config.ELEVENLABS_API_KEY},
+                             json={"text": text, "model_id": config.ELEVENLABS_MODEL})
+        if r.status_code == 200 and r.content:
+            if len(_eleven_cache) > 200:
+                _eleven_cache.pop(next(iter(_eleven_cache)))
+            _eleven_cache[key] = r.content
+            return r.content
+        _eleven_down_until = time.time() + 300   # quota used up, voice not allowed on this plan, bad key: pause 5 minutes
+    except Exception:  # noqa: BLE001
+        _eleven_down_until = time.time() + 60
+    return None
+
+
 @router.post("/tts")
 async def tts(body: Say):
+    if body.style == "cub":
+        premium = await eleven(_EMOJI.sub(" ", body.text).strip(), body.lang)
+        if premium:
+            return Response(premium, media_type="audio/mpeg", headers={"Cache-Control": "public, max-age=86400"})
     try:
         import edge_tts
     except ImportError:
