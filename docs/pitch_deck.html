@@ -185,7 +185,7 @@ body { font-size: 21px; }
   <div style="position:absolute; left:64px; top:100px; width:720px">
     <h1><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></h1>
     <div style="font-size:32px; font-weight:800; margin-top:10px; line-height:1.2">Say it in your own boli.<br>Learn the school word. Both are right.</div>
-    <div style="font-size:21px; color:var(--soft); margin-top:12px; max-width:690px">Meet <b style="color:var(--ink)">Chintu, an AI tiger-cub friend</b> that listens to children in their home dialect, and a teacher dashboard that shows who lacks the concept and who only lacks the word.</div>
+    <div style="font-size:21px; color:var(--soft); margin-top:12px; max-width:690px">Meet <b style="color:var(--ink)">Chintu, an AI tiger-cub friend</b> that listens to children in their home dialect, and a teacher dashboard that shows who lacks the concept and who only lacks the word. Voice-first, with Wispr Flow dictation for teachers and students.</div>
   </div>
   <div style="position:absolute; right:70px; top:96px; width:380px; text-align:center">
     <svg style="width:330px;height:330px"><use href="#tiger"/></svg>
@@ -341,7 +341,7 @@ body { font-size: 21px; }
   <div class="head"><h2>Workflow: from the teacher’s idea to the child’s stars</h2><p>A teacher adds a concept, and Chintu explains it first. No random picture cards.</p></div>
   <div class="body">
     <div class="flow">
-      <div class="step"><div class="n">1</div><h4>Teacher assigns</h4><p>Picks <b>Concept</b> (e.g. Transpiration) or <b>Keywords</b>, and the games to play.</p></div>
+      <div class="step"><div class="n">1</div><h4>Teacher assigns</h4><p>Speaks or types a <b>Concept</b> (e.g. Transpiration) or <b>Keywords</b>, and picks the games. Wispr Flow helps.</p></div>
       <div class="arrow">➜</div>
       <div class="step"><div class="n">2</div><h4>Chintu explains</h4><p>Tiny steps, everyday examples, one question each. Homework comes first.</p></div>
       <div class="arrow">➜</div>
@@ -414,6 +414,7 @@ body { font-size: 21px; }
           <li><b>Needs-support</b> and quiet-achiever insights.</li>
           <li><b>AI review flags:</b> a cat called an umbrella.</li>
           <li><b>Homework</b> with stars and a note that pops up.</li>
+          <li>Dictate homework and notes with <b>Wispr Flow</b>.</li>
           <li>Class code to share, and a CSV report.</li>
         </ul>
       </div>
@@ -445,7 +446,7 @@ body { font-size: 21px; }
     <div class="grid g3">
       <div class="card t-purple"><h3>1. Concept vs word</h3><p>The dashboard splits “knows the idea, missing the word” from “needs teaching”.</p></div>
       <div class="card t-orange"><h3>2. Home boli is the bridge</h3><p>Never marked wrong. Saved next to the school word: “both are right”.</p></div>
-      <div class="card t-teal"><h3>3. Voice-first</h3><p>Built for children who cannot type. Speak, tap or type; Chintu answers aloud.</p></div>
+      <div class="card t-teal"><h3>3. Voice-first</h3><p>Built for children who cannot type. Chintu listens, and Wispr Flow dictation covers every other text box.</p></div>
       <div class="card t-pink"><h3>4. Personal memory</h3><p>Every call continues where the last stopped, shaped by the teacher’s words.</p></div>
       <div class="card t-yellow"><h3>5. Families in the loop</h3><p>Elders add dialect words, parents get alerts, teachers verify.</p></div>
       <div class="card t-purple"><h3>6. Safe by design</h3><p>Server-side checks, caring fixed replies, parent controls.</p></div>
@@ -458,36 +459,36 @@ body { font-size: 21px; }
 <!-- 11. VOICE / WISPR -->
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Voice</b></div></div>
-  <div class="head"><h2>How voice is used, and where Wispr Flow fits</h2><p>Voice is the main input for children. Typing and dictation are backups.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Voice</b> · Wispr Flow</div></div>
+  <div class="head"><h2>Wispr Flow: speak instead of type, everywhere</h2><p>Chintu listens to the child’s voice. Wispr Flow dictation covers every other text box.</p></div>
   <div class="body">
     <div class="flow">
-      <div class="step"><div class="n">🎤</div><h4>Child speaks</h4><p>Browser recording</p></div>
+      <div class="step"><div class="n">1</div><h4>Tap any text box</h4><p>Chat, homework, concept, notes</p></div>
       <div class="arrow">➜</div>
-      <div class="step"><div class="n">📝</div><h4>Speech to text</h4><p>Groq Whisper → Gemini → browser mic</p></div>
+      <div class="step"><div class="n">2</div><h4>Press your Flow key</h4><p>A one-time popup shows how</p></div>
       <div class="arrow">➜</div>
-      <div class="step"><div class="n">🧠</div><h4>Chintu thinks</h4><p>Memory, safety, teacher’s plan</p></div>
+      <div class="step"><div class="n">3</div><h4>Speak in your boli</h4><p>Hindi, Hinglish, many languages</p></div>
       <div class="arrow">➜</div>
-      <div class="step"><div class="n">🔊</div><h4>Chintu speaks</h4><p>Neural voice → device voice</p></div>
+      <div class="step"><div class="n">4</div><h4>Text appears</h4><p>Chintu answers, in the same script</p></div>
     </div>
-    <div class="grid g2" style="margin-top:18px">
-      <div class="card t-orange">
-        <h3>Child voice: the main task</h3>
-        <ul>
-          <li>Tap the mic, speak in your boli.</li>
-          <li>Audio is not stored; we keep the text.</li>
-          <li>Works with no key on the browser mic.</li>
-        </ul>
-      </div>
+    <div class="grid g2" style="margin-top:16px">
       <div class="card t-purple">
-        <h3>Wispr Flow: dictation in every box</h3>
+        <h3>🎙️ Wispr Flow in Bolona</h3>
         <ul>
-          <li>A one-time popup teaches students and teachers to speak instead of type.</li>
-          <li>Teachers dictate homework and notes.</li>
-          <li>No Wispr API key is issued for this hackathon, so Bolona does not depend on it.</li>
+          <li>Students speak to the chat box instead of typing.</li>
+          <li>Teachers dictate a whole concept explanation or homework in seconds.</li>
+          <li>Notes to students, class names and word lists work the same way.</li>
+        </ul>
+      </div>
+      <div class="card t-orange">
+        <h3>🎤 Chintu’s own voice path</h3>
+        <ul>
+          <li>The child taps the mic; speech is turned into text (Groq Whisper, then Gemini, then the browser mic).</li>
+          <li>Audio is not stored; we keep the text.</li>
         </ul>
       </div>
     </div>
+    <div class="note" style="margin-top:14px">Wispr Flow works with no setup on our side. No Wispr API key was issued for this hackathon, so Bolona does not depend on one; if a key is set, server speech tries Wispr first.</div>
   </div>
   <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>13</span></div>
 </section>
@@ -641,7 +642,7 @@ body { font-size: 21px; }
     </div>
     <div class="grid g3" style="margin-top:16px">
       <div class="card t-orange"><h3>🛡️ Safety layer</h3><p>Rule-based checks before and after the AI, fixed crisis replies, parent alerts.</p></div>
-      <div class="card t-purple"><h3>🔌 Optional extras</h3><p>Wispr Flow dictation, ElevenLabs voices, alert webhook. Never required.</p></div>
+      <div class="card t-purple"><h3>🎙️ Wispr Flow</h3><p>Dictation in every text box for students and teachers. Optional API key support.</p></div>
       <div class="card t-teal"><h3>✅ Tested</h3><p>115 automated tests. Starts with no keys and shows its main screen.</p></div>
     </div>
   </div>
