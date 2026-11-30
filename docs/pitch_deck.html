@@ -7,12 +7,12 @@
 @page { size: 1280px 720px; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --ink: #2d1f4e; --soft: #6b6385; --line: #e9e1f7; --cream: #fff7e8; --sky: #e4f4ff;
-  --orange: #ff9a1f; --orange-d: #e07b00; --purple: #7c4dff; --purple-l: #efe9ff; --teal: #12b5a4; --teal-l: #dcf7f3;
-  --pink: #ff5d8f; --pink-l: #ffe6ee; --yellow: #ffcf4a; --yellow-l: #fff3c9; --green: #2bb673; --red: #e5484d;
+  --ink: #2d1f4e; --soft: #5d557a; --line: #e4daf6; --purple: #7c4dff; --purple-l: #efe9ff; --orange: #ff9a1f;
+  --teal: #12b5a4; --teal-l: #dcf7f3; --pink: #ff5d8f; --pink-l: #ffe6ee; --yellow: #ffcf4a; --yellow-l: #fff3c9; --red: #e5484d; --red-l: #ffe9ea;
 }
 html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif; color: var(--ink); font-size: 17px; line-height: 1.38; }
+body { font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif; color: var(--ink); font-size: 19px; line-height: 1.36; }
+a { color: inherit; text-decoration: none; }
 
 .page { width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always; break-after: page;
   background: linear-gradient(180deg, #fffdf8 0%, #fff7ea 100%); }
@@ -21,73 +21,83 @@ body { font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif; color: var(--
 .b1 { width: 260px; height: 260px; background: #e4f4ff; right: -80px; top: -90px; }
 .b2 { width: 180px; height: 180px; background: #fff0c2; left: -60px; bottom: -70px; }
 
-/* header + footer chrome */
-.top { position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
-.logo { font-weight: 900; font-size: 27px; letter-spacing: -.5px; display: flex; align-items: center; gap: 8px; }
-.logo span:nth-child(1) { color: var(--pink); } .logo span:nth-child(2) { color: var(--orange); } .logo span:nth-child(3) { color: var(--teal); }
-.logo span:nth-child(4) { color: var(--purple); } .logo span:nth-child(5) { color: var(--pink); } .logo span:nth-child(6) { color: var(--orange); }
-.event { font-size: 13px; color: var(--soft); text-align: right; }
-.event b { color: var(--ink); }
-.foot { position: absolute; left: 48px; right: 48px; bottom: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--soft); }
-.pill { background: var(--ink); color: #fff; border-radius: 999px; padding: 6px 16px; font-weight: 700; font-size: 13px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; }
+.logo { font-weight: 900; font-size: 28px; letter-spacing: -.5px; display: flex; gap: 7px; }
+.logo span:nth-child(1), .logo span:nth-child(5) { color: var(--pink); } .logo span:nth-child(2), .logo span:nth-child(6) { color: var(--orange); }
+.logo span:nth-child(3) { color: var(--teal); } .logo span:nth-child(4) { color: var(--purple); }
+.event { font-size: 15px; color: var(--soft); text-align: right; } .event b { color: var(--ink); }
+.foot { position: absolute; left: 48px; right: 48px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--soft); }
+.pill { background: var(--ink); color: #fff; border-radius: 999px; padding: 5px 16px; font-weight: 700; font-size: 14px; }
 
-.head { position: absolute; left: 48px; top: 82px; right: 48px; padding-left: 20px; border-left: 8px solid var(--orange); border-radius: 3px; }
-.head h2 { font-size: 38px; line-height: 1.1; font-weight: 800; letter-spacing: -.5px; }
-.head p { font-size: 18px; color: var(--soft); margin-top: 4px; }
-.body { position: absolute; left: 48px; right: 48px; top: 182px; bottom: 56px; }
+.head { position: absolute; left: 48px; top: 70px; right: 48px; padding-left: 20px; border-left: 8px solid var(--orange); border-radius: 3px; }
+.head h2 { font-size: 40px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px; }
+.head p { font-size: 20px; color: var(--soft); margin-top: 3px; }
+.body { position: absolute; left: 48px; right: 48px; top: 166px; bottom: 54px; }
 
-/* generic bits */
-.card { background: #fff; border: 2px solid var(--line); border-radius: 20px; padding: 18px 20px; box-shadow: 0 5px 0 rgba(124,77,255,.08); }
-.card h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
-.card p, .card li { font-size: 15.5px; color: #463d63; }
-.card ul { padding-left: 18px; } .card li { margin: 3px 0; }
-.t-orange { border-top: 8px solid var(--orange); } .t-purple { border-top: 8px solid var(--purple); } .t-teal { border-top: 8px solid var(--teal); } .t-pink { border-top: 8px solid var(--pink); } .t-yellow { border-top: 8px solid var(--yellow); }
+.card { background: #fff; border: 2px solid var(--line); border-radius: 20px; padding: 16px 20px; box-shadow: 0 5px 0 rgba(124,77,255,.08); }
+.card h3 { font-size: 23px; font-weight: 800; margin-bottom: 6px; line-height: 1.15; }
+.card p, .card li { font-size: 18px; color: #3f3760; }
+.card ul { padding-left: 22px; } .card li { margin: 4px 0; }
+.t-orange { border-top: 8px solid var(--orange); } .t-purple { border-top: 8px solid var(--purple); } .t-teal { border-top: 8px solid var(--teal); } .t-pink { border-top: 8px solid var(--pink); } .t-yellow { border-top: 8px solid var(--yellow); } .t-red { border-top: 8px solid var(--red); }
 .grid { display: grid; gap: 16px; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
-.tag { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 11px; letter-spacing: .3px; }
-.tag.o { background: var(--yellow-l); color: #8a5a00; } .tag.p { background: var(--purple-l); color: var(--purple); } .tag.t { background: var(--teal-l); color: #0b7d71; } .tag.k { background: var(--pink-l); color: #c0285c; }
-.quote { font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.25; }
-.quote em { color: var(--purple); font-style: normal; }
-.stat { display: flex; align-items: center; gap: 16px; background: #fff; border: 2px solid var(--line); border-left: 8px solid var(--orange); border-radius: 16px; padding: 12px 16px; }
-.stat b { font-size: 36px; font-weight: 900; color: var(--ink); min-width: 140px; letter-spacing: -1px; }
-.stat span { font-size: 14.5px; color: #463d63; }
-.src { font-size: 12px; color: var(--soft); }
-.note { background: var(--yellow-l); border-radius: 14px; padding: 10px 16px; font-size: 14.5px; font-weight: 600; color: #6b4a00; }
+.tag { display: inline-block; font-size: 14px; font-weight: 800; border-radius: 999px; padding: 3px 12px; letter-spacing: .3px; }
+.tag.o { background: var(--yellow-l); color: #8a5a00; } .tag.p { background: var(--purple-l); color: var(--purple); }
+.quote { font-size: 25px; font-weight: 800; line-height: 1.25; } .quote em { color: var(--purple); font-style: normal; }
+.stat { display: flex; align-items: center; gap: 14px; background: #fff; border: 2px solid var(--line); border-left: 8px solid var(--orange); border-radius: 16px; padding: 12px 16px; }
+.stat b { font-size: 38px; font-weight: 900; letter-spacing: -1px; min-width: 128px; line-height: 1; } .stat span { font-size: 16px; color: #3f3760; line-height: 1.3; }
+.src { font-size: 13.5px; color: var(--soft); }
+.note { background: var(--yellow-l); border-radius: 14px; padding: 12px 18px; font-size: 18px; font-weight: 600; color: #5c3f00; }
 
-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; background: #fff; border-radius: 16px; overflow: hidden; border: 2px solid var(--line); }
-th { background: var(--ink); color: #fff; text-align: left; padding: 9px 12px; font-size: 13.5px; }
-td { padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; color: #463d63; }
-td:first-child { font-weight: 800; color: var(--ink); }
-tr:nth-child(even) td { background: #faf7ff; }
+.flow { display: flex; align-items: stretch; gap: 6px; }
+.step { flex: 1; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 14px 12px; }
+.step .n { width: 38px; height: 38px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.step:nth-child(3) .n { background: var(--purple); } .step:nth-child(5) .n { background: var(--teal); } .step:nth-child(7) .n { background: var(--pink); } .step:nth-child(9) .n { background: var(--yellow); color: var(--ink); }
+.step h4 { font-size: 20px; margin-bottom: 4px; line-height: 1.15; } .step p { font-size: 16.5px; color: #3f3760; line-height: 1.3; }
+.arrow { align-self: center; flex: none; width: 30px; text-align: center; font-size: 32px; font-weight: 900; color: var(--purple); line-height: 1; }
 
-.flow { display: flex; align-items: stretch; gap: 8px; }
-.step { flex: 1; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 14px 12px; position: relative; }
-.step .n { width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
-.step:nth-child(2) .n { background: var(--purple); } .step:nth-child(3) .n { background: var(--teal); } .step:nth-child(4) .n { background: var(--pink); } .step:nth-child(5) .n { background: var(--yellow); color: var(--ink); }
-.step h4 { font-size: 16.5px; margin-bottom: 3px; } .step p { font-size: 14px; color: #463d63; }
-.arrow { align-self: center; font-size: 26px; color: var(--purple); font-weight: 900; }
-
-.bubble-chat { border-radius: 20px; padding: 10px 16px; font-size: 16px; font-weight: 600; max-width: 78%; margin: 8px 0; }
-.chintu { background: #fff; border: 2px solid var(--line); border-bottom-width: 5px; }
-.kid { background: var(--purple); color: #fff; margin-left: auto; }
+.chat { border-radius: 20px; padding: 10px 16px; font-size: 18px; font-weight: 600; max-width: 82%; margin: 8px 0; }
+.chat.c { background: #fff; border: 2px solid var(--line); border-bottom-width: 5px; }
+.chat.k { background: var(--purple); color: #fff; margin-left: auto; }
 
 .cover { background: linear-gradient(135deg, #fff1cf 0%, #ffe3f0 45%, #dff0ff 100%); }
-.cover .big { position: absolute; left: 70px; top: 190px; width: 700px; }
-.cover h1 { font-size: 120px; line-height: 1; font-weight: 900; letter-spacing: -4px; }
-.cover h1 span:nth-child(1) { color: var(--pink); } .cover h1 span:nth-child(2) { color: var(--orange); } .cover h1 span:nth-child(3) { color: var(--teal); }
-.cover h1 span:nth-child(4) { color: var(--purple); } .cover h1 span:nth-child(5) { color: var(--pink); } .cover h1 span:nth-child(6) { color: var(--orange); }
-.cover .tagline { font-size: 29px; font-weight: 800; margin-top: 14px; line-height: 1.2; }
-.cover .sub { font-size: 19px; color: var(--soft); margin-top: 12px; max-width: 640px; }
-.cover .meta { position: absolute; left: 70px; bottom: 60px; font-size: 15.5px; line-height: 1.7; }
-.cover .meta b { color: var(--purple); }
-.mascot { position: absolute; right: 80px; top: 130px; width: 430px; height: 430px; }
-.mascot-sm { width: 120px; height: 120px; }
-.dark { background: var(--ink); color: #fff; }
-.dark .card { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); box-shadow: none; }
-.dark .card p, .dark .card li { color: #e8e0ff; }
-.funnel { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.layer { border-radius: 18px; padding: 14px 22px; color: #fff; text-align: left; }
-.layer b { font-size: 22px; display: block; } .layer span { font-size: 14.5px; opacity: .95; }
-.bar { height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; } .bar i { display: block; height: 100%; }
+.cover h1 { font-size: 120px; line-height: 1; font-weight: 900; letter-spacing: -4px; display: flex; }
+.cover h1 span:nth-child(1), .cover h1 span:nth-child(5) { color: var(--pink); } .cover h1 span:nth-child(2), .cover h1 span:nth-child(6) { color: var(--orange); }
+.cover h1 span:nth-child(3) { color: var(--teal); } .cover h1 span:nth-child(4) { color: var(--purple); }
+.linkbox { display: flex; align-items: center; gap: 14px; border-radius: 18px; padding: 12px 20px; color: #fff; }
+.linkbox small { display: block; font-size: 14px; font-weight: 700; letter-spacing: .5px; opacity: .9; }
+.linkbox b { font-size: 22px; font-weight: 800; word-break: break-all; line-height: 1.2; }
+.linkbox .ic { font-size: 34px; }
+
+.phone { width: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 38px; padding: 12px 12px 16px; box-shadow: 0 10px 0 rgba(45,31,78,.12); }
+.phone .bar { display: flex; align-items: center; gap: 8px; padding: 2px 4px 8px; border-bottom: 2px solid var(--line); font-weight: 800; font-size: 17px; }
+.phone .bar small { display: block; font-size: 12.5px; font-weight: 600; color: var(--soft); }
+.phone .m { border-radius: 16px; padding: 8px 12px; font-size: 15.5px; font-weight: 600; margin-top: 8px; line-height: 1.3; }
+.phone .m.c { background: #f4efff; } .phone .m.k { background: var(--purple); color: #fff; margin-left: 34px; }
+.phone .mic { margin: 10px auto 0; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--orange)); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+
+.layer { border-radius: 16px; padding: 9px 16px; border: 2px solid var(--line); background: #fff; }
+.layer b { font-size: 19px; display: block; line-height: 1.15; } .layer span { font-size: 15.5px; color: #3f3760; line-height: 1.25; display: block; margin-top: 2px; }
+.layer.dk { background: var(--ink); border-color: var(--ink); } .layer.dk b { color: #fff; } .layer.dk span { color: #d9d0f5; }
+.layer.yl { background: var(--yellow-l); border-color: #f2dd8f; }
+.down { text-align: center; color: var(--purple); font-weight: 900; font-size: 20px; line-height: 14px; height: 16px; }
+.num { display: flex; gap: 12px; align-items: flex-start; margin: 9px 0; }
+.num i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); color: var(--ink); font-style: normal; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+.num span { font-size: 17px; color: #3f3760; line-height: 1.3; }
+.mfunnel { border-radius: 18px; padding: 14px 22px; color: #fff; } .mfunnel b { font-size: 24px; display: block; line-height: 1.15; } .mfunnel span { font-size: 16.5px; display: block; margin-top: 3px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+.tile small { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: .6px; color: var(--purple); margin-bottom: 3px; }
+.tile b { font-size: 18px; line-height: 1.25; display: block; }
+
+.linkbox b { font-size: 18.5px; white-space: nowrap; word-break: normal; }
+.roomy .card { padding: 22px 24px; } .roomy .card h3 { font-size: 26px; margin-bottom: 8px; } .roomy .card p { font-size: 20.5px; }
+.roomy2 .card li, .roomy2 .card p { font-size: 20px; } .roomy2 .card h3 { font-size: 25px; } .roomy2 .card { padding: 20px 24px; }
+.p5 .num { margin: 14px 0; } .p5 .num span { font-size: 20.5px; } .p5 .num i { width: 38px; height: 38px; }
+.p5 .card h3 { font-size: 22px !important; } .p5 .card p { font-size: 18px !important; } .p5 .card { padding: 16px 20px !important; }
+.p6 .layer { padding: 11px 20px; } .p6 .layer b { font-size: 22px; } .p6 .layer span { font-size: 17.5px; margin-top: 3px; } .p6 .down { height: 22px; font-size: 22px; line-height: 18px; }
+.p6 .num { margin: 12px 0; } .p6 .num span { font-size: 18.5px; } .p6 .card h3 { font-size: 23px !important; }
+.p16 .tile { padding: 18px 18px; } .p16 .tile small { font-size: 14.5px; } .p16 .tile b { font-size: 21px; } .p16 .tile span { font-size: 17px !important; }
+.p16 .card { padding: 20px 22px; } .p16 .card h3 { font-size: 25px; } .p16 .card p { font-size: 19.5px; }
 </style>
 </head>
 <body>
@@ -110,6 +120,8 @@ tr:nth-child(even) td { background: #faf7ff; }
       <circle cx="52" cy="120" r="10" fill="#ff8fb1" opacity=".6"/><circle cx="148" cy="120" r="10" fill="#ff8fb1" opacity=".6"/>
       <path d="M62 150 q38 22 76 0" stroke="#12b5a4" stroke-width="9" stroke-linecap="round" fill="none"/>
     </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7c4dff"/></marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e5484d"/></marker>
   </defs>
 </svg>
 
@@ -118,39 +130,42 @@ tr:nth-child(even) td { background: #faf7ff; }
   <div class="bubble b1"></div><div class="bubble b2"></div>
   <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div>
     <div class="event"><b>Scaler × Wispr Flow</b> · India Runs on Voice · Round 2</div></div>
-  <div class="big">
+  <div style="position:absolute; left:64px; top:100px; width:720px">
     <h1><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></h1>
-    <div class="tagline">Say it in your own boli. Learn the school word.<br>Both are right.</div>
-    <div class="sub">A voice-first learning friend for children who speak a home dialect, and a dashboard that shows teachers whether a child lacks the concept or only the word.</div>
+    <div style="font-size:32px; font-weight:800; margin-top:10px; line-height:1.2">Say it in your own boli.<br>Learn the school word. Both are right.</div>
+    <div style="font-size:21px; color:var(--soft); margin-top:12px; max-width:690px">Meet <b style="color:var(--ink)">Chintu, an AI tiger-cub friend</b> that listens to children in their home dialect, and a teacher dashboard that shows who lacks the concept and who only lacks the word.</div>
   </div>
-  <svg class="mascot"><use href="#tiger"/></svg>
-  <div class="meta">
-    <b>Theme:</b> Inclusive education &nbsp;·&nbsp; <b>Team:</b> Future billionaires<br>
-    <b>Code:</b> github.com/Yashmusk/Scaler_WisprFlow-Hackathon &nbsp;·&nbsp; <b>Run:</b> docker compose up (no keys needed)<br>
-    <b>Live:</b> scaler-wisprflow-hackathon.onrender.com
+  <div style="position:absolute; right:70px; top:96px; width:380px; text-align:center">
+    <svg style="width:330px;height:330px"><use href="#tiger"/></svg>
+    <div style="display:inline-block; background:var(--ink); color:#fff; border-radius:999px; padding:6px 20px; font-size:19px; font-weight:800; margin-top:-8px">Chintu · your AI learning friend</div>
   </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:84px; display:grid; grid-template-columns:1fr 1fr; gap:18px">
+    <a class="linkbox" style="background:var(--purple)" href="https://scaler-wisprflow-hackathon.onrender.com"><span class="ic">🧒</span><div><small>STUDENT LINK</small><b>scaler-wisprflow-hackathon.onrender.com</b></div></a>
+    <a class="linkbox" style="background:var(--teal)" href="https://scaler-wisprflow-hackathon.onrender.com/teacher"><span class="ic">👩‍🏫</span><div><small>TEACHER LINK</small><b>scaler-wisprflow-hackathon.onrender.com/teacher</b></div></a>
+  </div>
+  <div style="position:absolute; left:64px; bottom:30px; font-size:16px; color:var(--soft)"><b style="color:var(--ink)">Theme:</b> Inclusive education &nbsp;·&nbsp; <b style="color:var(--ink)">Team:</b> Future billionaires &nbsp;·&nbsp; <b style="color:var(--ink)">Code:</b> github.com/Yashmusk/Scaler_WisprFlow-Hackathon &nbsp;·&nbsp; <b style="color:var(--ink)">Run:</b> docker compose up</div>
 </section>
 
 <!-- 2. THEME + PROBLEM STATEMENT -->
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
   <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Theme:</b> Inclusive education</div></div>
-  <div class="head"><h2>Theme and problem statement</h2><p>Why we picked this theme, and the one problem we solve inside it.</p></div>
+  <div class="head"><h2>Theme and problem statement</h2><p>Why this theme, and the one problem we solve inside it.</p></div>
   <div class="body">
-    <div class="card t-purple" style="margin-bottom:16px">
+    <div class="card t-purple" style="margin-bottom:14px">
       <span class="tag p">THEME CHOSEN</span>
-      <div class="quote" style="margin-top:8px"><em>Inclusive education.</em> A child who speaks Bhojpuri, Gujarati or Bengali at home should not feel “wrong” in a classroom taught in another language.</div>
+      <div class="quote" style="margin-top:6px"><em>Inclusive education.</em> A child who speaks Bhojpuri, Gujarati or Bengali at home should not feel “wrong” in a class taught in another language.</div>
     </div>
-    <div class="card t-orange" style="margin-bottom:16px">
+    <div class="card t-orange" style="margin-bottom:14px">
       <span class="tag o">PROBLEM STATEMENT</span>
-      <div class="quote" style="margin-top:8px">Children often understand the lesson but go silent when asked for the school word, because their home word is treated as a mistake. <em>Teachers cannot tell whether the child lacks the concept or only the word.</em></div>
+      <div class="quote" style="margin-top:6px">Children understand the lesson but go silent when asked for the school word, because their home word is treated as a mistake. <em>Teachers cannot tell if the child lacks the concept or only the word.</em></div>
     </div>
     <div class="grid g3">
       <div class="stat"><b>24.80 cr</b><span>students enrolled in Indian schools, 2023-24 (UDISE+)</span></div>
-      <div class="stat" style="border-left-color:var(--pink)"><b>23.4%</b><span>of rural Std III children in government schools could read Std II text in 2024 (ASER 2024); about 27% across all school types</span></div>
-      <div class="stat" style="border-left-color:var(--teal)"><b>Class 5</b><span>NEP 2020 recommends teaching in the home language or mother tongue at least up to Class 5</span></div>
+      <div class="stat" style="border-left-color:var(--pink)"><b>23.4%</b><span>of rural Std III children in government schools could read Std II text (ASER 2024)</span></div>
+      <div class="stat" style="border-left-color:var(--teal)"><b>Class 5</b><span>NEP 2020: teach in the home language or mother tongue at least up to Class 5</span></div>
     </div>
-    <p class="src" style="margin-top:10px">Sources: UDISE+ 2023-24 (Ministry of Education); ASER 2024 national findings; NEP 2020. We have not measured these effects ourselves; they show the size of the foundational-learning gap.</p>
+    <p class="src" style="margin-top:8px">Sources: UDISE+ 2023-24; ASER 2024; NEP 2020. These show the size of the foundational-learning gap; we have not measured the effect ourselves.</p>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>2</span></div>
 </section>
@@ -159,26 +174,26 @@ tr:nth-child(even) td { background: #faf7ff; }
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
   <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>The problem</b></div></div>
-  <div class="head"><h2>The problem: the child knows it, but not the school word</h2><p>Same child, same idea. Two very different situations for the teacher.</p></div>
+  <div class="head"><h2>The child knows it, but not the school word</h2><p>Same child, same idea. Two very different classrooms.</p></div>
   <div class="body">
-    <div class="grid g2" style="margin-bottom:16px">
+    <div class="grid g2" style="margin-bottom:14px">
       <div class="card t-pink">
-        <h3>What happens in the classroom today</h3>
-        <div class="bubble-chat chintu" style="margin-top:8px">Teacher: “What is this called?” ☂️</div>
-        <div class="bubble-chat kid">…(silence)…</div>
-        <p>The child says “chhata” at home. The book says “chhatri”. Saying the home word gets “no, that is wrong”, so the child speaks less next time.</p>
+        <h3>Classroom today</h3>
+        <div class="chat c">Teacher: “What is this called?” ☂️</div>
+        <div class="chat k">…(silence)…</div>
+        <p>The child says “chhata” at home. The book says “chhatri”. “No, that is wrong” makes the child speak less.</p>
       </div>
       <div class="card t-teal">
-        <h3>What Bolona does instead</h3>
-        <div class="bubble-chat chintu" style="margin-top:8px">Chintu: “What do you call this at home?”</div>
-        <div class="bubble-chat kid">“Chhata!”</div>
-        <div class="bubble-chat chintu">“Wow! At your home it is chhata, in the book it is chhatri. Both are right!”</div>
+        <h3>With Chintu, the AI</h3>
+        <div class="chat c">Chintu: “What do you call this at home?”</div>
+        <div class="chat k">“Chhata!”</div>
+        <div class="chat c">“At home it is chhata, in the book it is chhatri. Both are right!”</div>
       </div>
     </div>
     <div class="grid g3">
-      <div class="card"><h3>Confidence drops</h3><p>The home boli is marked wrong, so children stay quiet and take part less.</p></div>
-      <div class="card"><h3>Teachers are blind</h3><p>“Does not know the idea” needs teaching. “Does not know the word” needs a bridge. Today both look the same.</p></div>
-      <div class="card"><h3>Families are left out</h3><p>Parents and grandparents speak the dialect and have no way to help with school words.</p></div>
+      <div class="card"><h3>Confidence drops</h3><p>The home boli is marked wrong, so children stay quiet.</p></div>
+      <div class="card"><h3>Teachers are blind</h3><p>“No idea” and “no word” look the same today.</p></div>
+      <div class="card"><h3>Families left out</h3><p>Elders speak the dialect but cannot help with school words.</p></div>
     </div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>3</span></div>
@@ -191,355 +206,400 @@ tr:nth-child(even) td { background: #faf7ff; }
   <div class="head"><h2>Target audience: four groups, one loop</h2><p>The child uses it, the teacher guides it, the family stays in, the buyer funds it.</p></div>
   <div class="body">
     <div class="grid g4">
-      <div class="card t-orange"><h3>🧒 Children, 6 to 9</h3><p><b>Who:</b> Classes 1 to 5 who speak a home boli, often with one shared phone per class or family. Many cannot type well, so voice is the main input.</p><p style="margin-top:8px"><b>Gets:</b> a friendly voice buddy that speaks their boli, never calls their word wrong, and remembers them.</p></div>
-      <div class="card t-purple"><h3>👩‍🏫 Teachers</h3><p><b>Who:</b> government and low-fee school teachers with large classes who need to know where each child is stuck.</p><p style="margin-top:8px"><b>Gets:</b> concept-versus-word gaps, review flags, homework with feedback, and their own words or concepts for Chintu to teach.</p></div>
-      <div class="card t-teal"><h3>👵 Parents and elders</h3><p><b>Who:</b> often speak only the dialect; some use basic phones.</p><p style="margin-top:8px"><b>Gets:</b> a private parent page (alerts, limits, pause), a demo call to share their words, and one-tap word checks on WhatsApp.</p></div>
-      <div class="card t-pink"><h3>🏛️ Buyers and partners</h3><p><b>Who:</b> state education bodies (SCERTs), NGOs and company CSR programmes.</p><p style="margin-top:8px"><b>Gets:</b> evidence of confidence and vocabulary growth per block and per dialect.</p></div>
+      <div class="card t-orange"><h3>🧒 Children, 6 to 9</h3><p>Classes 1 to 5 who speak a home boli, often on one shared phone. Many cannot type well, so <b>voice is the input</b>.</p></div>
+      <div class="card t-purple"><h3>👩‍🏫 Teachers</h3><p>Government and low-fee schools with large classes. They see <b>where each child is stuck</b> and set what Chintu teaches.</p></div>
+      <div class="card t-teal"><h3>👵 Parents and elders</h3><p>Often speak only the dialect. A <b>private parent page</b>, safety alerts and word checks on WhatsApp.</p></div>
+      <div class="card t-pink"><h3>🏛️ Buyers</h3><p>State bodies (SCERTs), NGOs and CSR programmes. They get <b>evidence of growth</b> per block and dialect.</p></div>
     </div>
     <div class="note" style="margin-top:18px">Beachhead: Classes 1 to 5 in government and low-fee schools in the Hindi belt and other regions where the home boli differs from the language of the book.</div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="stat"><b>6 to 9</b><span>age of the child we design for</span></div>
+      <div class="stat" style="border-left-color:var(--purple)"><b>1 phone</b><span>per class or family is enough</span></div>
+      <div class="stat" style="border-left-color:var(--teal)"><b>0 typing</b><span>needed to take part: speak and listen</span></div>
+    </div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>4</span></div>
 </section>
 
-<!-- 5. SOLUTION / CORE VOICE FLOW -->
-<section class="page">
+<!-- 5. SOLUTION -->
+<section class="page p5">
   <div class="bubble b1"></div><div class="bubble b2"></div>
   <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>The solution</b></div></div>
-  <div class="head"><h2>The solution: a cartoon tiger the child teaches</h2><p>The main task, learning a school word, is done by speaking. The child never has to type or read to take part.</p></div>
+  <div class="head"><h2>The solution: Chintu, an AI the child teaches</h2><p>The main task, learning a school word, is done by speaking. No typing, no reading.</p></div>
   <div class="body">
-    <div class="flow">
-      <div class="step"><div class="n">1</div><h4>Chintu calls first</h4><p>The child picks up. Chintu greets them by name and remembers the last visit.</p></div>
-      <div class="arrow">›</div>
-      <div class="step"><div class="n">2</div><h4>Child teaches Chintu</h4><p>“What do you call it at home?” The child answers by voice: “chhata”.</p></div>
-      <div class="arrow">›</div>
-      <div class="step"><div class="n">3</div><h4>Are you sure?</h4><p>If unclear, Chintu asks once. New words go to the teacher and family to confirm.</p></div>
-      <div class="arrow">›</div>
-      <div class="step"><div class="n">4</div><h4>Both are right</h4><p>“At home it is chhata, in the book it is chhatri.” Then the child says the school word.</p></div>
-      <div class="arrow">›</div>
-      <div class="step"><div class="n">5</div><h4>Memory</h4><p>Words, wins, struggles and small facts are saved, so the next call continues.</p></div>
-    </div>
-    <div class="grid g3" style="margin-top:18px">
-      <div class="card t-purple"><h3>Two languages, on purpose</h3><p>Chintu speaks the child’s <b>home boli</b> and teaches the <b>class language</b> the teacher sets. A Gujarati-speaking child in a Hindi class hears Gujarati and learns the Hindi word.</p></div>
-      <div class="card t-orange"><h3>Language first</h3><p>The first screen asks the child to tap their language. Matching works across scripts (Devanagari, Gujarati, Bengali, Tamil and more), and Hinglish in Roman letters, with 24 languages and dialects.</p></div>
-      <div class="card t-teal"><h3>Voice for everyone</h3><p>Voice recording, browser microphone, or typing. Free neural voices read Chintu’s replies aloud, so a child who cannot read still follows the conversation.</p></div>
+    <div style="display:grid; grid-template-columns: 1fr 322px; gap:26px">
+      <div>
+        <div class="num"><i>1</i><span><b>Chintu calls first.</b> The child picks up and Chintu greets them by name, remembering the last visit.</span></div>
+        <div class="num"><i>2</i><span><b>The child teaches Chintu.</b> “What do you call it at home?” “Chhata!” If unclear, Chintu asks once: “are you sure?”</span></div>
+        <div class="num"><i>3</i><span><b>Both are right.</b> “At home it is chhata, in the book it is chhatri.” Then the child says the school word aloud.</span></div>
+        <div class="num"><i>4</i><span><b>Chintu remembers.</b> Words, wins and small facts are saved, so the next call continues.</span></div>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card t-purple" style="padding:12px 16px"><h3 style="font-size:20px">Two languages</h3><p style="font-size:16.5px">Chintu speaks the child’s <b>home boli</b> and teaches the <b>class language</b> the teacher sets.</p></div>
+          <div class="card t-orange" style="padding:12px 16px"><h3 style="font-size:20px">Language first</h3><p style="font-size:16.5px">The child taps their language first. 24 languages and dialects, any script, Hinglish too.</p></div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="bar"><svg style="width:40px;height:40px"><use href="#tiger"/></svg><div>Chintu<small>AI friend · calling you</small></div></div>
+        <div class="m c">Heyyy kido! 🎉 I'm Chintu. Look ☂️ Do you have one at home?</div>
+        <div class="m k">Haan! Hum ise chhata bolte hain.</div>
+        <div class="m c">Wow, chhata! In the book it is <b>chhatri</b>. Both are right! 🎉</div>
+        <div class="mic">🎤</div>
+      </div>
     </div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>5</span></div>
 </section>
 
-<!-- 6. FEATURES CHILD -->
-<section class="page">
+<!-- 6. SYSTEM ARCHITECTURE -->
+<section class="page p6">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Features</b> · child app</div></div>
-  <div class="head"><h2>Cool features: what the child sees</h2><p>Built and working today. Every item below runs in the prototype.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Architecture</b></div></div>
+  <div class="head"><h2>System architecture</h2><p>One server, one Docker image, and every AI part has a free fallback.</p></div>
   <div class="body">
-    <div class="grid g3">
-      <div class="card t-orange"><h3>🎙️ Proactive voice chat</h3><p>Chintu calls first (“Heyyy kido!”), talks like a friend, teaches one useful fact at a time, and moves on when the child says “I don’t know”.</p></div>
-      <div class="card t-purple"><h3>🧠 Memory you can see</h3><p>Home words, mastered words and small facts are saved per child. Children and parents can read and delete everything in Settings.</p></div>
-      <div class="card t-teal"><h3>🎮 8 games, points and levels</h3><p>Drag and drop, trace a word with a finger, complete the word, make a sentence, memory flip, quizzes. Wrong answers never lose points.</p></div>
-      <div class="card t-pink"><h3>🗣️ Say-it pronunciation check</h3><p>After a chat the child says the school word aloud and gets instant feedback. This is speech-recognition matching, not a phonetic score.</p></div>
-      <div class="card t-yellow"><h3>✍️ Script mirroring</h3><p>If the child types Hinglish, Chintu writes back in Roman letters; if they use native script, he switches back. Spoken audio stays in the native language.</p></div>
-      <div class="card t-orange"><h3>🔁 Streaks and revision</h3><p>Daily streak and goal, spaced revision of older words, a diary of words taught by the child and by elders.</p></div>
-      <div class="card t-purple"><h3>📞 Elders and a demo call</h3><p>Grandparents can teach Chintu their dialect words. A demo call shows how an elder’s word reaches the child’s diary.</p></div>
-      <div class="card t-teal"><h3>🏫 One shared phone</h3><p>Classroom mode: each child taps their name from the class roster and continues their own memory on the same device.</p></div>
-      <div class="card t-pink"><h3>🔊 Kid-like voice</h3><p>Free neural voices for 10 Indian languages with a voice picker; falls back to the device voice. Optional premium voices for English and Hindi.</p></div>
+    <div style="display:grid; grid-template-columns: 1fr 330px; gap:24px">
+      <div>
+        <div class="layer"><b>👥 Users</b><span>Child (voice, student link) · Teacher (/teacher) · Parent (private link)</span></div>
+        <div class="down">▼</div>
+        <div class="layer"><b>📱 Web app, any phone browser (React)</b><span>Mic recording · chat · 8 games · teacher dashboard · parent page</span></div>
+        <div class="down">▼</div>
+        <div class="layer dk"><b>⚙️ Chintu server (FastAPI)</b><span>Safety check → conversation plan + memory → script matching → homework and dashboard</span></div>
+        <div class="down">▼ ▲</div>
+        <div class="layer yl"><b>🤖 AI and voice, with fallbacks</b><span>Groq Whisper and chat → Gemini · neural voice → device voice → typing</span></div>
+        <div class="down">▼ ▲</div>
+        <div class="layer"><b>🗄️ Data</b><span>SQLite: children, memory, words, homework, alerts · optional Supabase snapshot</span></div>
+      </div>
+      <div class="card t-yellow" style="padding:14px 16px">
+        <h3 style="font-size:21px">One turn, end to end</h3>
+        <div class="num"><i>1</i><span>Child speaks, browser records</span></div>
+        <div class="num"><i>2</i><span>Speech to text (Groq → Gemini)</span></div>
+        <div class="num"><i>3</i><span>Safety check on the server</span></div>
+        <div class="num"><i>4</i><span>Chintu replies using memory and the teacher’s plan</span></div>
+        <div class="num"><i>5</i><span>New word saved, teacher and family confirm</span></div>
+        <div class="num"><i>6</i><span>Neural voice speaks the reply</span></div>
+      </div>
     </div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>6</span></div>
 </section>
 
-<!-- 7. FEATURES TEACHER / PARENT -->
+<!-- 7. WORKFLOW: TEACHER -> CHILD -> TEACHER -->
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Features</b> · teacher and family</div></div>
-  <div class="head"><h2>Cool features: teacher in control, family in the loop</h2><p>The teacher sets what Chintu teaches. The dashboard shows who needs help.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Workflow</b></div></div>
+  <div class="head"><h2>Workflow: from the teacher’s idea to the child’s stars</h2><p>A teacher adds a concept, and Chintu explains it first. No random picture cards.</p></div>
   <div class="body">
-    <div class="grid g2">
-      <div class="card t-purple">
-        <h3>👩‍🏫 Teacher dashboard (separate sign-in page)</h3>
-        <ul>
-          <li><b>Three-bucket view:</b> knows the school word / knows the idea, missing the word / needs teaching.</li>
-          <li><b>Needs-support and quiet-achiever</b> insights, plus game statistics, a shareable class code and a CSV class report.</li>
-          <li><b>AI review flags:</b> a cat called an umbrella is flagged; accept the word or re-teach.</li>
-          <li><b>Own words and concepts:</b> add a keyword (picture card) or a concept like transpiration.</li>
-          <li><b>Homework:</b> pick games and words; the child submits; the teacher sends stars and a note that pops up for the child.</li>
-                  </ul>
-      </div>
-      <div class="card t-orange">
-        <h3>💡 Concept homework: explain first, then play</h3>
-        <p>If the teacher chooses <b>Concept</b>, Chintu first explains it in tiny steps with an everyday example, with no picture cards, then sends the child to the games the teacher picked. If the teacher chooses <b>Keywords</b>, only those words come up first. With no homework, the default words appear, and older words come back for recall.</p>
-        <div class="bubble-chat chintu" style="margin-top:10px">Today we will learn something new: Transpiration 💡 Ready?</div>
-      </div>
-      <div class="card t-teal">
-        <h3>👵 Parent page (private link)</h3>
-        <ul>
-          <li>Safety alerts in the family’s language, daily limit, pause chat.</li>
-          <li>Weekly report to share on WhatsApp; see and delete what Chintu remembers.</li>
-          <li>One-tap WhatsApp word checks so elders confirm dialect words.</li>
-        </ul>
-      </div>
-      <div class="card t-pink">
-        <h3>🧪 Made easy to evaluate</h3>
-        <ul>
-          <li>A ready-made demo class for evaluators (code BOL-DEMO).</li>
-          <li>Runs with <b>docker compose up</b> and shows its main screen with no keys.</li>
-          <li>Live link on a free host; data can survive redeploys with an optional free storage backup.</li>
-        </ul>
-      </div>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><h4>Teacher assigns</h4><p>Picks <b>Concept</b> (e.g. Transpiration) or <b>Keywords</b>, and the games to play.</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="n">2</div><h4>Chintu explains</h4><p>Tiny steps, everyday examples, one question each. Homework comes first.</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="n">3</div><h4>Child plays</h4><p>Chintu sends them to the teacher’s games. Points and levels.</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="n">4</div><h4>Child submits</h4><p>Says the words aloud for a pronunciation check, then submits.</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="n">5</div><h4>Teacher reviews</h4><p>Stars and a note pop up on the child’s screen.</p></div>
     </div>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card t-orange"><h3>💡 Concept</h3><p>Chintu explains it in 3 small steps, then says the school word and sends the child to play.</p></div>
+      <div class="card t-purple"><h3>🖼️ Keywords</h3><p>Picture cards for the teacher’s words, shown first until the child knows them.</p></div>
+      <div class="card t-teal"><h3>🔁 After homework</h3><p>Normal words return, plus recall of older words the child already learned.</p></div>
+    </div>
+    <div class="note" style="margin-top:16px">The teacher sees on the dashboard who has not started, who is in progress, who submitted, and who needs support.</div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>7</span></div>
 </section>
 
-<!-- 8. USP -->
-<section class="page">
+<!-- 8. FEATURES CHILD -->
+<section class="page roomy">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Why Bolona</b></div></div>
-  <div class="head"><h2>USP: what makes Bolona different</h2><p>Six things a generic chatbot or a normal learning app does not do together.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Features</b> · child app</div></div>
+  <div class="head"><h2>Cool features: what the child sees</h2><p>All of this runs in the working prototype today.</p></div>
   <div class="body">
     <div class="grid g3">
-      <div class="card t-purple"><h3>1. Concept versus word</h3><p>The dashboard separates “knows the idea, missing the school word” (a vocabulary job) from “does not know the idea yet” (a teaching job). Teachers cannot answer this today.</p></div>
-      <div class="card t-orange"><h3>2. The home boli is the bridge</h3><p>It is never marked wrong. The child’s own word is saved and shown next to the school word: “both are right”.</p></div>
-      <div class="card t-teal"><h3>3. Voice-first for children who cannot type</h3><p>Speak, tap or type. Chintu mirrors how the child writes, and speaks back in a kid-like voice.</p></div>
-      <div class="card t-pink"><h3>4. Personal memory</h3><p>Every call continues where the last stopped. Teachers can add words or concepts that Chintu teaches to each child in their own way.</p></div>
-      <div class="card t-yellow"><h3>5. Families are part of the loop</h3><p>Elders add dialect words, parents get alerts and controls, teachers verify new words. The dialect list grows from the community.</p></div>
-      <div class="card t-purple"><h3>6. Safe by design</h3><p>Server-side checks with fixed, caring replies for worrying words, parent controls, and positive learning only.</p></div>
+      <div class="card t-orange"><h3>🎙️ Proactive voice chat</h3><p>Chintu calls first, teaches one useful fact at a time, and moves on when the child says “I don’t know”.</p></div>
+      <div class="card t-purple"><h3>🧠 Memory you can see</h3><p>Home words and facts are saved per child. Children and parents can read and delete them.</p></div>
+      <div class="card t-teal"><h3>🎮 8 games</h3><p>Drag and drop, trace a word with a finger, memory flip, quizzes. Points and levels, never lost.</p></div>
+      <div class="card t-pink"><h3>🗣️ Say-it check</h3><p>The child says the school word aloud and gets instant feedback.</p></div>
+      <div class="card t-yellow"><h3>✍️ Script mirroring</h3><p>Types Hinglish? Chintu writes back in Roman letters. Native script? He switches.</p></div>
+      <div class="card t-orange"><h3>🔊 Kid-like voice</h3><p>Free neural voices in 10 Indian languages, with a voice picker.</p></div>
+      <div class="card t-purple"><h3>👵 Elders teach too</h3><p>A grandparent’s dialect word reaches the child’s diary through a demo call.</p></div>
+      <div class="card t-teal"><h3>🏫 One shared phone</h3><p>Each child taps their name and continues their own memory.</p></div>
+      <div class="card t-pink"><h3>🔥 Streaks and revision</h3><p>Daily streak, goals, and spaced revision of older words.</p></div>
     </div>
-    <div class="note" style="margin-top:16px">Everything is free to run: free-tier AI keys are optional, and with no keys the app still opens and works in a scripted mode.</div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>8</span></div>
 </section>
 
-<!-- 9. VOICE STACK / WISPR FLOW -->
-<section class="page">
+<!-- 9. FEATURES TEACHER / FAMILY -->
+<section class="page roomy2">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Voice</b></div></div>
-  <div class="head"><h2>How voice is used, and where Wispr Flow fits</h2><p>Voice is the main input for children. Typing and dictation are backups, never the only way.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Features</b> · teacher and family</div></div>
+  <div class="head"><h2>Teacher in control, family in the loop</h2><p>The teacher sets what Chintu teaches. The dashboard shows who needs help.</p></div>
   <div class="body">
     <div class="grid g2">
-      <div class="card t-orange">
-        <h3>Child voice: the main task</h3>
+      <div class="card t-purple">
+        <h3>👩‍🏫 Teacher dashboard</h3>
         <ul>
-          <li>The child taps the mic and speaks in their boli. Audio is recorded in the browser.</li>
-          <li><b>Speech to text:</b> Groq Whisper first, Gemini as fallback, and the browser microphone when no key is set. Wispr Flow’s API is used first if a key is provided.</li>
-          <li><b>Reply:</b> Chintu’s chat model answers; neural text-to-speech reads it aloud.</li>
-          <li>Audio is not stored by us; we store the text of what was said.</li>
+          <li><b>Concept vs word:</b> three buckets per child.</li>
+          <li><b>Needs-support</b> and quiet-achiever insights.</li>
+          <li><b>AI review flags:</b> a cat called an umbrella.</li>
+          <li><b>Homework</b> with stars and a note that pops up.</li>
+          <li>Class code to share, and a CSV report.</li>
         </ul>
       </div>
-      <div class="card t-purple">
-        <h3>Wispr Flow: dictation anywhere in the app</h3>
+      <div class="card t-teal">
+        <h3>👵 Parent page, private link</h3>
         <ul>
-          <li>Every text box works with Wispr Flow dictation. A one-time popup shows students and teachers how to speak instead of type.</li>
-          <li>Teachers can dictate homework, concepts and notes by voice.</li>
-          <li>Wispr Flow is a desktop or phone dictation tool, not a hosted API for our server. <b>No API keys are issued for this hackathon</b>, so Bolona does not depend on it.</li>
+          <li>Safety alerts in the family’s language.</li>
+          <li>Daily limit and pause chat.</li>
+          <li>Weekly report to share on WhatsApp.</li>
+          <li>See and delete what Chintu remembers.</li>
+          <li>One-tap word checks for elders.</li>
         </ul>
       </div>
     </div>
-    <div class="flow" style="margin-top:18px">
-      <div class="step"><h4>🎤 Child speaks</h4><p>Browser recording</p></div><div class="arrow">›</div>
-      <div class="step"><h4>📝 Speech to text</h4><p>Groq Whisper → Gemini → browser mic</p></div><div class="arrow">›</div>
-      <div class="step"><h4>🧠 Chintu thinks</h4><p>Memory + safety + teacher’s plan</p></div><div class="arrow">›</div>
-      <div class="step"><h4>🔊 Chintu speaks</h4><p>Neural voice → device voice</p></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card t-orange"><h3>🧪 Easy to evaluate</h3><p>A ready-made demo class (code <b>BOL-DEMO</b>). Starts with <b>docker compose up</b> and no keys.</p></div>
+      <div class="card t-pink"><h3>🌐 Two separate pages</h3><p>Students open the main link. Teachers open <b>/teacher</b>. No switching, no confusion.</p></div>
     </div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>9</span></div>
 </section>
 
-<!-- 10. SAFETY -->
+<!-- 10. USP -->
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Trust</b></div></div>
-  <div class="head"><h2>Safety and privacy for children</h2><p>Safety runs on the server, with or without an AI model.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Why Bolona</b></div></div>
+  <div class="head"><h2>USP: what makes Bolona different</h2><p>Six things a generic chatbot or learning app does not do together.</p></div>
   <div class="body">
-    <div class="grid g2">
-      <div class="card t-pink">
-        <h3>What we check</h3>
-        <ul>
-          <li>Every message is checked for self-harm, abuse risk, bad words and private details.</li>
-          <li>Self-harm or abuse words get a <b>fixed, caring reply</b> (never improvised) pointing to a trusted adult, Childline 1098 and Tele-MANAS 14416.</li>
-          <li>The family is alerted with the child’s own words, in each family member’s language; the teacher sees an alert.</li>
-          <li>Chintu’s replies are filtered; he never asks for an address, phone number or school name; phone numbers, emails and links are never saved.</li>
-        </ul>
-      </div>
-      <div class="card t-teal">
-        <h3>Parent control and data</h3>
-        <ul>
-          <li>Pause chat, set a daily limit, see the safety log and what Chintu remembers, delete it.</li>
-          <li>A parent or teacher must say yes when a child signs up; the time is recorded.</li>
-          <li>Children and parents never pay.</li>
-        </ul>
-        <div class="note" style="margin-top:10px">Before a real pilot: verifiable parental consent for under-18s (DPDP Act 2023), teacher and parent authentication, and a review of word lists and alert wording by native speakers and a child-safety expert.</div>
-      </div>
+    <div class="grid g3">
+      <div class="card t-purple"><h3>1. Concept vs word</h3><p>The dashboard splits “knows the idea, missing the word” from “needs teaching”.</p></div>
+      <div class="card t-orange"><h3>2. Home boli is the bridge</h3><p>Never marked wrong. Saved next to the school word: “both are right”.</p></div>
+      <div class="card t-teal"><h3>3. Voice-first</h3><p>Built for children who cannot type. Speak, tap or type; Chintu answers aloud.</p></div>
+      <div class="card t-pink"><h3>4. Personal memory</h3><p>Every call continues where the last stopped, shaped by the teacher’s words.</p></div>
+      <div class="card t-yellow"><h3>5. Families in the loop</h3><p>Elders add dialect words, parents get alerts, teachers verify.</p></div>
+      <div class="card t-purple"><h3>6. Safe by design</h3><p>Server-side checks, caring fixed replies, parent controls.</p></div>
     </div>
+    <div class="note" style="margin-top:16px">Free to run: AI keys are optional, and with no keys the app still opens and works in a scripted mode.</div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>10</span></div>
 </section>
 
-<!-- 11. MARKET -->
+<!-- 11. VOICE / WISPR -->
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Market</b></div></div>
-  <div class="head"><h2>Addressable market: TAM, SAM and our first target</h2><p>One verified number, and honest placeholders for the ones we have not computed yet.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Voice</b></div></div>
+  <div class="head"><h2>How voice is used, and where Wispr Flow fits</h2><p>Voice is the main input for children. Typing and dictation are backups.</p></div>
   <div class="body">
-    <div class="grid" style="grid-template-columns: 1.1fr 1fr; gap:24px">
-      <div class="funnel">
-        <div class="layer" style="background:var(--purple); width:100%"><b>TAM: 24.80 crore students</b><span>All students enrolled in schools in India (UDISE+ 2023-24, verified).</span></div>
-        <div class="layer" style="background:var(--orange); width:84%"><b>SAM: Classes 1 to 5, home boli ≠ school language</b><span>Government and low-fee schools in the Hindi belt and other regions. To be sized state by state from UDISE+ enrolment and Census 2011 mother-tongue tables. <i>We have not computed this figure yet.</i></span></div>
-        <div class="layer" style="background:var(--teal); width:68%"><b>First target: one block, one dialect</b><span>About 20 schools, 8-week pilot (for example Bhojpuri). A pilot target, not a measured number.</span></div>
-      </div>
-      <div class="card t-yellow">
-        <h3>Why this market is real</h3>
+    <div class="flow">
+      <div class="step"><div class="n">🎤</div><h4>Child speaks</h4><p>Browser recording</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="n">📝</div><h4>Speech to text</h4><p>Groq Whisper → Gemini → browser mic</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="n">🧠</div><h4>Chintu thinks</h4><p>Memory, safety, teacher’s plan</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="n">🔊</div><h4>Chintu speaks</h4><p>Neural voice → device voice</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card t-orange">
+        <h3>Child voice: the main task</h3>
         <ul>
-          <li><b>Policy fit:</b> NEP 2020 recommends home-language instruction up to Class 5; NIPUN Bharat targets foundational literacy and numeracy.</li>
-          <li><b>Reach:</b> works in a phone browser, so no new hardware.</li>
-          <li><b>Every dialect is a separate market,</b> and each approved home word improves the app for every school in that dialect.</li>
-          <li><b>Adjacent users:</b> tribal-language schools, bilingual homes, early-grade English learners.</li>
+          <li>Tap the mic, speak in your boli.</li>
+          <li>Audio is not stored; we keep the text.</li>
+          <li>Works with no key on the browser mic.</li>
         </ul>
-        <p class="src" style="margin-top:8px">Sources: UDISE+ 2023-24; NEP 2020; Census 2011 language tables to be used for sizing.</p>
+      </div>
+      <div class="card t-purple">
+        <h3>Wispr Flow: dictation in every box</h3>
+        <ul>
+          <li>A one-time popup teaches students and teachers to speak instead of type.</li>
+          <li>Teachers dictate homework and notes.</li>
+          <li>No Wispr API key is issued for this hackathon, so Bolona does not depend on it.</li>
+        </ul>
       </div>
     </div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>11</span></div>
 </section>
 
-<!-- 12. BUSINESS PERSPECTIVE -->
+<!-- 12. SAFETY: EMERGENCY FLOW -->
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Business</b></div></div>
-  <div class="head"><h2>Business perspective: who pays and why</h2><p>Free for children and families. Institutions pay once the pilot proves learning and confidence gains.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Safety</b></div></div>
+  <div class="head"><h2>If a child says something worrying, the family is told</h2><p>Self-harm, abuse risk and bad words are checked on the server, with or without an AI model.</p></div>
   <div class="body">
-    <div class="grid g3">
-      <div class="card t-purple"><h3>💰 Revenue model</h3>
-        <ul><li><b>Per school per year</b> licence, paid by SCERTs and state programmes.</li><li><b>NGO and CSR</b> sponsorship of a block or district.</li><li>Later: dialect content partnerships and a district analytics dashboard.</li></ul></div>
-      <div class="card t-orange"><h3>🧾 Cost structure</h3>
-        <ul><li><b>Speech and chat</b> grow with minutes of use; free tiers cover the pilot.</li><li><b>Hosting</b> is one small server; SQLite for a pilot, PostgreSQL later.</li><li><b>People:</b> native-speaker reviewers per dialect, teacher onboarding.</li></ul></div>
-      <div class="card t-teal"><h3>📈 Why it can scale</h3>
-        <ul><li>Teachers join with a class code in minutes.</li><li>Families join through WhatsApp links.</li><li>Open-source speech models can be self-hosted to cut cost per child.</li></ul></div>
-    </div>
-    <div class="grid g2" style="margin-top:16px">
-      <div class="card t-pink">
-        <h3>What we will measure in the pilot (before pricing)</h3>
-        <ul><li>Words moved from “knows the idea, missing the word” to “knows both”.</li><li>Share of children who speak up in class.</li><li>Teacher time saved; cost per active child; retention.</li></ul>
-      </div>
-      <div class="card t-yellow">
-        <h3>Honest note on pricing</h3>
-        <p>We have not set a price. We will set it from pilot data: measured cost per active child plus what a state or CSR budget per school can support. We are not claiming revenue or user numbers today.</p>
-      </div>
-    </div>
+    <svg viewBox="0 0 1184 482" style="width:1184px;height:482px;font-family:'Segoe UI','Trebuchet MS',Arial,sans-serif">
+      <rect x="0" y="150" width="236" height="170" rx="22" fill="#fff" stroke="#e4daf6" stroke-width="2"/>
+      <text x="118" y="196" text-anchor="middle" font-size="42">🧒</text>
+      <text x="118" y="236" text-anchor="middle" font-size="20" font-weight="800" fill="#2d1f4e">Child says</text>
+      <text x="118" y="262" text-anchor="middle" font-size="20" font-weight="800" fill="#2d1f4e">something worrying</text>
+      <text x="118" y="292" text-anchor="middle" font-size="16" fill="#5d557a">to Chintu, in any language</text>
+      <rect x="318" y="130" width="268" height="210" rx="22" fill="#2d1f4e"/>
+      <text x="452" y="176" text-anchor="middle" font-size="38">🛡️</text>
+      <text x="452" y="216" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">Safety check</text>
+      <text x="452" y="244" text-anchor="middle" font-size="16.5" fill="#d9d0f5">Rule-based, on the server</text>
+      <text x="452" y="268" text-anchor="middle" font-size="16.5" fill="#d9d0f5">Runs even with no AI key</text>
+      <text x="452" y="298" text-anchor="middle" font-size="16.5" fill="#ffcf4a" font-weight="700">Never improvised</text>
+      <path d="M236 235 H316" stroke="#7c4dff" stroke-width="5" fill="none" marker-end="url(#ah)"/>
+      <path d="M586 200 C640 200 640 62 690 62" stroke="#e5484d" stroke-width="5" fill="none" marker-end="url(#ahr)"/>
+      <path d="M586 235 H688" stroke="#e5484d" stroke-width="5" fill="none" marker-end="url(#ahr)"/>
+      <path d="M586 270 C640 270 640 410 690 410" stroke="#e5484d" stroke-width="5" fill="none" marker-end="url(#ahr)"/>
+      <rect x="692" y="0" width="492" height="128" rx="20" fill="#fff" stroke="#e4daf6" stroke-width="2"/>
+      <rect x="692" y="0" width="492" height="9" rx="4" fill="#ff9a1f"/>
+      <text x="712" y="40" font-size="21" font-weight="800" fill="#2d1f4e">1  Child: a caring fixed reply</text>
+      <text x="712" y="68" font-size="17" fill="#3f3760">“Thank you for telling me. Please tell Mummy,</text>
+      <text x="712" y="91" font-size="17" fill="#3f3760">Papa or your teacher right now.” Tap to call</text>
+      <text x="712" y="114" font-size="17" fill="#3f3760">Childline 1098 or Tele-MANAS 14416.</text>
+      <rect x="692" y="150" width="492" height="170" rx="20" fill="#fff" stroke="#e4daf6" stroke-width="2"/>
+      <rect x="692" y="150" width="492" height="9" rx="4" fill="#e5484d"/>
+      <text x="712" y="190" font-size="21" font-weight="800" fill="#2d1f4e">2  Parent: instant alert, in their language</text>
+      <text x="712" y="218" font-size="17" fill="#3f3760">The child’s own words, a WhatsApp message and the</text>
+      <text x="712" y="241" font-size="17" fill="#3f3760">parent page (optional webhook). The parent then</text>
+      <text x="712" y="264" font-size="17" fill="#3f3760">calls the child or the school.</text>
+      <text x="712" y="298" font-size="17" font-weight="800" fill="#e5484d">📞 Next: an automated voice call to the parent</text>
+      <rect x="692" y="342" width="492" height="128" rx="20" fill="#fff" stroke="#e4daf6" stroke-width="2"/>
+      <rect x="692" y="342" width="492" height="9" rx="4" fill="#7c4dff"/>
+      <text x="712" y="382" font-size="21" font-weight="800" fill="#2d1f4e">3  Teacher: alert on the dashboard</text>
+      <text x="712" y="410" font-size="17" fill="#3f3760">So the school can follow up in person. Bad words</text>
+      <text x="712" y="433" font-size="17" fill="#3f3760">only get a gentle redirect, no alarm.</text>
+      <text x="0" y="400" font-size="17" font-weight="700" fill="#5d557a">Chintu never asks for an address,</text>
+      <text x="0" y="423" font-size="17" font-weight="700" fill="#5d557a">phone number or school name.</text>
+      <text x="0" y="446" font-size="17" font-weight="700" fill="#5d557a">Parents can pause chat or delete memory.</text>
+    </svg>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>12</span></div>
 </section>
 
-<!-- 13. DEPENDENCIES -->
+<!-- 13. MARKET -->
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Dependencies</b></div></div>
-  <div class="head"><h2>What Bolona depends on: cost and availability risks</h2><p>Every outside service is optional or has a fallback. A child never waits on a failing provider.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Market</b></div></div>
+  <div class="head"><h2>Addressable market: TAM, SAM, first target</h2><p>One verified number, and honest placeholders for what we have not computed yet.</p></div>
   <div class="body">
-    <table>
-      <tr><th style="width:17%">Dependency</th><th style="width:19%">Used for</th><th style="width:35%">Cost and availability risk</th><th>What we do about it</th></tr>
-      <tr><td>Groq (Whisper and a chat model)</td><td>First choice for speech-to-text and Chintu’s chat</td><td>Free-tier rate limits; hosted models can be retired (one we used was removed).</td><td>Model names are environment variables; Gemini fallback; Whisper can be self-hosted.</td></tr>
-      <tr><td>Google Gemini API</td><td>Fallback speech and chat; memory summaries</td><td>Free tier has rate limits and can be overloaded (we saw temporary “high demand” errors). Paid use scales with minutes of speech.</td><td>Automatic fallback, short timeouts, circuit breaker; keys optional.</td></tr>
-      <tr><td>edge-tts (neural voices)</td><td>Chintu’s kid-like voice in 10 Indian languages, no key</td><td>Unofficial library; needs internet; no Punjabi or Odia voice.</td><td>Falls back to the device voice.</td></tr>
-      <tr><td>ElevenLabs (optional)</td><td>Premium English and Hindi voices</td><td>Free plans may not allow library voices through the API; usage-based pricing.</td><td>Off by default; free voice used if it fails or the quota ends.</td></tr>
-      <tr><td>Browser speech</td><td>Mic and voice with no key</td><td>Chrome, Edge and Android only; Indian-language device voices vary.</td><td>Falls back to a Hindi voice and to typing.</td></tr>
-      <tr><td>Wispr Flow</td><td>Dictation into text boxes</td><td>No API keys issued for this hackathon.</td><td>Not required; an optional key is supported.</td></tr>
-      <tr><td>Hosting and storage</td><td>Server, database</td><td>Free host wipes its disk on deploy; one server only.</td><td>Optional free storage snapshots; move to PostgreSQL and a managed host as schools grow.</td></tr>
-      <tr><td>Telephony (future)</td><td>Calls to keypad phones</td><td>Paid per minute; Indian numbers need approvals.</td><td>Demo call today; call logic is ready for an IVR webhook.</td></tr>
-    </table>
+    <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap:24px">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px">
+        <div class="mfunnel" style="background:var(--purple); width:100%"><b>TAM: 24.80 crore students</b><span>All students in Indian schools (UDISE+ 2023-24, verified).</span></div>
+        <div class="mfunnel" style="background:var(--orange); width:88%"><b>SAM: Classes 1 to 5, boli ≠ school language</b><span>Hindi belt and similar regions, government and low-fee schools. To be sized from UDISE+ and Census 2011. Not computed yet.</span></div>
+        <div class="mfunnel" style="background:var(--teal); width:74%"><b>First target: one block, one dialect</b><span>About 20 schools, 8-week pilot. A target, not a measured number.</span></div>
+      </div>
+      <div class="card t-yellow">
+        <h3>Why this market is real</h3>
+        <ul>
+          <li><b>Policy fit:</b> NEP 2020 (home language to Class 5) and NIPUN Bharat.</li>
+          <li><b>No new hardware:</b> runs in a phone browser.</li>
+          <li><b>Every dialect is its own market,</b> and each approved word helps every school in it.</li>
+          <li><b>Adjacent:</b> tribal-language schools, bilingual homes.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="src" style="margin-top:10px">Sources: UDISE+ 2023-24; NEP 2020; Census 2011 language tables (to be used for sizing).</p>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>13</span></div>
 </section>
 
-<!-- 14. GO TO MARKET -->
+<!-- 14. BUSINESS -->
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Launch</b></div></div>
-  <div class="head"><h2>Go-to-market and launch plan</h2><p>Start with one block and one dialect, prove the gain, then grow dialect by dialect.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Business</b></div></div>
+  <div class="head"><h2>Business perspective: who pays and why</h2><p>Free for children and families. Institutions pay once the pilot proves the gain.</p></div>
   <div class="body">
-    <div class="flow">
-      <div class="step" style="border-top:8px solid var(--orange)"><h4>Now</h4><p>Working prototype, open code, runs with docker compose. Verify dialect words with native-speaker teachers. Collect demo feedback from teachers.</p></div><div class="arrow">›</div>
-      <div class="step" style="border-top:8px solid var(--purple)"><h4>Pilot, 8 weeks</h4><p>One block, one dialect, about 20 schools, one shared phone per classroom. Add consent, authentication and offline-first for low connectivity.</p></div><div class="arrow">›</div>
-      <div class="step" style="border-top:8px solid var(--teal)"><h4>Scale</h4><p>More dialects via teacher-approved word lists and elder contributions. SCERT and NGO partnerships, WhatsApp weekly updates, IVR for grandparents.</p></div>
+    <div class="grid g3">
+      <div class="card t-purple"><h3>💰 Revenue</h3><ul><li><b>Per school per year</b>, paid by SCERTs and state programmes.</li><li><b>NGO and CSR</b> sponsorship of a block.</li><li>Later: district analytics.</li></ul></div>
+      <div class="card t-orange"><h3>🧾 Costs</h3><ul><li><b>Speech and chat</b> grow with minutes of use; free tiers cover a pilot.</li><li><b>One small server.</b></li><li><b>Native-speaker reviewers</b> per dialect.</li></ul></div>
+      <div class="card t-teal"><h3>📈 Why it scales</h3><ul><li>Teachers join with a class code.</li><li>Families join via WhatsApp.</li><li>Open-source speech can be self-hosted.</li></ul></div>
     </div>
-    <div class="grid g3" style="margin-top:16px">
-      <div class="card t-orange"><h3>How teachers join</h3><p>A class code. Onboarding takes minutes, and a demo class is ready on day one.</p></div>
-      <div class="card t-purple"><h3>How families join</h3><p>WhatsApp links to a private parent page and one-tap word checks.</p></div>
-      <div class="card t-teal"><h3>Why it spreads</h3><p>Every approved home word improves Bolona for every school in that dialect.</p></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card t-pink"><h3>Pilot success looks like</h3><ul><li>More words move to “knows both”.</li><li>More children speak up in class.</li><li>Less teacher time per child.</li></ul></div>
+      <div class="card t-yellow"><h3>Pricing, honestly</h3><p>No price is set yet. We will set it from pilot data: cost per active child and what a state or CSR budget per school can support. No revenue or user numbers are claimed today.</p></div>
     </div>
-    <div class="note" style="margin-top:14px"><b>Measured in the pilot:</b> words moved to “knows both”, share of children who speak up, teacher time saved, cost per active child, retention, learning gains by dialect.</div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>14</span></div>
 </section>
 
-<!-- 15. SCOPE -->
+<!-- 15. SCOPE + LAUNCH -->
 <section class="page">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Scope</b></div></div>
-  <div class="head"><h2>Scope: built today, next, and not yet</h2><p>An honest line between what works now and what comes before a real pilot.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Scope and launch</b></div></div>
+  <div class="head"><h2>Scope and launch plan</h2><p>A working product today, and a clear path to a first school pilot.</p></div>
   <div class="body">
-    <div class="grid g3">
-      <div class="card t-teal"><h3>✅ Built and working today</h3>
-        <ul><li>Voice chat with memory, 8 games, points, diary</li><li>Teacher dashboard, homework, concept teaching</li><li>Parent page, weekly report, family word checks</li><li>Safety checks and alerts</li><li>One-command Docker start with no keys; live link</li><li>Automated tests pass (115)</li></ul></div>
-      <div class="card t-purple"><h3>🔜 Next, before a pilot</h3>
-        <ul><li>Verifiable parental consent (DPDP Act 2023)</li><li>Real teacher and parent authentication</li><li>Native-speaker review of dialect words and alert wording</li><li>Offline-first mode for weak networks</li><li>PostgreSQL and a managed host</li></ul></div>
-      <div class="card t-orange"><h3>🚫 Not in scope yet</h3>
-        <ul><li>Real phone calls to keypad phones (demo call only)</li><li>Accurate phoneme-level pronunciation scoring</li><li>Proven learning outcomes: we have no pilot data yet</li><li>Full curriculum coverage beyond the sample topics</li></ul></div>
-    </div>
-    <div class="card t-pink" style="margin-top:16px">
-      <h3>Risks we manage</h3>
-      <div class="grid g2" style="gap:6px 24px">
-        <p><b>Dialect accuracy:</b> speech models are weaker on dialects, so we match against a small expected set, ask “are you sure?” once, and send unknown words to the teacher and family.</p>
-        <p><b>Unsafe or wrong AI output:</b> server-side checks, fixed crisis replies, reply filtering, and teacher review flags.</p>
-        <p><b>Children’s data:</b> minimal data, visible and deletable memory, parent controls.</p>
-        <p><b>Provider limits and cost:</b> multi-provider fallback, optional keys, self-hosted Whisper path.</p>
+    <div class="grid g2">
+      <div class="card t-teal">
+        <h3>✅ Ready today</h3>
+        <ul>
+          <li>Voice chat with memory, 8 games, diary</li>
+          <li>Teacher dashboard, homework and concepts</li>
+          <li>Parent page, alerts and weekly report</li>
+          <li>One command to run, live link, no keys</li>
+        </ul>
+      </div>
+      <div class="card t-purple">
+        <h3>🚀 Next for the pilot</h3>
+        <ul>
+          <li>Parental consent and sign-in</li>
+          <li>Native-speaker dialect review</li>
+          <li>Offline mode and automated parent calls</li>
+        </ul>
       </div>
     </div>
+    <div class="flow" style="margin-top:18px">
+      <div class="step" style="border-top:8px solid var(--orange)"><h4>Now</h4><p>Open code, runs with docker compose</p></div>
+      <div class="arrow">➜</div>
+      <div class="step" style="border-top:8px solid var(--purple)"><h4>8-week pilot</h4><p>1 block, 1 dialect, ~20 schools</p></div>
+      <div class="arrow">➜</div>
+      <div class="step" style="border-top:8px solid var(--teal)"><h4>Scale</h4><p>More dialects, SCERT and NGO partners</p></div>
+    </div>
+    <div class="note" style="margin-top:14px">Runs on free tiers today (Groq, Gemini, free neural voices); every part has a fallback. Teachers join with a class code, families with a WhatsApp link.</div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>15</span></div>
 </section>
 
-<!-- 16. TECH -->
-<section class="page">
+<!-- 16. TECH STACK -->
+<section class="page p16">
   <div class="bubble b1"></div><div class="bubble b2"></div>
-  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Technology</b></div></div>
-  <div class="head"><h2>Technology: simple to run, built to swap parts</h2><p>One Docker image, one command, no keys needed to start.</p></div>
+  <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Tech stack</b></div></div>
+  <div class="head"><h2>Tech stack</h2><p>Simple to run, easy to swap parts, free to start.</p></div>
   <div class="body">
-    <div class="grid g3">
-      <div class="card t-orange"><h3>Stack</h3><p>FastAPI (Python) backend with SQLite; React single-page app served by the same server; one Docker image; <b>docker compose up</b> on port 3000.</p></div>
-      <div class="card t-purple"><h3>Matching across scripts</h3><p>Sounds-like matching across Devanagari, Gujarati, Bengali, Tamil and Roman letters using transliteration and fuzzy matching, plus teacher-approved dialect words added over time.</p></div>
-      <div class="card t-teal"><h3>Memory and personalisation</h3><p>Per-child notes and summaries feed Chintu’s prompt; the teacher’s words and concepts are added as instructions; the chat follows a plan per turn.</p></div>
-      <div class="card t-pink"><h3>Script mirroring</h3><p>Chintu learns whether the child writes in Roman or native script and replies in the same script, without changing the language.</p></div>
-      <div class="card t-yellow"><h3>Reliability</h3><p>Short timeouts, provider fallback with a circuit breaker, and a scripted mode when no key is set, so the app always opens.</p></div>
-      <div class="card t-orange"><h3>Safety layer</h3><p>Rule-based checks on the server before and after the AI, fixed replies for crises, and an alert path to parents and teachers.</p></div>
+    <div class="tiles">
+      <div class="tile"><small>FRONTEND</small><b>React 19 + Vite</b><span style="font-size:15.5px;color:#3f3760">Phone-friendly web app (PWA)</span></div>
+      <div class="tile"><small>BACKEND</small><b>FastAPI (Python 3.11)</b><span style="font-size:15.5px;color:#3f3760">One server, REST API</span></div>
+      <div class="tile"><small>DATABASE</small><b>SQLite</b><span style="font-size:15.5px;color:#3f3760">Optional Supabase snapshots</span></div>
+      <div class="tile"><small>DEPLOY</small><b>Docker Compose</b><span style="font-size:15.5px;color:#3f3760">One command, live on Render</span></div>
+      <div class="tile"><small>SPEECH TO TEXT</small><b>Groq Whisper large-v3</b><span style="font-size:15.5px;color:#3f3760">Gemini fallback, browser mic</span></div>
+      <div class="tile"><small>CHAT AI</small><b>Groq gpt-oss-120b</b><span style="font-size:15.5px;color:#3f3760">Gemini 3 Flash fallback</span></div>
+      <div class="tile"><small>VOICE OUT</small><b>edge-tts neural voices</b><span style="font-size:15.5px;color:#3f3760">10 languages, device fallback</span></div>
+      <div class="tile"><small>MATCHING</small><b>rapidfuzz + transliteration</b><span style="font-size:15.5px;color:#3f3760">Across scripts and Hinglish</span></div>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card t-orange"><h3>🛡️ Safety layer</h3><p>Rule-based checks before and after the AI, fixed crisis replies, parent alerts.</p></div>
+      <div class="card t-purple"><h3>🔌 Optional extras</h3><p>Wispr Flow dictation, ElevenLabs voices, alert webhook. Never required.</p></div>
+      <div class="card t-teal"><h3>✅ Tested</h3><p>115 automated tests. Starts with no keys and shows its main screen.</p></div>
     </div>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>16</span></div>
 </section>
 
-<!-- 17. SUMMARY -->
+<!-- 17. SUMMARY + LINKS -->
 <section class="page cover">
   <div class="bubble b1"></div><div class="bubble b2"></div>
   <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Summary</b></div></div>
-  <div class="head"><h2>Bolona: say it in your own boli, and see that it is right</h2><p>Teachers finally see concept versus word. Families stay in the loop. Safety is built in.</p></div>
+  <div class="head"><h2>Say it in your own boli, and see that it is right</h2><p>Teachers see concept versus word. Families stay in the loop. Safety is built in.</p></div>
   <div class="body">
-    <div class="grid g2" style="grid-template-columns: 1.4fr 1fr; gap:22px">
+    <div style="display:grid; grid-template-columns: 1.3fr 1fr; gap:24px">
       <div>
-        <div class="card t-orange" style="margin-bottom:8px;padding:12px 18px"><h3>Problem</h3><p>Children understand but cannot say the school word, and teachers cannot tell why.</p></div>
-        <div class="card t-purple" style="margin-bottom:8px;padding:12px 18px"><h3>Solution</h3><p>A voice-first, remembering cartoon friend that speaks the home boli and teaches the class language.</p></div>
-        <div class="card t-teal" style="margin-bottom:8px;padding:12px 18px"><h3>Today</h3><p>A working prototype with teacher dashboard, homework, parent controls and safety, running with one command and no keys.</p></div>
-        <div class="card t-pink" style="padding:12px 18px"><h3>Next</h3><p>A one-block pilot with consent and authentication, native-speaker verified words, and IVR for grandparents.</p></div>
+        <div class="card t-orange" style="margin-bottom:10px; padding:12px 18px"><h3>Problem</h3><p>Children understand but cannot say the school word, and teachers cannot tell why.</p></div>
+        <div class="card t-purple" style="margin-bottom:10px; padding:12px 18px"><h3>Solution</h3><p>Chintu, an AI friend that speaks the home boli and teaches the class language.</p></div>
+        <div class="card t-teal" style="padding:12px 18px"><h3>Today</h3><p>A working prototype with dashboard, homework, parent controls and safety.</p></div>
       </div>
-      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px">
-        <svg class="mascot-sm" style="width:210px;height:210px"><use href="#tiger"/></svg>
-        <div class="card" style="width:100%; text-align:center">
-          <p><b>Code:</b> github.com/Yashmusk/<br>Scaler_WisprFlow-Hackathon</p>
-          <p style="margin-top:6px"><b>Run:</b> docker compose up, then open http://localhost:3000</p>
-          <p style="margin-top:6px"><b>Live:</b> scaler-wisprflow-hackathon.onrender.com</p>
-          <p style="margin-top:6px"><b>Teacher page:</b> /teacher &nbsp;·&nbsp; <b>Demo class:</b> BOL-DEMO</p>
-        </div>
+      <div style="text-align:center">
+        <svg style="width:190px;height:190px"><use href="#tiger"/></svg>
+        <div style="font-size:18px; font-weight:800; margin-top:-6px">Chintu, your AI learning friend</div>
       </div>
     </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px">
+      <a class="linkbox" style="background:var(--purple)" href="https://scaler-wisprflow-hackathon.onrender.com"><span class="ic">🧒</span><div><small>STUDENT LINK</small><b>scaler-wisprflow-hackathon.onrender.com</b></div></a>
+      <a class="linkbox" style="background:var(--teal)" href="https://scaler-wisprflow-hackathon.onrender.com/teacher"><span class="ic">👩‍🏫</span><div><small>TEACHER LINK</small><b>scaler-wisprflow-hackathon.onrender.com/teacher</b></div></a>
+    </div>
+    <p style="font-size:17px; margin-top:12px; color:var(--soft)"><b style="color:var(--ink)">Code:</b> github.com/Yashmusk/Scaler_WisprFlow-Hackathon &nbsp;·&nbsp; <b style="color:var(--ink)">Run:</b> docker compose up, then open localhost:3000 &nbsp;·&nbsp; <b style="color:var(--ink)">Demo class:</b> BOL-DEMO</p>
   </div>
   <div class="foot"><span class="pill">bolona</span><span>17</span></div>
 </section>
