@@ -50,6 +50,7 @@ function Welcome({ langs, ui, t, onChangeLang, onJoined }) {
   const [classLang, setClassLang] = useState('')
   const [consent, setConsent] = useState(false)
   const [roster, setRoster] = useState(null)
+  const [notice] = useState(() => { const n = sessionStorage.getItem('bolona.notice'); sessionStorage.removeItem('bolona.notice'); return n })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -94,6 +95,7 @@ function Welcome({ langs, ui, t, onChangeLang, onJoined }) {
       <button type="button" className="chip lang-back" onClick={onChangeLang}>{t('changeLang')}</button>
       <Chintu mood="wave" size={160} />
       <h2>{t('hello')}</h2>
+      {notice && <div className="card error">{notice}</div>}
       <p className="sub">{t('sub')}</p>
 
       <label htmlFor="code">{t('classCode')} <span className="muted">· {t('optional')}</span></label>

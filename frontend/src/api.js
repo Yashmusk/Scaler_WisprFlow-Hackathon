@@ -5,6 +5,13 @@ async function req(path, opts = {}) {
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   })
   const data = await r.json().catch(() => ({}))
+  if (r.status === 404 && /child not found|teacher not found/.test(String(data.detail))) {
+    // the server was reset (free hosting wipes its disk on a new deploy): forget the old sign-in and start fresh
+    const teacher = /teacher/.test(data.detail)
+    localStorage.removeItem(teacher ? 'bolona.teacher' : 'bolona.kid')
+    sessionStorage.setItem('bolona.notice', teacher ? 'Bolona was refreshed, so please sign in again.' : 'Bolona was refreshed, so please join again. It takes 10 seconds!')
+    setTimeout(() => location.reload(), 1200)
+  }
   if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : `Something went wrong (${r.status})`)
   return data
 }

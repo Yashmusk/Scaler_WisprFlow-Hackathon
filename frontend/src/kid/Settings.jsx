@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api'
 import Chintu from '../Chintu'
+import { LANG_TILES } from '../i18n'
+import { getVoiceStyle, setVoiceStyle, speak } from '../speech'
+
+const VOICES = [['cub', '🐯 Chintu (kid voice)'], ['calm', '🙂 Calm voice'], ['man', '👨 Deeper voice'], ['device', '📱 My phone voice']]
 
 const Group = ({ title, items, empty }) => (
   <div className="mem-group">
@@ -15,6 +19,8 @@ export default function Settings({ kid, onLeave }) {
   const [error, setError] = useState('')
   const [confirm, setConfirm] = useState(null)   // 'memory' | 'all'
   const [copied, setCopied] = useState(0)
+  const [voice, setVoice] = useState(getVoiceStyle())
+  const pickVoiceStyle = (v) => { setVoiceStyle(v); setVoice(v); speak('नमस्ते दोस्त! मैं चिंटू हूँ।', (LANG_TILES.find((l) => l.code === kid.language) || {}).tts || 'hi-IN') }
   async function copyWords() {
     const { words } = await api.dictionary(kid.id)
     await navigator.clipboard.writeText(words.join('\n'))
@@ -81,6 +87,14 @@ export default function Settings({ kid, onLeave }) {
         </ol>
         <p className="sub"><b>Tip:</b> add our words to Flow's <b>Dictionary</b> so it spells home words like छाता correctly.</p>
         <button className="btn btn-primary" onClick={copyWords}>{copied ? `✓ Copied ${copied} words` : '📋 Copy words for Flow Dictionary'}</button>
+      </div>
+
+      <div className="card">
+        <h3>🔊 Chintu's voice</h3>
+        <p className="sub">Tap one to hear it.</p>
+        {VOICES.map(([k, label]) => (
+          <button key={k} className={`btn ${voice === k ? 'btn-primary' : 'btn-ghost'}`} style={{ margin: 4 }} onClick={() => pickVoiceStyle(k)}>{label}</button>
+        ))}
       </div>
 
       <div className="card">

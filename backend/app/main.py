@@ -14,6 +14,7 @@ from .routes_guru import router as guru_router
 from .routes_review import router as review_router
 from .routes_kid import router as kid_router
 from .routes_teacher import router as teacher_router
+from .routes_tts import router as tts_router
 from .routes_verify import router as verify_router
 
 app = FastAPI(title="Bolona API")
@@ -31,6 +32,7 @@ app.include_router(review_router)
 app.include_router(homework_router)
 app.include_router(extras_router)
 app.include_router(verify_router)
+app.include_router(tts_router)
 
 
 @app.get("/api/health")

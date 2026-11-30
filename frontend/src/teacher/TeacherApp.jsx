@@ -11,7 +11,7 @@ const DIALECTS = ['bhojpuri', 'maithili', 'marwari', 'haryanvi', 'awadhi', 'othe
 // ---------- login (dev stage: any details work, nothing is checked yet) ----------
 function Login({ onIn, onDemo }) {
   const [f, setF] = useState({ name: '', email: '', password: '' })
-  const [error, setError] = useState('')
+  const [error, setError] = useState(() => { const n = sessionStorage.getItem('bolona.notice'); sessionStorage.removeItem('bolona.notice'); return n || '' })
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
   async function submit(e) {
     e.preventDefault()

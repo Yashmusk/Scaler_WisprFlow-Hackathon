@@ -61,6 +61,7 @@ To start from scratch instead: `/teacher` → sign in with any name → create a
 |---|---|---|
 | Google Gemini API | speech-to-text, chat, summaries | free tier has rate limits and can be overloaded (we saw 503s). Automatic fallback to Groq; self-hosted Whisper removes per-call cost. |
 | Groq (open-source Whisper, a chat model) | fallback speech and chat | free tier limits; models get retired (we hit this once), so the model name is a variable. |
+| edge-tts (Microsoft Edge neural voices) | Chintu's kid-like voice in 10 Indian languages, no key | Unofficial library, needs internet; if it fails the app uses the device voice. No Punjabi/Odia voice (Hindi is used). |
 | Browser speech recognition / text-to-speech | free voice without keys | Chrome, Edge and Android only; some languages have no device voice (falls back to a Hindi voice). |
 | Wispr Flow | optional dictation into the text box | no API keys are issued for this hackathon, so the project does not depend on it. |
 | Telephony (Twilio/Exotel) | *future* real calls to basic phones | paid; the call logic is already isolated (`routes_guru.py`). |

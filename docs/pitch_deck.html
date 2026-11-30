@@ -175,6 +175,7 @@
     <tr><th style="width:20%">Dependency</th><th style="width:20%">Used for</th><th style="width:30%">Cost and availability risk</th><th>What we do about it</th></tr>
     <tr><td>Google Gemini API</td><td>Speech-to-text, Chintu's chat, memory summaries</td><td>Free tier has rate limits and can be overloaded (we observed temporary "high demand" errors). Paid use scales with minutes of speech.</td><td>Automatic fallback to Groq; keys are optional; self-hosted Whisper for scale; short timeouts so a child never waits.</td></tr>
     <tr><td>Groq (open-source Whisper and a chat model)</td><td>Fallback speech and chat</td><td>Free tier limits; hosted models can be retired (a model we used was removed).</td><td>Model names are environment variables; open-source Whisper can be self-hosted.</td></tr>
+    <tr><td>edge-tts (neural voices)</td><td>Chintu's kid-like voice in 10 Indian languages, no key</td><td>Unofficial library; needs internet; no Punjabi or Odia voice.</td><td>Falls back to the device voice.</td></tr>
     <tr><td>Browser speech recognition and text-to-speech</td><td>Free voice with no key</td><td>Works in Chrome, Edge and Android only; Indian-language device voices vary.</td><td>Falls back to a Hindi voice and to typing.</td></tr>
     <tr><td>Wispr Flow</td><td>Optional dictation into the text box and for building by voice</td><td>No API keys are issued for this hackathon.</td><td>The product does not depend on it; a key is optional.</td></tr>
     <tr><td>Hosting and database</td><td>Server and storage</td><td>SQLite is enough for a pilot; one server.</td><td>Move to PostgreSQL and a managed host when schools grow.</td></tr>
@@ -212,7 +213,7 @@
   <h2>11. Technology</h2>
   <ul>
     <li><b>Stack:</b> FastAPI (Python) backend with SQLite; React single-page app served by the same server; one Docker image; docker compose up on port 3000.</li>
-    <li><b>Voice:</b> browser recording to Gemini or Groq Whisper (Wispr optional); browser microphone fallback; text-to-speech from the device.</li>
+    <li><b>Voice:</b> browser recording to Gemini or Groq Whisper (Wispr optional); browser microphone fallback; neural text-to-speech (edge-tts, free) with the device voice as fallback.</li>
     <li><b>Matching:</b> sounds-like matching across scripts using transliteration and fuzzy matching, with teacher-approved dialect words added over time.</li>
     <li><b>Memory and personalisation:</b> per-child notes and summaries feed Chintu's prompt; the teacher's words and concepts are added to the prompt as instructions.</li>
     <li><b>Script mirroring:</b> Chintu learns whether the child types Roman letters or native script and replies in the same script, without changing the language.</li>
