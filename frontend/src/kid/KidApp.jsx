@@ -149,6 +149,7 @@ function Welcome({ langs, ui, t, onChangeLang, onJoined }) {
 
       {error && <div className="error">{error}</div>}
       <button className="btn btn-primary big" disabled={busy || !name.trim() || !consent}>{busy ? '…' : t('go')}</button>
+      <p className="fine" style={{ textAlign: 'center' }}><a href="/teacher">👩‍🏫 Teacher? Sign in here</a> · Parents: open the link your child shares from their Me page</p>
     </form>
   )
 }
