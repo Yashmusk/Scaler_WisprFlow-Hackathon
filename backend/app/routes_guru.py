@@ -39,7 +39,7 @@ async def start(b: StartIn):
     elder = _elder(b.child_id, b.elder_id)
     lang = languages.get(elder["language"])
     L = lines.get("en" if lang.lesson == "en" else "hi")
-    items = core.items_for_subject(class_subject(b.class_id))
+    items = core.items_for(class_subject(b.class_id), b.class_id, b.child_id)
     first = memory.pick_next_item(b.child_id, b.class_id, items)
     ids = [it["id"] for it in items]
     start_at = ids.index(first) if first in ids else 0

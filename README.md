@@ -1,17 +1,21 @@
 # 🐯 Bolona — learn school words in your own boli
 
-> A voice-first learning app where the **child teaches a cartoon friend**. Built for children who speak Bhojpuri, Maithili, Marwari and other home dialects (and Gujarati, Bengali, Tamil, Telugu, Marathi and more), who understand the lesson but go silent because they only know the word in their home boli.
+> A **voice-first** learning app where the child talks to a cartoon friend, **Chintu**, in their own boli and teaches him. Chintu then shows that the child's home word and the school word are *both* right.
+> Theme: **Inclusive education** · Hackathon: Scaler × Wispr Flow "India Runs on Voice".
 
-**The problem:** teachers can't tell whether a child doesn't know the *concept* or only doesn't know the *word*.
+**The problem.** Children who speak Bhojpuri, Maithili, Marwari, Gujarati and other home languages often understand the lesson but go silent, because they only know the word in their home boli. Teachers cannot tell whether a child does not know the *concept* or only the *word*.
 
-**How Bolona works**
+**What Bolona does**
 
-1. **Chintu calls first.** The child opens the app, picks up Chintu's "call", and Chintu greets them by name, remembering the last session. The child never has to start the conversation.
-2. **The child is the teacher.** Chintu shows a picture and asks what it is. The child answers by voice in their own boli.
-3. **Two words, both correct.** Chintu misunderstands the home word in a funny way, the child explains it, and Chintu says: *"at your home it's छाता, in the book it's छतरी"*. The home word is never wrong.
-4. **Memory, not retraining.** Every answer builds a per-child memory (words learned, home words taught, what's hard, small facts, a rolling summary). The next session continues from it with no break.
-5. **Teacher dashboard** (separate login) puts every word in three groups — knows concept + word / **knows concept, missing word** / not yet — lists words to pre-teach, shows each student, and lets the teacher approve new home words with one tap.
-6. **Family calls.** Children add parents and grandparents. Chintu "phones" them (a free in-app demo call), asks what they call classroom words, and the new words land in the child's **diary** and the teacher's review list.
+- **Voice first.** The child picks up Chintu's "call" and talks. No typing or reading is required (typing and Wispr Flow dictation also work).
+- **Chintu speaks the child's home boli and teaches the class language.** The teacher sets the class language (say Hindi); each child's home boli (say Gujarati) stays their own.
+- **Both words are right.** *"At your home it's छाता, in the book it's छतरी."* The home word is never corrected.
+- **It remembers.** Every child gets a memory (home words taught, words mastered, what is hard, small facts, a rolling summary). The next call continues from there. It is visible and deletable in **Settings**.
+- **Writes back the way the child writes.** If a child types Hinglish, Chintu's text appears in Roman letters; after 5 of 6 messages in another style it switches (the language itself never changes).
+- **For teachers:** a dashboard that sorts each word into *knows concept + word / knows concept, missing word / not yet*, flags answers the AI is unsure about (a child calling an umbrella a cat) for review, lets teachers add their own words and concepts, and **assign homework** (games to play + keywords) that students submit and the teacher reviews with **stars and a note that pops up for the student**.
+- **For parents and grandparents:** a private parent page (alerts, daily limit, pause, memory), a free in-app demo "call" to ask elders what they call things, and one-tap WhatsApp "is this word right in your boli?" checks.
+- **Safety:** every message is checked on the server. Self-harm or abuse-risk words get a fixed caring reply and an alert to the family in their own language, and show on the teacher dashboard. Bad words are gently redirected. Private details are never stored.
+- **8 games** with points and levels (drag-and-drop, trace-with-your-finger, complete the word, make a sentence, memory flip, quizzes).
 
 ## Run it (one command)
 
@@ -20,30 +24,48 @@ docker compose up --build
 # open http://localhost:3000
 ```
 
-It starts **without any keys** (practice mode: tap or type answers). To turn voice and the smart Chintu on, copy `.env.example` to `.env` and add a **free** key:
+It starts and shows the main screen **without any keys and without a `.env` file**. Without keys it runs in practice mode (tap/type answers, and the browser's own microphone in Chrome, Edge or Android). To switch on server-side speech and the smarter Chintu, copy `.env.example` to `.env` and add a **free** key:
 
-| Key | Where | Used for |
+| Variable | Where | Used for |
 |---|---|---|
-| `GEMINI_API_KEY` | https://aistudio.google.com/apikey | speech-to-text, Chintu's replies, memory summaries (all Indian languages) |
-| `GROQ_API_KEY` | https://console.groq.com/keys | automatic fallback (Whisper + Llama) |
-| `WISPR_API_KEY` | optional | Wispr Flow transcription, if you have API access |
+| `GEMINI_API_KEY` | https://aistudio.google.com/apikey | speech-to-text, Chintu's replies, memory summaries |
+| `GROQ_API_KEY` | https://console.groq.com/keys | automatic fallback (open-source Whisper + a chat model) |
+| `WISPR_API_KEY` | optional | Wispr Flow transcription, not required |
+| `ALERT_WEBHOOK_URL` | optional | instant safety alerts to Telegram/Discord/Slack |
 
-Providers are tried in order Gemini → Groq → Wispr; if one is rate-limited the next takes over. Free tiers have rate limits, so this is a demo/pilot setup, not for thousands of children.
+`.env.example` lists every variable with placeholders. Speech providers are tried Wispr (if a key is set) → Gemini → Groq; if one is overloaded the next one takes over.
 
-## Two apps, two addresses
+## Addresses
 
 | Who | URL | Notes |
 |---|---|---|
-| Children | `/` | Join with a class code. No link to the teacher side. |
-| Teachers | `/teacher` | Sign-in page exists; **credentials are not enforced yet** (dev stage). Create classes by subject and share the class code. |
+| Children | `/` | Sign up with a class code, or alone. No link to the teacher side. |
+| Teachers | `/teacher` | Sign-in page exists; **credentials are not enforced yet** (dev stage). Create classes (subject + class language), share the class code. |
+| Parents | `/parent/<token>` | Private link from the child's **Me** tab. |
+| Word checks | `/verify/<token>` | Link a child shares so family can confirm a word. |
 
-Subjects: EVS, Science, Maths, or All. A child can join several classes (one per subject teacher) from **Me → My classes**.
+## Try it in 3 minutes
 
-## Languages
+1. `/teacher` → sign in with any name → create a class (language Hindi) → **Copy code**.
+2. `/` → join with the code (home language *Bhojpuri*) → **Pick up** → say or type *"hum ise chhata kahe le"*.
+3. **Games** tab → play *Boli Bridge* (drag) and *Trace the Word*.
+4. Back in `/teacher` → see the word buckets → **Homework** → assign a game + a keyword → the child submits → send stars and a note → it pops up for the child.
 
-Hindi-belt boli (Bhojpuri, Maithili, Marwari, Haryanvi, Awadhi) · Hindi · Bengali · Gujarati · Marathi · Tamil · Telugu · Kannada · Malayalam · Punjabi · Odia · English — lesson words and Chintu's lines are written for these. Assamese, Urdu, Nepali, Konkani, Sanskrit, Sindhi, Santali and Dogri work through the LLM when a key is set.
+## Third-party services, cost and availability
 
-Chintu speaks with the browser's text-to-speech, so a language needs an installed voice on the device (it falls back to a Hindi voice). The sample dialect words in `backend/data/curriculum.json` are a starting point: teachers and native speakers should verify and extend them.
+| Dependency | Used for | Risk and what we do about it |
+|---|---|---|
+| Google Gemini API | speech-to-text, chat, summaries | free tier has rate limits and can be overloaded (we saw 503s). Automatic fallback to Groq; self-hosted Whisper removes per-call cost. |
+| Groq (open-source Whisper, a chat model) | fallback speech and chat | free tier limits; models get retired (we hit this once), so the model name is a variable. |
+| Browser speech recognition / text-to-speech | free voice without keys | Chrome, Edge and Android only; some languages have no device voice (falls back to a Hindi voice). |
+| Wispr Flow | optional dictation into the text box | no API keys are issued for this hackathon, so the project does not depend on it. |
+| Telephony (Twilio/Exotel) | *future* real calls to basic phones | paid; the call logic is already isolated (`routes_guru.py`). |
+
+## What is real, what is a demo, what is not built
+
+- **Real:** voice answers (matching textbook vs home words across scripts), memory, class codes, teacher dashboard, review flags, homework with review, safety checks and parent alerts, 8 games.
+- **Demo:** the family phone call runs inside the app (a real call needs paid telephony). Dialect words and translations are a starting set (44 words) that native speakers should verify.
+- **Not built yet:** real teacher/parent authentication, a parental-consent screen (needed under India's DPDP Act before a real pilot with children), offline mode, weekly parent updates.
 
 ## Develop without Docker
 
@@ -53,19 +75,14 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 
 cd frontend && npm install && npm run dev      # http://localhost:5173, proxies /api to :8000
-pytest backend                                  # 30+ tests, no keys needed
+cd backend && pytest                            # 88 tests, no keys needed
 ```
-
-## What's real, what's a demo
-
-- **Real:** voice answers, matching of textbook vs home words across scripts, per-child memory, class codes, teacher dashboard, approval loop.
-- **Simulated:** the family *phone call* runs inside the app. A real call to a basic keypad phone needs a paid telephony provider (Twilio / Exotel IVR); the call logic (`backend/app/routes_guru.py`) is the same a phone webhook would use.
-- **Not yet:** real teacher authentication, parental consent screens (needed under India's DPDP Act before a real pilot with children), offline mode, weekly parent updates.
 
 ## Layout
 
 ```
-backend/app/   FastAPI: routes_kid, routes_teacher, routes_guru, game (Chintu's flow), memory, ai (Gemini/Groq/Wispr), matcher
-backend/data/  curriculum.json (14 words, 3 subjects, 10+ languages)
-frontend/src/  kid/ (play, diary, family, call), teacher/, Chintu.jsx (mascot), index.css (animations)
+backend/app/   FastAPI: routes_kid/chat/teacher/review/homework/guardian/guru, chat + memory + safety + style, ai (Gemini/Groq/Wispr), matcher
+backend/data/  curriculum.json (44 words, 3 subjects, 10 languages)
+frontend/src/  kid/ (talk, diary, family, settings), games/, teacher/, Chintu.jsx (mascot), index.css
+docs/          pitch deck (PDF + source) and the 3-minute demo script
 ```

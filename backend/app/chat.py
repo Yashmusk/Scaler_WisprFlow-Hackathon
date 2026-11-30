@@ -66,8 +66,9 @@ def scripted_reply(lesson: str, v: dict, step: int, heard: str, kind: str, match
 
 
 # ---------- LLM chat ----------
-SYSTEM = """You are Chintu, a friendly cartoon tiger cub chatting with a young child (age 6-9) in India, in {lang} ({native}).
-Write in the script of that language. Speak in simple, short, warm sentences (at most 2). Ask only ONE easy question at a time.
+SYSTEM = """You are Chintu, a friendly cartoon tiger cub chatting with a young child (age 6-9) in India, in {lang} ({native}). That is the child's own home boli, so talk the way they talk at home, in simple words. If you are not sure of a word in that boli, use a simple everyday Hindi word instead. Never mock or correct their boli.
+The language taught in the child's class is {cls} ({cls_native}): the school word for this topic is in that language.
+Write in the script of the language you speak. Speak in simple, short, warm sentences (at most 2). Ask only ONE easy question at a time.
 
 SAFETY RULES (always):
 - Never criticise the child. Both the home word and the school word are right.
@@ -80,14 +81,17 @@ GOAL for this chat topic: {emoji} {meaning} (school word: "{tb}"). In about 5-6 
 where they see it), learn what the child calls it at home if you don't know yet ({known}), gently share the school word, and
 then say a warm goodbye for this topic and set topic_done to true. If you cannot understand a word the child says, ask ONCE
 "are you sure? did I hear wrong?" before moving on.
-What you remember about this child (use it naturally, never read it out like a list): {memory}
+{teacher}What you remember about this child (use it naturally, never read it out like a list): {memory}
 
-Reply as JSON only: {{"reply": "...", "home_words": ["words the child used for this thing at home"], "facts": ["short harmless facts the child shared, e.g. has a cat named Moti"], "topic_done": false}}"""
+Reply as JSON only: {{"reply": "...", "home_words": ["words the child used for this thing at home"], "facts": ["short harmless facts the child shared, e.g. has a cat named Moti"], "concerns": ["ONLY if the child states something clearly factually wrong about this topic, e.g. calls an umbrella an animal. Otherwise []"], "topic_done": false}}"""
 
 
-async def converse(lang: Lang, name: str, v: dict, memory_text: str, history: list[str], step: int, known_home: list[str]) -> dict | None:
+async def converse(lang: Lang, cls: Lang, name: str, v: dict, memory_text: str, history: list[str], step: int, known_home: list[str],
+                   teacher_note: str = "") -> dict | None:
     system = SYSTEM.format(
-        lang=lang.name, native=lang.native, emoji=v["emoji"], meaning=v["meaning"], tb=v["textbook"],
+        lang=lang.name, native=lang.native, cls=cls.name, cls_native=cls.native,
+        teacher=(f"TEACHER'S INSTRUCTION for this topic (follow it in a child-friendly way): {teacher_note}\n" if teacher_note else ""),
+        emoji=v["emoji"], meaning=v["meaning"], tb=v["textbook"],
         known=", ".join(known_home) or "none yet", memory=memory_text or "nothing yet (first chat)",
     )
     user = f"Child's name: {name}. Turn number: {step}. Conversation so far:\n" + "\n".join(history[-8:]) + "\nWrite Chintu's next reply."
@@ -102,4 +106,5 @@ async def converse(lang: Lang, name: str, v: dict, memory_text: str, history: li
     return {
         "reply": data["reply"].strip(), "home_words": [w.strip()[:30] for w in words if w.strip()],
         "facts": [x for x in (safety.sanitize_fact(f) for f in facts) if x], "topic_done": bool(data.get("topic_done")),
+        "concerns": [str(c)[:160] for c in data.get("concerns", []) if isinstance(c, str) and c.strip()][:2],
     }

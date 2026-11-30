@@ -6,7 +6,7 @@ from . import core, db
 from .routes_kid import get_child
 
 router = APIRouter(prefix="/api/games")
-GAMES = {"quiz", "listen", "memory", "complete", "sentence", "match", "bridge"}
+GAMES = {"quiz", "listen", "memory", "complete", "sentence", "match", "bridge", "trace"}
 POINTS_PER_CORRECT = 10
 FINISH_BONUS = 20   # for finishing a game with at least half right
 

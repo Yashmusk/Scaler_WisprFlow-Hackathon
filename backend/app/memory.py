@@ -91,6 +91,9 @@ def pick_next_item(child_id: str, class_id: str | None, items: list[dict]) -> st
         if r["item_id"] not in last_outcome or r["last"] > last_outcome[r["item_id"]][0]:
             last_outcome[r["item_id"]] = (r["last"], r["outcome"])
     ids = [it["id"] for it in items]
+    for iid in ids:   # the teacher's own words come first until the child has mastered them
+        if iid.startswith("c_") and last_outcome.get(iid, (0, ""))[1] != "mastered":
+            return iid
     for iid in ids:
         if last_outcome.get(iid, (0, ""))[1] == "stumbled":
             return iid

@@ -82,7 +82,7 @@ export default function Chat({ kid, classId, onClass, mock }) {
     const s = await api.chatStart({ child_id: kid.id, class_id: classId || null, item_id: it.id })
     setChat((c) => [...c, { who: 'chintu', text: s.say }])
     if (s.blocked) { setBlocked(true); setMood('sleepy'); setDone(true) } else setMood('happy')
-    say(s.say, true)
+    say(s.spoken || s.say, true)
   }
 
   // Chintu calls first: the child picks up, Chintu greets them (remembering them), then starts a topic.
@@ -92,20 +92,20 @@ export default function Chat({ kid, classId, onClass, mock }) {
       const g = await api.greet({ child_id: kid.id, class_id: classId || null })
       setRemembers(g.remembers || [])
       setChat([{ who: 'chintu', text: g.say }])
-      say(g.say)
+      say(g.spoken || g.say)
       if (g.blocked || !g.item_id) { setBlocked(true); setMood('sleepy'); setDone(true); return }
       setMood('wave')
       await openTopic(Math.max(0, data.items.findIndex((x) => x.id === g.item_id)))
     } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
 
-  async function send({ audio_b64, text }) {
+  async function send({ audio_b64, text, typed: wasTyped }) {
     setBusy(true); setError('')
     try {
-      const r = await api.chatTurn({ child_id: kid.id, class_id: classId || null, item_id: item.id, step, tries, home_word: homeWord, audio_b64, text })
-      if (r.blocked) { setChat((c) => [...c, { who: 'chintu', text: r.say }]); setBlocked(true); setDone(true); setMood('sleepy'); say(r.say); return }
+      const r = await api.chatTurn({ child_id: kid.id, class_id: classId || null, item_id: item.id, step, tries, home_word: homeWord, audio_b64, text, typed: !!wasTyped })
+      if (r.blocked) { setChat((c) => [...c, { who: 'chintu', text: r.say }]); setBlocked(true); setDone(true); setMood('sleepy'); say(r.spoken || r.say); return }
       setChat((c) => [...c, { who: 'child', text: r.heard || '…' }, { who: 'chintu', text: r.say }])
-      say(r.say)
+      say(r.spoken || r.say)
       setStep(r.step); setTries(r.tries); setHomeWord(r.home_word || null); setDone(r.done)
       if (r.safety) { setSafety(r.safety); setMood('happy'); return }
       if (r.learned?.length) { setToast(r.learned[0]); setParty((p) => p + 1); setMood('wow'); setTimeout(() => setToast(null), 4200); setTimeout(() => setMood('happy'), 1800) } else setMood('happy')
@@ -121,7 +121,7 @@ export default function Chat({ kid, classId, onClass, mock }) {
         setRec(r)
         const text = await r.done
         setRec(null)
-        if (text) await send({ text }); else setError("I couldn't hear that. Tap the mic and try again 🎤")
+        if (text) await send({ text }); else setError("सुनाई नहीं दिया। माइक दबाकर फिर बोलो 🎤")
         return
       }
       const r = await startRecording({})
@@ -164,9 +164,9 @@ export default function Chat({ kid, classId, onClass, mock }) {
           <div className="ring-pulse" /><div className="ring-pulse d2" />
           <Chintu mood="wave" size={210} className="float" />
         </div>
-        <h2 className="ring-title">Chintu is calling you! 📞</h2>
-        <p className="sub">He wants to chat with you, {kid.name}!</p>
-        <button className="btn btn-green big shake" onClick={pickUp}>📞 Pick up!</button>
+        <h2 className="ring-title">चिंटू तुम्हें फ़ोन कर रहा है! 📞</h2>
+        <p className="sub">वो तुमसे बात करना चाहता है, {kid.name}!</p>
+        <button className="btn btn-green big shake" onClick={pickUp}>📞 फ़ोन उठाओ!</button>
       </div>
     )
   }
@@ -192,7 +192,7 @@ export default function Chat({ kid, classId, onClass, mock }) {
 
       {done ? (
         <div className="done-row">
-          {!blocked && <button className="btn btn-primary big" disabled={busy} onClick={nextTopic}>Chat about something new ▶</button>}
+          {!blocked && <button className="btn btn-primary big" disabled={busy} onClick={nextTopic}>कुछ नया बताओ ▶</button>}
         </div>
       ) : (
         <div className="controls">
@@ -201,14 +201,15 @@ export default function Chat({ kid, classId, onClass, mock }) {
               <button className={`mic ${rec ? 'on' : ''}`} onClick={toggleMic} disabled={busy} aria-label={rec ? 'stop' : 'speak'}>{busy ? '…' : rec ? '■' : '🎤'}</button>
             </div>
           )}
-          <p className="hint">{rec ? 'Listening… tap to finish' : (!mock || browserVoice) ? 'Tap the mic and talk to Chintu — Hindi, Hinglish or your own boli!' : 'Type to chat with Chintu (no voice key yet):'}</p>
+          <p className="hint">{rec ? 'सुन रहा हूँ… बोल लो, फिर माइक दबाओ' : (!mock || browserVoice) ? 'माइक दबाओ और चिंटू से बात करो: हिंदी, हिंग्लिश या अपनी बोली में!' : 'Type to chat with Chintu (no voice key yet):'}</p>
           {mock && !browserVoice && (
             <div className="chips">
               {['हाँ', item?.home_example, item?.textbook].filter(Boolean).map((s) => <button key={s} className="chip" disabled={busy} onClick={() => send({ text: s })}>{s}</button>)}
             </div>
           )}
-          <form className="typed" onSubmit={(e) => { e.preventDefault(); if (typed.trim() && !busy) { send({ text: typed }); setTyped('') } }}>
-            <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="…or type / dictate here (Hinglish is fine)" autoFocus />
+          <button type="button" className="chip wispr-chip" onClick={() => document.querySelector('.typed input')?.focus()}>🎙 Use Wispr Flow: tap the box, press your Flow key, speak</button>
+          <form className="typed" onSubmit={(e) => { e.preventDefault(); if (typed.trim() && !busy) { send({ text: typed, typed: true }); setTyped('') } }}>
+            <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="…या यहाँ लिखो (हिंग्लिश चलेगा)" autoFocus />
           </form>
         </div>
       )}

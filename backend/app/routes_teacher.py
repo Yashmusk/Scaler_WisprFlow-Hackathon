@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from . import core, db
+from . import core, db, languages
 
 router = APIRouter(prefix="/api")
 
@@ -50,6 +50,7 @@ def my_classes(teacher_id: str):
 class ClassIn(BaseModel):
     name: str = Field(min_length=1, max_length=60)
     subject: str = "evs"
+    language: str = "hi"   # language taught in class. Chintu teaches its words while chatting in each child's home boli
 
 
 @router.post("/teacher/{teacher_id}/classes")
@@ -62,10 +63,11 @@ def create_class(teacher_id: str, b: ClassIn):
         cid = db.new_id()
         code = db.class_code(c)
         c.execute(
-            "INSERT INTO classes (id, teacher_id, name, subject, code) VALUES (?,?,?,?,?)",
-            (cid, teacher_id, b.name.strip(), b.subject, code),
+            "INSERT INTO classes (id, teacher_id, name, subject, code, language) VALUES (?,?,?,?,?,?)",
+            (cid, teacher_id, b.name.strip(), b.subject, code, languages.pair(None, b.language)[1].code),
         )
-    return {"id": cid, "name": b.name.strip(), "subject": b.subject, "code": code, "students": 0}
+    return {"id": cid, "name": b.name.strip(), "subject": b.subject, "code": code, "students": 0,
+            "language": languages.pair(None, b.language)[1].code}
 
 
 @router.get("/class/{class_id}/dashboard")
@@ -88,6 +90,11 @@ def dashboard(class_id: str, teacher_id: str):
             f"WHERE a.child_id IN ({','.join('?' * len(kid_ids)) or 'NULL'}) AND a.category != 'inappropriate' ORDER BY a.id DESC LIMIT 20",
             kid_ids,
         ).fetchall()
+        flags = c.execute(
+            f"SELECT f.*, ch.name FROM review_flags f JOIN children ch ON ch.id=f.child_id "
+            f"WHERE f.child_id IN ({','.join('?' * len(kid_ids)) or 'NULL'}) AND f.status='open' ORDER BY f.id DESC LIMIT 60",
+            kid_ids,
+        ).fetchall()
         votes: dict[int, list[dict]] = defaultdict(list)
         for r in c.execute("SELECT * FROM word_votes ORDER BY id").fetchall():
             votes[r["word_id"]].append({"voter": r["voter"], "verdict": r["verdict"], "suggestion": r["suggestion"]})
@@ -98,11 +105,12 @@ def dashboard(class_id: str, teacher_id: str):
             ).fetchall()
         }
 
-    items = {it["id"]: it for it in core.items_for_subject(cl["subject"])}
+    items = {it["id"]: it for it in core.items_for(cl["subject"], class_id)}
     per = {iid: {"first": {}, "dialect_words": defaultdict(int), "outcomes": defaultdict(int)} for iid in items}
     stu = {
         k["id"]: {
             "id": k["id"], "name": k["name"], "avatar": k["avatar"], "language": k["language"],
+            "class_language": languages.pair(k["language"], cl["language"])[1].code,
             "turns": 0, "last_active": None, "latest": {}, "latest_ask": {}, "home_words": set(),
             "answers": 0, "correct": 0,
         } for k in kids
@@ -185,6 +193,10 @@ def dashboard(class_id: str, teacher_id: str):
         pts = db.points(s["id"])
         students.append({
             "id": s["id"], "name": s["name"], "avatar": s["avatar"], "language": s["language"],
+            "class_language": s["class_language"],
+            "flags": [{"id": f["id"], "kind": f["kind"], "said": f["said"], "note": f["note"]} for f in flags if f["child_id"] == s["id"]],
+            "unknown_words": [{"heard": r["heard"], "word": items[r["item_id"]]["textbook"]} for r in pending
+                              if r["child_id"] == s["id"] and r["item_id"] in items],
             "turns": s["turns"], "last_active": s["last_active"], "accuracy": acc, "game_answers": s["answers"],
             "points": pts["total"], "level": pts["title"], "gap_words": gap,
             "mastered": sum(1 for o in lat.values() if o == "mastered"),
@@ -195,10 +207,16 @@ def dashboard(class_id: str, teacher_id: str):
     students.sort(key=lambda x: x["name"].lower())
 
     return {
-        "class": {"id": cl["id"], "name": cl["name"], "subject": cl["subject"], "code": cl["code"]},
+        "class": {"id": cl["id"], "name": cl["name"], "subject": cl["subject"], "code": cl["code"], "language": cl["language"]},
         "children": len(kids),
         "items": out_items,
         "students": students,
+        "review": [
+            {"id": f["id"], "child": f["name"], "kind": f["kind"], "said": f["said"], "note": f["note"], "at": f["created_at"],
+             "emoji": core.ITEMS[f["item_id"]]["emoji"] if f["item_id"] in core.ITEMS else "",
+             "word": core.ITEMS[f["item_id"]]["textbook"] if f["item_id"] in core.ITEMS else ""}
+            for f in flags
+        ],
         "safety": [{"id": a["id"], "child": a["name"], "category": a["category"], "quote": a["quote"], "at": a["created_at"]} for a in alerts],
         "insights": {"needs_support": needs_support, "quiet_achievers": quiet_achievers},
         "games": {g: {**v, "accuracy": round(v["correct"] / v["answers"] * 100)} for g, v in by_game.items()},

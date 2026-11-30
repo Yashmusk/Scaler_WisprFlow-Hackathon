@@ -245,3 +245,132 @@ export function BoliBridge({ items, onDone, onQuit }) {
     </GameFrame>
   )
 }
+
+// 8. Trace the Word: trace the dotted word with a finger, mouse or trackpad. Fully offline, works in every script.
+const TW = 560
+const TH = 220
+const FONT = (px) => `700 ${px}px "Baloo 2", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans", sans-serif`
+
+function paintWord(ctx, word, { fill, stroke, lineWidth, dash }) {
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  let size = 150
+  do { ctx.font = FONT(size); size -= 6 } while (ctx.measureText(word).width > TW - 70 && size > 40)
+  if (fill) { ctx.fillStyle = fill; ctx.fillText(word, TW / 2, TH / 2) }
+  if (stroke) {
+    ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.lineJoin = 'round'
+    ctx.setLineDash(dash || [])
+    ctx.strokeText(word, TW / 2, TH / 2)
+  }
+}
+
+function pixels(word, opts) {
+  const c = document.createElement('canvas')
+  c.width = TW; c.height = TH
+  const ctx = c.getContext('2d')
+  paintWord(ctx, word, opts)
+  return ctx.getImageData(0, 0, TW, TH).data
+}
+
+export function TraceWord({ items, tts, onDone, onQuit }) {
+  const rounds = useRounds(items, 4)
+  const [i, setI] = useState(0)
+  const [res, setRes] = useState([])
+  const [clears, setClears] = useState(0)
+  const [cover, setCover] = useState(0)
+  const [msg, setMsg] = useState('Trace the dotted word with your finger!')
+  const [ok, setOk] = useState(false)
+  const guide = useRef(null)
+  const ink = useRef(null)
+  const mask = useRef(null)
+  const drawing = useRef(false)
+  const last = useRef(null)
+  const cur = rounds[i]
+
+  useEffect(() => {
+    let alive = true
+    setCover(0); setOk(false); setClears(0); setMsg('Trace the dotted word with your finger!')
+    ink.current.getContext('2d').clearRect(0, 0, TW, TH)
+    speak(cur.textbook, tts)
+    document.fonts.ready.then(() => {
+      if (!alive) return
+      const g = guide.current.getContext('2d')
+      g.clearRect(0, 0, TW, TH)
+      paintWord(g, cur.textbook, { fill: '#efe7ff' })
+      paintWord(g, cur.textbook, { stroke: '#a78bfa', lineWidth: 3, dash: [2, 9] })
+      mask.current = {
+        glyph: pixels(cur.textbook, { fill: '#000' }),                                   // the letters themselves
+        zone: pixels(cur.textbook, { fill: '#000', stroke: '#000', lineWidth: 46 }),     // letters + a forgiving border
+      }
+    })
+    return () => { alive = false }
+  }, [cur, tts])
+
+  const pos = (e) => {
+    const r = ink.current.getBoundingClientRect()
+    return { x: ((e.clientX - r.left) * TW) / r.width, y: ((e.clientY - r.top) * TH) / r.height }
+  }
+  const line = (a, b) => {
+    const ctx = ink.current.getContext('2d')
+    ctx.strokeStyle = '#ff5fa2'; ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.lineJoin = 'round'
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
+  }
+
+  function measure() {
+    if (!mask.current) return
+    const d = ink.current.getContext('2d').getImageData(0, 0, TW, TH).data
+    let glyph = 0, hit = 0, inkN = 0, inZone = 0
+    for (let p = 3; p < d.length; p += 4) {
+      const a = d[p] > 40
+      const g = mask.current.glyph[p] > 40
+      if (g) { glyph++; if (a) hit++ }
+      if (a) { inkN++; if (mask.current.zone[p] > 40) inZone++ }
+    }
+    if (!inkN) return
+    const coverage = glyph ? hit / glyph : 0
+    const precision = inZone / inkN
+    setCover(Math.round(coverage * 100))
+    if (coverage >= 0.7 && precision >= 0.6) {
+      setOk(true); setMsg('Wow! Perfect tracing! ⭐')
+      const next = [...res, { item_id: cur.id, correct: clears === 0 }]
+      setTimeout(() => { if (i + 1 >= rounds.length) onDone(next); else { setRes(next); setI(i + 1) } }, 1200)
+    } else if (precision < 0.6) setMsg('Stay close to the dotted word 🙂')
+    else setMsg('Good! Keep tracing the rest of the word ✍️')
+  }
+
+  const down = (e) => {
+    if (ok) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drawing.current = true
+    last.current = pos(e)
+    line(last.current, last.current)
+  }
+  const move = (e) => {
+    if (!drawing.current) return
+    const p = pos(e)
+    line(last.current, p)
+    last.current = p
+  }
+  const up = () => { if (drawing.current) { drawing.current = false; measure() } }
+  const clear = () => {
+    ink.current.getContext('2d').clearRect(0, 0, TW, TH)
+    setCover(0); setClears((n) => n + 1); setMsg('Fresh start! Trace the dotted word ✍️')
+  }
+
+  return (
+    <GameFrame title="Trace the Word" emoji="✍️" round={i + 1} total={rounds.length} onQuit={onQuit}>
+      <div className="big-emoji small pop" key={cur.id}>{cur.emoji}</div>
+      <p className="hint">{msg}</p>
+      <div className={`trace-box ${ok ? 'ok' : ''}`}>
+        <canvas ref={guide} width={TW} height={TH} />
+        <canvas ref={ink} width={TW} height={TH} className="ink"
+          onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
+      </div>
+      <div className="lvl"><span style={{ width: `${Math.min(100, cover)}%` }} /></div>
+      <div className="trace-actions">
+        <button className="btn btn-ghost" onClick={() => speak(cur.textbook, tts)}>🔊 Hear it</button>
+        <button className="btn btn-ghost" onClick={clear} disabled={ok}>🧽 Start again</button>
+      </div>
+    </GameFrame>
+  )
+}

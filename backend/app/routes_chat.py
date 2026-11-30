@@ -5,9 +5,9 @@ import httpx
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 from pydantic import BaseModel, Field
 
-from . import ai, chat, config, core, db, languages, lines, memory, safety
+from . import ai, chat, config, core, db, languages, lines, memory, safety, style
 from .matcher import match
-from .routes_kid import get_child, hear
+from .routes_kid import child_langs, get_child, hear
 
 router = APIRouter(prefix="/api/chat")
 MAX_STEPS = 7   # a topic never drags on: wrap up by this turn
@@ -68,20 +68,21 @@ async def start(b: StartIn):
     item = core.ITEMS.get(b.item_id)
     if not item:
         raise HTTPException(404, "unknown topic")
-    lang = languages.get(child["language"])
+    home, cls = child_langs(child, b.class_id)
+    lang = home   # Chintu speaks the home boli; `cls` is the language of the school words
     blocked = gate(b.child_id, lang)
     if blocked:
-        return {"say": blocked, "blocked": True}
-    v = core.view(item, lang)
+        return {"say": style.render(blocked, style.current(b.child_id)), "spoken": blocked, "blocked": True}
+    v = core.view(item, cls, home)
     say = chat.scripted_open(lang.lesson, v)
-    if config.HAS_LLM and (lang.level == "ai" or lang.lesson not in ("hi", "en") or child["sessions"] > 1):
+    if config.HAS_LLM and (lang.level in ("ai", "dialect") or lang.lesson not in ("hi", "en") or child["sessions"] > 1):
         try:
             say = await asyncio.wait_for(ai.polish(say, lang, memory.render(memory.context(b.child_id)), purpose="opening a friendly chat about a picture"), 7)
         except asyncio.TimeoutError:
             pass
     memory.message(b.child_id, "chintu", say)
     memory.add(b.child_id, "topic", f"{v['emoji']} {v['meaning']}", item["id"])
-    return {"say": say, "blocked": False, "step": 0}
+    return {"say": style.render(say, style.current(b.child_id)), "spoken": say, "blocked": False, "step": 0}
 
 
 class TurnIn(BaseModel):
@@ -93,6 +94,7 @@ class TurnIn(BaseModel):
     home_word: str | None = None
     audio_b64: str | None = None
     text: str | None = None
+    typed: bool = False        # True when the child typed it (not spoken): used to learn how they write
 
 
 @router.post("/turn")
@@ -101,15 +103,23 @@ async def turn(t: TurnIn, background: BackgroundTasks):
     item = core.ITEMS.get(t.item_id)
     if not item:
         raise HTTPException(404, "unknown topic")
-    lang = languages.get(child["language"])
+    home, cls = child_langs(child, t.class_id)
+    lang = home   # Chintu speaks the home boli; `cls` is the language of the school words
     L = lines.get(lang.lesson)
+    pref = style.current(t.child_id)   # native script or Roman (Hinglish): how this child writes
     blocked = gate(t.child_id, lang)
     if blocked:
-        return {"say": blocked, "blocked": True, "done": True, "step": t.step, "tries": 0, "heard": "", "learned": []}
+        return {"say": style.render(blocked, pref), "spoken": blocked, "blocked": True, "done": True, "step": t.step, "tries": 0, "heard": "", "learned": []}
 
-    v = core.view(item, lang)
+    v = core.view(item, cls, home)
     approved = db.approved_variants(item["id"], v["word_lang"])
     heard = await hear(t.audio_b64, t.text, lang, core.dictionary_for(v, approved))
+
+    if t.typed and heard.strip():
+        pref = style.update(t.child_id, heard)   # studies the child's typing; switches after 5 of the last 6 messages
+
+    def show(text: str) -> str:
+        return style.render(text, pref)
 
     # ---- safety first, with or without an LLM ----
     category = safety.classify(heard)
@@ -118,7 +128,7 @@ async def turn(t: TurnIn, background: BackgroundTasks):
         say = safety.text(lang.lesson, "crisis_child")
         memory.message(t.child_id, "child", heard)
         memory.message(t.child_id, "chintu", say)
-        return {"say": say, "heard": heard, "done": True, "step": t.step, "tries": 0, "home_word": t.home_word,
+        return {"say": show(say), "spoken": say, "heard": heard, "done": True, "step": t.step, "tries": 0, "home_word": t.home_word,
                 "safety": alert, "learned": [], "match": {"kind": "unknown", "word": None}}
     if category == "inappropriate":
         say = safety.text(lang.lesson, "redirect")
@@ -126,7 +136,7 @@ async def turn(t: TurnIn, background: BackgroundTasks):
             c.execute("INSERT INTO safety_alerts (child_id, class_id, category, quote, status) VALUES (?,?,?,?, 'logged')",
                       (t.child_id, t.class_id, category, heard.strip()[:300]))
         memory.message(t.child_id, "chintu", say)
-        return {"say": say, "heard": "…", "done": False, "step": t.step, "tries": t.tries, "home_word": t.home_word,
+        return {"say": show(say), "spoken": say, "heard": "…", "done": False, "step": t.step, "tries": t.tries, "home_word": t.home_word,
                 "learned": [], "match": {"kind": "unknown", "word": None}}
 
     m = match(heard, v, approved)
@@ -134,17 +144,18 @@ async def turn(t: TurnIn, background: BackgroundTasks):
     home_word, done, next_step, tries = t.home_word, False, t.step + 1, 0
     new_homes: list[str] = []
     facts: list[str] = []
+    concerns: list[str] = []
     say = None
 
     if config.HAS_LLM:
         history = mem_ctx.get("recent", []) + [f"child: {heard}"]
         known = [w for ws in v["dialects"].values() for w in ws if w != v["textbook"]][:4]
         try:
-            r = await asyncio.wait_for(chat.converse(lang, child["name"], v, memory.render(mem_ctx), history, t.step, known), 20)
+            r = await asyncio.wait_for(chat.converse(lang, cls, child["name"], v, memory.render(mem_ctx), history, t.step, known, item.get("note", "")), 20)
         except asyncio.TimeoutError:
             r = None
         if r:
-            say, done, facts = r["reply"], r["topic_done"], r["facts"]
+            say, done, facts, concerns = r["reply"], r["topic_done"], r["facts"], r["concerns"]
             new_homes = r["home_words"]
             if not safety.reply_is_safe(say):
                 say, done = safety.text(lang.lesson, "redirect"), False
@@ -162,9 +173,18 @@ async def turn(t: TurnIn, background: BackgroundTasks):
 
     # ---- learn: home words -> memory (+ teacher/family check if the app doesn't know the word yet) ----
     learned = []
+    flagged_other: set[str] = set()   # one flag per mix-up per turn, even if the AI lists the word twice
     for hw in new_homes:
         hm = match(hw, v, approved)
         if hm.kind == "unknown":
+            other = core.find_other(hw, item["id"], cls, home)
+            if other and other["id"] in flagged_other:
+                continue
+            if other:   # not a new home word: the child named a DIFFERENT thing. Teacher reviews it; never saved as a word.
+                flagged_other.add(other["id"])
+                db.add_flag(t.child_id, t.class_id, item["id"], "confusion", hw,
+                            f"Said “{hw}”, which means {other['meaning']} ({other['textbook']}), not {v['meaning']} ({v['textbook']})")
+                continue
             with db.connect() as c:
                 dup = c.execute("SELECT 1 FROM new_words WHERE item_id=? AND heard=? AND status='pending' AND child_id IS ?",
                                 (item["id"], hw, t.child_id)).fetchone()
@@ -179,6 +199,8 @@ async def turn(t: TurnIn, background: BackgroundTasks):
             learned.append({"home": m.word, "school": v["textbook"]})
     for f in facts:
         memory.add(t.child_id, "fact", f)
+    for note in concerns:
+        db.add_flag(t.child_id, t.class_id, item["id"], "ai_concern", heard, note)
 
     outcome = "mastered" if (m.kind == "textbook" and t.step >= 1) else ("knew_textbook" if m.kind == "textbook" else None)
     if outcome == "mastered":
@@ -193,5 +215,5 @@ async def turn(t: TurnIn, background: BackgroundTasks):
     memory.message(t.child_id, "chintu", say)
     background.add_task(memory.maybe_summarize, t.child_id)
 
-    return {"heard": heard, "say": say, "step": next_step, "tries": tries, "home_word": home_word, "done": done,
+    return {"heard": heard, "say": show(say), "spoken": say, "script": pref, "step": next_step, "tries": tries, "home_word": home_word, "done": done,
             "learned": learned, "match": {"kind": m.kind, "word": m.word}, "outcome": outcome}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api'
 import Chintu from '../Chintu'
-import { Bubbles, LangSelect, Logo } from '../fx'
+import { Bubbles, Confetti, LangSelect, Logo } from '../fx'
 import { stopSpeaking } from '../speech'
 import Games from '../games/Games'
 import Diary from './Diary'
@@ -18,6 +18,7 @@ function Welcome({ langs, onJoined }) {
   const [code, setCode] = useState('')
   const [avatar, setAvatar] = useState(AVATARS[0])
   const [language, setLanguage] = useState('hi')
+  const [classLang, setClassLang] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -25,7 +26,7 @@ function Welcome({ langs, onJoined }) {
     e.preventDefault()
     setBusy(true); setError('')
     try {
-      const r = await api.join({ name, class_code: code, avatar, language })
+      const r = await api.join({ name, class_code: code, avatar, language, class_language: code.trim() ? undefined : classLang || undefined })
       onJoined(r.kid, r.class_id)
     } catch (err) {
       setError(err.message)
@@ -37,28 +38,37 @@ function Welcome({ langs, onJoined }) {
   return (
     <form className="welcome card pop" onSubmit={submit}>
       <Chintu mood="wave" size={170} />
-      <h2>Hi friend! I'm <span className="hl">Chintu</span> 🐯</h2>
-      <p className="sub">Let's play word games together. Tell me about you!</p>
+      <h2>नमस्ते दोस्त! मैं <span className="hl">चिंटू</span> हूँ 🐯</h2>
+      <p className="sub">आओ, शब्दों के खेल खेलें! पहले अपने बारे में बताओ। <span className="muted">(Tell me about you!)</span></p>
 
-      <label htmlFor="name">What's your name?</label>
+      <label htmlFor="name">तुम्हारा नाम क्या है? <span className="muted">What's your name?</span></label>
       <input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" maxLength={40} required />
 
-      <label>Pick your buddy</label>
+      <label>अपना साथी चुनो 🐾</label>
       <div className="avatars">
         {AVATARS.map((a) => (
           <button type="button" key={a} className={`avatar ${a === avatar ? 'on' : ''}`} onClick={() => setAvatar(a)} aria-label={`avatar ${a}`}>{a}</button>
         ))}
       </div>
 
-      <label htmlFor="lang">Which boli / language do you speak at home?</label>
+      <label htmlFor="lang">Which boli / language do you speak at home? 🏠</label>
       <LangSelect id="lang" langs={langs} value={language} onChange={setLanguage} />
 
       <label htmlFor="code">Class code from your teacher <span className="muted">(optional)</span></label>
       <input id="code" className="code-input" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="BOL-XXXX" maxLength={10} />
-      <p className="fine">No code? No problem — you can play on your own and join a class later from the Me tab.</p>
+      <p className="fine">No code? No problem — you can play on your own and join a class later from the Me tab. Chintu talks to you in your home boli and teaches the words of the language used in your class (your teacher sets it).</p>
+      {!code.trim() && (
+        <>
+          <label htmlFor="cl">Language taught at your school 📘 <span className="muted">(optional)</span></label>
+          <select id="cl" value={classLang} onChange={(e) => setClassLang(e.target.value)}>
+            <option value="">Same as my home language</option>
+            {langs.filter((l) => l.level === 'full').map((l) => <option key={l.code} value={l.code}>{l.native} · {l.name}</option>)}
+          </select>
+        </>
+      )}
 
       {error && <div className="error">{error}</div>}
-      <button className="btn btn-primary big" disabled={busy || !name.trim()}>{busy ? '…' : "Let's go! 🚀"}</button>
+      <button className="btn btn-primary big" disabled={busy || !name.trim()}>{busy ? '…' : 'चलो शुरू करें! 🚀'}</button>
     </form>
   )
 }
@@ -71,6 +81,10 @@ export default function KidApp() {
   const [mock, setMock] = useState(false)
   const [loading, setLoading] = useState(true)
   const [offline, setOffline] = useState(false)
+  const [feedback, setFeedback] = useState([])   // teacher reviews the child has not seen yet
+  const kidId = kid?.id
+  useEffect(() => { if (kidId) api.feedback(kidId).then(setFeedback).catch(() => {}) }, [kidId, tab])
+  const closeFeedback = () => { const f = feedback[0]; setFeedback((l) => l.slice(1)); if (f) api.feedbackSeen(kidId, f.id).catch(() => {}) }
 
   useEffect(() => {
     api.languages().then(setLangs).catch(() => setOffline(true))
@@ -98,6 +112,19 @@ export default function KidApp() {
   return (
     <div className="kid-shell">
       <Bubbles />
+      {feedback.length > 0 && (
+        <div className="modal-back">
+          <Confetti n={36} />
+          <div className="modal card pop" role="dialog" aria-label="message from your teacher">
+            <Chintu mood="wow" size={110} />
+            <h2>💌 टीचर का संदेश</h2>
+            <p className="sub">{feedback[0].teacher} · {feedback[0].title}</p>
+            <div className="big-stars">{'⭐'.repeat(feedback[0].stars)}</div>
+            {feedback[0].teacher_note && <div className="quote">“{feedback[0].teacher_note}”</div>}
+            <button className="btn btn-primary big" onClick={closeFeedback}>धन्यवाद! 🙏</button>
+          </div>
+        </div>
+      )}
       <header className="kid-top">
         <Logo />
         {kid && <button className="me-chip" onClick={() => nav('me')} aria-label="my profile"><span>{kid.avatar}</span>{kid.name} · ⭐ {kid.points?.total ?? 0}</button>}
@@ -113,7 +140,7 @@ export default function KidApp() {
         ) : tab === 'play' ? (
           <Chat kid={kid} classId={classId} onClass={pickClass} mock={mock} />
         ) : tab === 'games' ? (
-          <Games kid={kid} classId={classId} onPoints={() => api.kid(kid.id).then(setKid).catch(() => {})} />
+          <Games kid={kid} classId={classId} onTalk={() => nav('play')} onPoints={() => api.kid(kid.id).then(setKid).catch(() => {})} />
         ) : tab === 'diary' ? (
           <Diary kid={kid} />
         ) : tab === 'settings' ? (
@@ -125,7 +152,7 @@ export default function KidApp() {
 
       {kid && (
         <nav className="kid-nav" aria-label="main">
-          {[['play', '🗣️', 'Talk'], ['games', '🎲', 'Games'], ['diary', '📖', 'Diary'], ['me', '🌈', 'Me'], ['settings', '⚙️', 'Settings']].map(([id, emoji, label]) => (
+          {[['play', '🗣️', 'बातें'], ['games', '🎲', 'खेल'], ['diary', '📖', 'डायरी'], ['me', '🌈', 'मैं'], ['settings', '⚙️', 'सेटिंग']].map(([id, emoji, label]) => (
             <button key={id} className={tab === id ? 'on' : ''} onClick={() => nav(id)}>
               <span className="nav-emoji">{emoji}</span>{label}
             </button>

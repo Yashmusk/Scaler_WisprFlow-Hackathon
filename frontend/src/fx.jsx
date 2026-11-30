@@ -46,14 +46,15 @@ export function Logo({ size = 'md' }) {
 }
 
 // Grouped language picker used by the kid login, profile, and elders form.
-export function LangSelect({ langs, value, onChange, id }) {
+export function LangSelect({ langs, value, onChange, id, levels }) {
+  if (levels) langs = langs.filter((l) => levels.includes(l.level))
   const group = (level) => langs.filter((l) => l.level === level)
   const opt = (l) => <option key={l.code} value={l.code}>{l.native} · {l.name}</option>
   return (
     <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
-      <optgroup label="Hindi-belt boli (घर की बोली)">{group('dialect').map(opt)}</optgroup>
+      {group('dialect').length > 0 && <optgroup label="Hindi-belt boli (घर की बोली)">{group('dialect').map(opt)}</optgroup>}
       <optgroup label="Languages">{langs.filter((l) => l.level === 'full').map(opt)}</optgroup>
-      <optgroup label="More (smarter with an AI key)">{group('ai').map(opt)}</optgroup>
+      {group('ai').length > 0 && <optgroup label="More (smarter with an AI key)">{group('ai').map(opt)}</optgroup>}
     </select>
   )
 }

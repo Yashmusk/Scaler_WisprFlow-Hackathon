@@ -57,7 +57,7 @@ export default function Me({ kid, langs, mock, classId, onKid, onClass, onLeave 
         <Chintu mood="happy" size={100} />
         <div>
           <h2>{kid.avatar} {kid.name}</h2>
-          <label htmlFor="mylang">My boli / language</label>
+          <label htmlFor="mylang">The language I speak at home 🏠</label>
           <LangSelect id="mylang" langs={langs} value={kid.language} onChange={(language) => run(() => api.updateKid(kid.id, { language }))} />
         </div>
       </div>
@@ -66,9 +66,17 @@ export default function Me({ kid, langs, mock, classId, onKid, onClass, onLeave 
         <h3>📚 My classes</h3>
         {kid.classes.map((c) => (
           <button key={c.id} className={`class-row ${c.id === classId ? 'on' : ''}`} onClick={() => onClass(c.id)}>
-            <b>{c.name}</b><span>{c.subject.toUpperCase()} · {c.teacher}</span>
+            <b>{c.name}</b><span>{c.subject.toUpperCase()} · {c.teacher} · 📘 {(langs.find((l) => l.code === c.language) || {}).name}</span>
           </button>
         ))}
+        {kid.classes.length === 0 && (
+          <>
+            <label htmlFor="cl">Language taught at my school 📘</label>
+            <select id="cl" value={kid.class_language} onChange={(e) => run(() => api.updateKid(kid.id, { class_language: e.target.value }))}>
+              {langs.filter((l) => l.level === 'full').map((l) => <option key={l.code} value={l.code}>{l.native} · {l.name}</option>)}
+            </select>
+          </>
+        )}
         <form className="inline" onSubmit={joinAnother}>
           <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Another class code" maxLength={10} />
           <button className="btn btn-teal" disabled={!code.trim()}>Join</button>

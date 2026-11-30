@@ -136,9 +136,13 @@ def test_unknown_word_goes_to_teacher_review(client, world):
     assert say(client, world, stage="ask", text="बरसाती")["match"]["kind"] == "dialect"
 
 
-def test_gujarati_child_gets_gujarati_chintu(client, world):
-    client.put(f"/api/kid/{world['kid']}", json={"language": "gu"})
-    r = say(client, world, stage="ask", text="છત્રી")
+def test_gujarati_class_teaches_gujarati_words(client, world):
+    # The class language is set by the teacher; Chintu then teaches that language's words.
+    cl = client.post(f"/api/teacher/{world['tid']}/classes", json={"name": "3-G", "subject": "evs", "language": "gu"}).json()
+    j = client.post("/api/kid/join", json={"name": "Mehul", "class_code": cl["code"], "language": "gu"}).json()
+    r = client.post("/api/turn", json={"child_id": j["kid"]["id"], "class_id": cl["id"], "item_id": "chhatri", "stage": "ask", "text": "છત્રી"})
+    assert r.status_code == 200
+    r = r.json()
     assert r["match"]["kind"] == "textbook" and "છત્રી" in r["say"]
 
 
@@ -180,7 +184,9 @@ def test_mock_mode_rejects_audio_only(client, world):
 
 def test_subject_filter(client, world):
     items = client.get("/api/items", params={"child_id": world["kid"], "class_id": world["cid"]}).json()["items"]
-    assert {i["id"] for i in items} == {"chhatri", "ladka", "subah", "mendhak", "billi", "roti"}
+    ids = {i["id"] for i in items}
+    assert {"chhatri", "ladka", "subah", "mendhak", "billi", "roti", "gaay", "nadi"} <= ids   # EVS words only
+    assert "chand" not in ids and "aadha" not in ids                                           # science / maths excluded
 
 
 def test_signup_without_class_code(client):
@@ -188,7 +194,8 @@ def test_signup_without_class_code(client):
     assert j["class_id"] is None and j["kid"]["classes"] == []
     kid = j["kid"]["id"]
     items = client.get("/api/items", params={"child_id": kid}).json()["items"]
-    assert len(items) == 14   # no class = all subjects
+    from app import core
+    assert len(items) == len([i for i in core.ITEMS.values() if not i.get("custom")]) >= 40   # no class = all subjects
     g = client.post("/api/greet", json={"child_id": kid}).json()
     assert g["say"] and g["item_id"]
     r = client.post("/api/turn", json={"child_id": kid, "item_id": "chhatri", "text": "છત્રી"})

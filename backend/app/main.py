@@ -4,11 +4,13 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import config, db, wispr
+from . import config, core, db, wispr
 from .routes_chat import router as chat_router
 from .routes_games import router as games_router
+from .routes_homework import router as homework_router
 from .routes_guardian import router as guardian_router
 from .routes_guru import router as guru_router
+from .routes_review import router as review_router
 from .routes_kid import router as kid_router
 from .routes_teacher import router as teacher_router
 from .routes_verify import router as verify_router
@@ -17,12 +19,15 @@ app = FastAPI(title="Bolona API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 db.init()
+core.load_custom()
 app.include_router(kid_router)
 app.include_router(teacher_router)
 app.include_router(guru_router)
 app.include_router(games_router)
 app.include_router(chat_router)
 app.include_router(guardian_router)
+app.include_router(review_router)
+app.include_router(homework_router)
 app.include_router(verify_router)
 
 

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Bolona — Pitch deck</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; color: #2d2250; }
+  .page { width: 297mm; height: 210mm; padding: 16mm 20mm; page-break-after: always; position: relative; overflow: hidden;
+          background: linear-gradient(135deg, #fff9ee 0%, #f3ecff 100%); }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 40pt; margin: 0 0 6mm; color: #7c3aed; line-height: 1.1; }
+  h2 { font-size: 25pt; margin: 0 0 6mm; color: #7c3aed; border-bottom: 3px solid #ffb020; padding-bottom: 2mm; }
+  h3 { font-size: 14pt; margin: 4mm 0 1.5mm; color: #d6336c; }
+  p, li { font-size: 13pt; line-height: 1.38; margin: 0 0 2.2mm; }
+  ul { margin: 0; padding-left: 6mm; }
+  .sub { font-size: 17pt; color: #5b4b8a; }
+  .cols { display: flex; gap: 10mm; }
+  .col { flex: 1; }
+  .box { background: #fff; border: 2px solid #e5d8ff; border-radius: 4mm; padding: 4mm 5mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 11.5pt; }
+  th, td { border: 1.5px solid #e5d8ff; padding: 2mm 3mm; text-align: left; vertical-align: top; background: #fff; }
+  th { background: #efe6ff; color: #5b21b6; }
+  .num { font-size: 30pt; font-weight: 800; color: #f97316; line-height: 1; }
+  .foot { position: absolute; left: 20mm; right: 20mm; bottom: 8mm; font-size: 9.5pt; color: #8a7aa8; display: flex; justify-content: space-between; }
+  .tag { display: inline-block; background: #7c3aed; color: #fff; border-radius: 99px; padding: 1mm 4mm; font-size: 11pt; margin-right: 2mm; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <h1>Bolona</h1>
+  <p class="sub">Learn school words in your own boli. A voice-first learning friend for children who speak a home dialect.</p>
+  <p><span class="tag">Theme: Inclusive education</span><span class="tag">Hackathon: Scaler x Wispr Flow, India Runs on Voice</span></p>
+  <div class="box" style="margin-top:10mm">
+    <p><b>One line:</b> the child teaches a cartoon tiger cub, Chintu, in their own boli; Chintu shows that the home word and the school word are both right, and the teacher finally sees whether a child lacks the concept or only the word.</p>
+    <p><b>Team:</b> Future billionaires &nbsp;·&nbsp; <b>Code:</b> github.com/Yashmusk/Scaler_WisprFlow-Hackathon &nbsp;·&nbsp; <b>Run:</b> docker compose up (no keys needed)</p>
+  </div>
+  <div class="foot"><span>Bolona pitch deck</span><span>1</span></div>
+</section>
+
+<section class="page">
+  <h2>1. The problem</h2>
+  <div class="cols">
+    <div class="col">
+      <ul>
+        <li>Millions of children in the Hindi belt and in multilingual homes speak Bhojpuri, Maithili, Marwari, Gujarati, Bengali and other home languages, but school teaches in another language.</li>
+        <li>Many children understand the lesson, but when asked for the school word they go silent: they only know the word in their home boli.</li>
+        <li>Their home word is treated as "wrong", so they speak less. Confidence drops.</li>
+        <li><b>Teachers cannot tell the difference</b> between a child who does not know the concept and one who only does not know the word. The fix is different in each case.</li>
+      </ul>
+    </div>
+    <div class="col box">
+      <h3 style="margin-top:0">Why it matters (verified figures)</h3>
+      <p><span class="num">24.80 crore</span><br>students enrolled in Indian schools in 2023-24 (UDISE+ 2023-24, Ministry of Education).</p>
+      <p><span class="num">23.4%</span><br>of rural Std III children in government schools could read Std II level text in 2024; about 27% across all school types (ASER 2024).</p>
+      <p>NEP 2020 recommends teaching in the home language or mother tongue at least up to Class 5, and NIPUN Bharat targets basic literacy and numeracy.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Sources: UDISE+ 2023-24 report; ASER 2024 national findings; NEP 2020</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <h2>2. Our users</h2>
+  <table>
+    <tr><th style="width:22%">User</th><th>Who they are</th><th style="width:34%">What Bolona gives them</th></tr>
+    <tr><td><b>Children (ages 6 to 9)</b></td><td>Classes 1 to 5, speaking a home boli, often with one shared phone per class or per family. Many cannot type well, so voice is the main input.</td><td>A friendly voice buddy that talks in their boli, never says their word is wrong, and remembers them.</td></tr>
+    <tr><td><b>Teachers</b></td><td>Government and low-fee school teachers with large classes, who need to know where each child is stuck.</td><td>A dashboard of concept-versus-word gaps, review flags, homework with feedback, and their own words for Chintu to teach.</td></tr>
+    <tr><td><b>Parents and grandparents</b></td><td>Often speak only the dialect; some use basic phones.</td><td>A private parent page (alerts, limits, pause), a demo call to share their words, and one-tap word checks on WhatsApp.</td></tr>
+    <tr><td><b>Buyers and partners</b></td><td>State education bodies (SCERTs), NGOs, CSR programmes.</td><td>Evidence of confidence and vocabulary growth per block and per dialect.</td></tr>
+  </table>
+  <div class="foot"><span>Bolona pitch deck</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <h2>3. The solution and the core voice flow</h2>
+  <p>The main task, learning a school word, is done by <b>speaking</b>. The child never has to type or read to take part.</p>
+  <ul>
+    <li><b>Chintu calls first.</b> The child picks up the call; Chintu greets them by name and remembers the last session.</li>
+    <li><b>Chintu speaks the child's home boli</b> and teaches the language the class is taught in (the teacher sets it). A Gujarati-speaking child in a Hindi class hears Gujarati from Chintu and learns the Hindi word.</li>
+    <li><b>The child teaches Chintu.</b> "What do you call it at home?" The child answers by voice: "chhata". If the answer is unclear Chintu asks once: "are you sure? did I hear wrong?"</li>
+    <li><b>Both words are right.</b> "At your home it is chhata, in the book it is chhatri." New home words are saved and the teacher approves them with one tap.</li>
+    <li><b>Memory.</b> Home words, mastered words, struggles and small facts are stored per child, so the next call continues without a break.</li>
+    <li><b>Works on any phone browser</b> in 24 languages and dialects, with matching across scripts (Devanagari, Gujarati, Bengali, Tamil and more, and Hinglish typed in Roman letters).</li>
+  </ul>
+  <div class="foot"><span>Bolona pitch deck</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <h2>4. What is built and working today</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Child app</h3>
+      <ul>
+        <li>Voice chat with Chintu (Gemini, with Groq Whisper fallback, or the browser microphone with no key)</li>
+        <li>Chintu writes back in the script the child types in (Hinglish or native script)</li>
+        <li>8 games with points and levels: drag and drop, trace with a finger, complete the word, make a sentence, memory flip, quizzes</li>
+        <li>Diary of words taught by the child and by elders; visible, deletable memory</li>
+        <li>Homework card, and a popup with the teacher's stars and note</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Teacher, parent and safety</h3>
+      <ul>
+        <li>Class codes, subjects and a class language set by the teacher</li>
+        <li>Three-bucket word dashboard, needs-support and quiet-achiever insights, game statistics</li>
+        <li>AI review flags (a cat called an umbrella) with accept or re-teach actions</li>
+        <li>Teacher words and concepts; homework with submit and review</li>
+        <li>Parent page, family demo call, WhatsApp word checks</li>
+        <li>Server-side safety checks with alerts to parents in their own language</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:4mm"><b>Quality:</b> 88 automated tests pass; the app starts with docker compose up and shows its main screen without any key.</p>
+  <div class="foot"><span>Bolona pitch deck</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <h2>5. What makes Bolona different</h2>
+  <ul>
+    <li><b>Concept versus word.</b> The dashboard separates "knows the idea, missing the school word" (a vocabulary job) from "does not know the idea yet" (a teaching job). This is the question teachers cannot answer today.</li>
+    <li><b>The home boli is respected.</b> It is never marked wrong; it becomes the bridge to the school word.</li>
+    <li><b>Voice-first for children who cannot type.</b> Typing, Hinglish and Wispr Flow dictation also work, and Chintu mirrors how the child writes.</li>
+    <li><b>Personal memory.</b> Every call continues where the last one stopped; the teacher can add words and concepts that Chintu teaches to each child in their own way.</li>
+    <li><b>Families are part of the loop.</b> Elders contribute dialect words; parents get alerts and controls; teachers verify new words.</li>
+    <li><b>Safe by design.</b> Fixed, reviewed responses to worrying words; no private details stored; parent controls; positive learning only (wrong answers never lose points).</li>
+  </ul>
+  <div class="foot"><span>Bolona pitch deck</span><span>6</span></div>
+</section>
+
+<section class="page">
+  <h2>6. Safety and privacy</h2>
+  <div class="cols">
+    <div class="col">
+      <ul>
+        <li>Every message is checked on the server for self-harm, abuse risk, bad words and private details, with or without an AI model.</li>
+        <li>Self-harm or abuse words get a fixed, caring reply (never improvised) that points to a trusted adult and to Childline 1098 and Tele-MANAS 14416.</li>
+        <li>The family is alerted with the child's own words, in each family member's language, and the teacher sees an alert. Bad words are gently redirected.</li>
+        <li>Chintu's replies are filtered, and he never asks for an address, phone number or school name; phone numbers, emails and links are never stored in memory.</li>
+      </ul>
+    </div>
+    <div class="col box">
+      <h3 style="margin-top:0">Parent controls and data</h3>
+      <ul>
+        <li>Pause chat, set a daily limit, see the safety log and what Chintu remembers, delete the memory.</li>
+        <li>Audio is sent to the speech provider and is not stored by us; we store the text of what was said.</li>
+        <li>Memory and data can be deleted by the child or parent.</li>
+        <li><b>Before a real pilot:</b> verifiable parental consent for under-18s (DPDP Act 2023), teacher and parent authentication, and a review of word lists and alert wording by native speakers and a child-safety expert.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Bolona pitch deck</span><span>7</span></div>
+</section>
+
+<section class="page">
+  <h2>7. Addressable market</h2>
+  <table>
+    <tr><th style="width:18%">Layer</th><th>Definition</th><th style="width:30%">Size and status</th></tr>
+    <tr><td><b>Total</b></td><td>Students enrolled in schools in India.</td><td><b>24.80 crore</b> (UDISE+ 2023-24).</td></tr>
+    <tr><td><b>Serviceable</b></td><td>Primary-class children (Classes 1 to 5) in the Hindi belt and other regions where the home boli differs from the school language, in government and low-fee schools.</td><td>To be sized state by state from UDISE+ enrolment tables and Census 2011 mother-tongue tables (we have not yet computed this figure).</td></tr>
+    <tr><td><b>First target</b></td><td>One block, one dialect (for example Bhojpuri), about 20 schools for an 8-week pilot.</td><td>A pilot target, not a measured number.</td></tr>
+  </table>
+  <h3>Who pays</h3>
+  <p>Children and parents never pay. Revenue comes from state education bodies (SCERTs), NGOs and company CSR budgets, per school per year, once the pilot shows learning and confidence gains. Policy fit: NEP 2020 (home-language instruction up to Class 5) and NIPUN Bharat (foundational literacy and numeracy).</p>
+  <div class="foot"><span>Sources: UDISE+ 2023-24; NEP 2020; Census 2011 language tables to be used for sizing</span><span>8</span></div>
+</section>
+
+<section class="page">
+  <h2>8. Third-party dependencies, cost and availability risks</h2>
+  <table>
+    <tr><th style="width:20%">Dependency</th><th style="width:20%">Used for</th><th style="width:30%">Cost and availability risk</th><th>What we do about it</th></tr>
+    <tr><td>Google Gemini API</td><td>Speech-to-text, Chintu's chat, memory summaries</td><td>Free tier has rate limits and can be overloaded (we observed temporary "high demand" errors). Paid use scales with minutes of speech.</td><td>Automatic fallback to Groq; keys are optional; self-hosted Whisper for scale; short timeouts so a child never waits.</td></tr>
+    <tr><td>Groq (open-source Whisper and a chat model)</td><td>Fallback speech and chat</td><td>Free tier limits; hosted models can be retired (a model we used was removed).</td><td>Model names are environment variables; open-source Whisper can be self-hosted.</td></tr>
+    <tr><td>Browser speech recognition and text-to-speech</td><td>Free voice with no key</td><td>Works in Chrome, Edge and Android only; Indian-language device voices vary.</td><td>Falls back to a Hindi voice and to typing.</td></tr>
+    <tr><td>Wispr Flow</td><td>Optional dictation into the text box and for building by voice</td><td>No API keys are issued for this hackathon.</td><td>The product does not depend on it; a key is optional.</td></tr>
+    <tr><td>Hosting and database</td><td>Server and storage</td><td>SQLite is enough for a pilot; one server.</td><td>Move to PostgreSQL and a managed host when schools grow.</td></tr>
+    <tr><td>Telephony (future)</td><td>Real calls to basic keypad phones</td><td>Paid, per minute; number rental in India needs approvals.</td><td>Demo call today; call logic already isolated for an IVR webhook.</td></tr>
+  </table>
+  <div class="foot"><span>Bolona pitch deck</span><span>9</span></div>
+</section>
+
+<section class="page">
+  <h2>9. Go-to-market and launch plan</h2>
+  <table>
+    <tr><th style="width:18%">Phase</th><th>What happens</th><th style="width:28%">What we measure</th></tr>
+    <tr><td><b>Now</b></td><td>Working prototype, open code, runs with docker compose. Verify dialect words with native-speaker teachers.</td><td>Demo feedback from teachers.</td></tr>
+    <tr><td><b>Pilot (8 weeks)</b></td><td>One block, one dialect, about 20 schools, one shared phone per classroom. Add consent, authentication and offline-first for low connectivity. Teachers onboard with a class code in minutes.</td><td>Words moved from "knows concept, missing word" to "knows both"; share of children who speak up; teacher time saved.</td></tr>
+    <tr><td><b>Scale</b></td><td>More dialects through teacher-approved word lists and elder contributions; state-level partnerships with SCERTs and NGOs; WhatsApp weekly updates to parents; IVR for grandparents on basic phones.</td><td>Cost per active child; retention; learning gains by dialect.</td></tr>
+  </table>
+  <h3>Why it spreads</h3>
+  <p>Teachers join by sharing a class code. Families join through WhatsApp links. Every approved home word improves the app for every school in that dialect.</p>
+  <div class="foot"><span>Bolona pitch deck</span><span>10</span></div>
+</section>
+
+<section class="page">
+  <h2>10. Risks and how we handle them</h2>
+  <ul>
+    <li><b>Dialect accuracy.</b> Speech models are weaker on dialects. We match against a small expected set per picture, ask "are you sure?" once, and send unknown words to the teacher and to family for confirmation.</li>
+    <li><b>Wrong or unsafe AI output.</b> Server-side safety checks, fixed responses for crises, reply filtering, and teacher review flags for answers the AI doubts.</li>
+    <li><b>Children's data.</b> Minimal data, visible and deletable memory, parent controls; consent and authentication are required before any real pilot.</li>
+    <li><b>Connectivity and devices.</b> Works in a phone browser; offline-first mode is on the roadmap; one shared phone per class is supported.</li>
+    <li><b>Provider limits and cost.</b> Multi-provider fallback, optional keys, self-hosted Whisper path.</li>
+  </ul>
+  <div class="foot"><span>Bolona pitch deck</span><span>11</span></div>
+</section>
+
+<section class="page">
+  <h2>11. Technology</h2>
+  <ul>
+    <li><b>Stack:</b> FastAPI (Python) backend with SQLite; React single-page app served by the same server; one Docker image; docker compose up on port 3000.</li>
+    <li><b>Voice:</b> browser recording to Gemini or Groq Whisper (Wispr optional); browser microphone fallback; text-to-speech from the device.</li>
+    <li><b>Matching:</b> sounds-like matching across scripts using transliteration and fuzzy matching, with teacher-approved dialect words added over time.</li>
+    <li><b>Memory and personalisation:</b> per-child notes and summaries feed Chintu's prompt; the teacher's words and concepts are added to the prompt as instructions.</li>
+    <li><b>Script mirroring:</b> Chintu learns whether the child types Roman letters or native script and replies in the same script, without changing the language.</li>
+    <li><b>Reliability:</b> short timeouts and provider fallback; 88 automated tests; starts with no keys.</li>
+  </ul>
+  <div class="foot"><span>Bolona pitch deck</span><span>12</span></div>
+</section>
+
+<section class="page">
+  <h2>12. Summary</h2>
+  <p class="sub">Bolona lets a child say it in their own boli, and shows that it is right. Teachers finally see concept versus word; families stay in the loop; safety is built in.</p>
+  <div class="box" style="margin-top:8mm">
+    <ul>
+      <li><b>Problem:</b> children understand but cannot say the school word, and teachers cannot tell why.</li>
+      <li><b>Solution:</b> a voice-first, remembering cartoon friend that speaks the home boli and teaches the class language.</li>
+      <li><b>Today:</b> a working prototype with teacher dashboard, homework, parent controls and safety, running with one command and no keys.</li>
+      <li><b>Next:</b> a one-block pilot with consent and authentication, native-speaker verified words, and IVR for grandparents.</li>
+    </ul>
+  </div>
+  <p style="margin-top:8mm">Code: github.com/Yashmusk/Scaler_WisprFlow-Hackathon &nbsp;·&nbsp; Run: <b>docker compose up</b> then open http://localhost:3000</p>
+  <div class="foot"><span>Bolona pitch deck</span><span>13</span></div>
+</section>
+
+</body>
+</html>

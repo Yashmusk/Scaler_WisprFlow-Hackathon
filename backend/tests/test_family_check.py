@@ -33,3 +33,8 @@ def test_memory_is_visible_and_deletable(client, world):  # noqa: F811
     assert m["learned"] == [] and m["messages"] == [] and m["counts"]["answers"] == 3   # teacher progress stays
     assert client.delete(f"/api/kid/{world['kid']}").status_code == 200
     assert client.get(f"/api/kid/{world['kid']}/memory").status_code == 404
+
+
+def test_dictionary_for_wispr_flow(client, world):  # noqa: F811
+    w = client.get(f"/api/kid/{world['kid']}/dictionary").json()["words"]
+    assert "छतरी" in w and "छाता" in w and len(w) == len(set(w)) > 80

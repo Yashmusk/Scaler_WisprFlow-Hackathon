@@ -4,7 +4,7 @@ import asyncio
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 from pydantic import BaseModel, Field
 
-from . import ai, config, core, db, game, languages, lines, memory
+from . import ai, config, core, db, game, languages, lines, memory, style
 from .matcher import match
 
 router = APIRouter(prefix="/api")
@@ -14,6 +14,18 @@ STAGES = ("ask", "explain", "practice", "home_word")
 
 
 # ---------- shared helpers ----------
+
+def child_langs(child: dict, class_id: str | None):
+    """(home boli, class language). Chintu talks in the home boli; the school words are in the language the TEACHER
+    set for the class (a child without a class uses their own choice, else the language that goes with their boli)."""
+    code = child.get("class_language")
+    if class_id:
+        with db.connect() as c:
+            row = c.execute("SELECT language FROM classes WHERE id=?", (class_id,)).fetchone()
+        if row and row["language"]:
+            code = row["language"]
+    return languages.pair(child["language"], code)
+
 
 def get_child(child_id: str) -> dict:
     with db.connect() as c:
@@ -49,13 +61,14 @@ def kid_payload(child_id: str) -> dict:
     child = get_child(child_id)
     with db.connect() as c:
         classes = c.execute(
-            "SELECT cl.id, cl.name, cl.subject, cl.code, t.name AS teacher FROM enrollments e "
+            "SELECT cl.id, cl.name, cl.subject, cl.language, cl.code, t.name AS teacher FROM enrollments e "
             "JOIN classes cl ON cl.id=e.class_id JOIN teachers t ON t.id=cl.teacher_id WHERE e.child_id=? ORDER BY cl.name",
             (child_id,),
         ).fetchall()
         elders = c.execute("SELECT * FROM elders WHERE child_id=? ORDER BY id", (child_id,)).fetchall()
     return {
         "id": child["id"], "name": child["name"], "avatar": child["avatar"], "language": child["language"],
+        "class_language": languages.pair(child["language"], child["class_language"])[1].code,
         "points": db.points(child_id),
         "guardian_token": child["guardian_token"],
         "classes": [dict(r) for r in classes],
@@ -84,7 +97,8 @@ class JoinIn(BaseModel):
     name: str = Field(min_length=1, max_length=40)
     class_code: str = Field(default="", max_length=16)   # optional: children can sign up without a class
     avatar: str = "🦁"
-    language: str = "hi"
+    language: str = "hi"            # the language/boli spoken at home
+    class_language: str | None = None   # the language taught in class (default: follows the home language)
     child_id: str | None = None   # present when an existing child joins one more class (another subject)
 
 
@@ -107,9 +121,9 @@ def join(j: JoinIn):
 
             child_id = db.new_id()
             c.execute(
-                "INSERT INTO children (id, name, avatar, language, guardian_token) VALUES (?,?,?,?,?)",
+                "INSERT INTO children (id, name, avatar, language, guardian_token, class_language) VALUES (?,?,?,?,?,?)",
                 (child_id, j.name.strip(), j.avatar if j.avatar in AVATARS else AVATARS[0], languages.get(j.language).code,
-                 secrets.token_urlsafe(12)),
+                 secrets.token_urlsafe(12), languages.pair(j.language, j.class_language)[1].code if j.class_language else None),
             )
         if cl:
             c.execute("INSERT OR IGNORE INTO enrollments (child_id, class_id) VALUES (?,?)", (child_id, cl["id"]))
@@ -120,6 +134,7 @@ class ProfileIn(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=40)
     avatar: str | None = None
     language: str | None = None
+    class_language: str | None = None
 
 
 @router.get("/kid/{child_id}")
@@ -137,6 +152,8 @@ def update_profile(child_id: str, p: ProfileIn):
             c.execute("UPDATE children SET avatar=? WHERE id=?", (p.avatar, child_id))
         if p.language:
             c.execute("UPDATE children SET language=? WHERE id=?", (languages.get(p.language).code, child_id))
+        if p.class_language:
+            c.execute("UPDATE children SET class_language=? WHERE id=?", (languages.pair(None, p.class_language)[1].code, child_id))
     return kid_payload(child_id)
 
 
@@ -194,16 +211,18 @@ def diary(child_id: str):
 @router.get("/items")
 def items(child_id: str, class_id: str | None = None):
     child = get_child(child_id)
-    lang = languages.get(child["language"])
+    home, cls = child_langs(child, class_id or None)
+    lang = home   # Chintu speaks the home boli; `cls` is the language of the school words
     out = []
-    for it in core.items_for_subject(class_subject(class_id)):
-        v = core.view(it, lang)
+    for it in core.items_for(class_subject(class_id), class_id or None, child_id):
+        v = core.view(it, cls, home)
         example = next((w for ws in v["dialects"].values() for w in ws if w != v["textbook"]), None)
         sents = it.get("sentences", {})
-        sentence = sents.get("en") if lang.lesson == "en" else sents.get("hi")
+        sentence = sents.get("en") if cls.lesson == "en" else sents.get("hi")
         out.append({
             "id": v["id"], "emoji": v["emoji"], "textbook": v["textbook"], "meaning": v["meaning"],
             "chapter": v["chapter"], "home_example": example, "sentence": sentence,
+            "custom": bool(it.get("custom")), "kind": it.get("kind"),
         })
     from .routes_chat import chat_ready
 
@@ -221,7 +240,8 @@ class GreetIn(BaseModel):
 @router.post("/greet")
 async def greet(g: GreetIn):
     child = get_child(g.child_id)
-    lang = languages.get(child["language"])
+    home, cls = child_langs(child, g.class_id)
+    lang = home   # Chintu speaks the home boli; `cls` is the language of the school words
     L = lines.get(lang.lesson)
     ctx = memory.context(g.child_id)
     name = child["name"]
@@ -229,7 +249,7 @@ async def greet(g: GreetIn):
 
     blocked = gate(g.child_id, lang)
     if blocked:
-        return {"say": blocked, "item_id": None, "remembers": [], "blocked": True}
+        return {"say": style.render(blocked, style.current(g.child_id)), "spoken": blocked, "item_id": None, "remembers": [], "blocked": True}
 
     word = (ctx["home_words"] or ctx["learned"] or [""])[0].split(" = ")[0]
     if child["sessions"] == 0:
@@ -259,11 +279,11 @@ async def greet(g: GreetIn):
         except asyncio.TimeoutError:
             pass
 
-    next_id = memory.pick_next_item(g.child_id, g.class_id, core.items_for_subject(class_subject(g.class_id)))
+    next_id = memory.pick_next_item(g.child_id, g.class_id, core.items_for(class_subject(g.class_id), g.class_id, g.child_id))
     with db.connect() as c:
         c.execute("UPDATE children SET sessions=sessions+1, last_seen=datetime('now') WHERE id=?", (g.child_id,))
     memory.message(g.child_id, "chintu", say)
-    return {"say": say, "item_id": next_id, "remembers": (ctx["home_words"] + ctx["learned"])[:6]}
+    return {"say": style.render(say, style.current(g.child_id)), "spoken": say, "item_id": next_id, "remembers": (ctx["home_words"] + ctx["learned"])[:6]}
 
 
 # ---------- one game turn ----------
@@ -288,8 +308,9 @@ async def turn(t: TurnIn, background: BackgroundTasks):
     if t.stage not in STAGES:
         raise HTTPException(400, "bad stage")
 
-    lang = languages.get(child["language"])
-    v = core.view(item, lang)
+    home, cls = child_langs(child, t.class_id)
+    lang = home   # Chintu speaks the home boli; `cls` is the language of the school words
+    v = core.view(item, cls, home)
     approved = db.approved_variants(item["id"], v["word_lang"])
     heard = await hear(t.audio_b64, t.text, lang, core.dictionary_for(v, approved))
 
@@ -397,3 +418,18 @@ def delete_everything(child_id: str):
         c.execute("DELETE FROM new_words WHERE child_id=?", (child_id,))
         c.execute("DELETE FROM children WHERE id=?", (child_id,))
     return {"ok": True}
+
+
+@router.get("/kid/{child_id}/dictionary")
+def wispr_dictionary(child_id: str):
+    """Every textbook + home-word form for this child's language, to paste into Wispr Flow's Dictionary
+    so dictation recognises dialect words instead of 'correcting' them (same idea as the API's dictionary_context)."""
+    kid = get_child(child_id)
+    home, cls = child_langs(kid, None)
+    words: list[str] = []
+    for it in core.ITEMS.values():
+        v = core.view(it, cls, home)
+        words.append(v["textbook"])
+        words += [w for ws in v["dialects"].values() for w in ws]
+        words += [w for ws in db.approved_variants(it["id"], v["word_lang"]).values() for w in ws]
+    return {"words": list(dict.fromkeys(words))}

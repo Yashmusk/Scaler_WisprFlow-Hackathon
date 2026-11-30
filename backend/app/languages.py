@@ -51,3 +51,13 @@ BY_CODE = {l.code: l for l in LANGUAGES}
 
 def get(code: str | None) -> Lang:
     return BY_CODE.get(code or "", BY_CODE["hi"])
+
+
+def pair(home_code: str | None, class_code: str | None = None) -> tuple[Lang, Lang]:
+    """(home language/boli, language taught in class). Chintu speaks the class language and understands the home boli.
+    When no class language is set it follows the home language (a Bhojpuri child is taught in Hindi)."""
+    home = get(home_code)
+    cls = get(class_code) if class_code else get(home.lesson)
+    if cls.level != "full":   # content only exists for the "full" languages
+        cls = get(cls.lesson)
+    return home, cls

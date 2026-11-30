@@ -14,6 +14,12 @@ export default function Settings({ kid, onLeave }) {
   const [m, setM] = useState(null)
   const [error, setError] = useState('')
   const [confirm, setConfirm] = useState(null)   // 'memory' | 'all'
+  const [copied, setCopied] = useState(0)
+  async function copyWords() {
+    const { words } = await api.dictionary(kid.id)
+    await navigator.clipboard.writeText(words.join('\n'))
+    setCopied(words.length); setTimeout(() => setCopied(0), 2500)
+  }
   const load = useCallback(() => api.memory(kid.id).then(setM).catch((e) => setError(e.message)), [kid.id])
   useEffect(() => { load() }, [load])
 
@@ -63,6 +69,18 @@ export default function Settings({ kid, onLeave }) {
             <div key={i} className={`bubble ${x.role === 'chintu' ? 'chintu' : 'child'}`}>{x.text}</div>
           ))}
         </div>
+      </div>
+
+      <div className="card wispr-card">
+        <h3>🎙 Talk with Wispr Flow</h3>
+        <p className="sub">Wispr Flow turns your voice into text in <b>any app</b>, in 100+ languages, even when you mix Hindi and English. Use it in Bolona's text box:</p>
+        <ol className="steps">
+          <li>Install Wispr Flow on this device (phone keyboard or laptop app).</li>
+          <li>Tap the <b>text box</b> on the Talk tab, press your Flow key (Alt on laptop), and speak.</li>
+          <li>Flow types what you said. Press Enter and Chintu answers!</li>
+        </ol>
+        <p className="sub"><b>Tip:</b> add our words to Flow's <b>Dictionary</b> so it spells home words like छाता correctly.</p>
+        <button className="btn btn-primary" onClick={copyWords}>{copied ? `✓ Copied ${copied} words` : '📋 Copy words for Flow Dictionary'}</button>
       </div>
 
       <div className="card">

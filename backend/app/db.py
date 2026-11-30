@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS classes (
     teacher_id TEXT NOT NULL,
     name TEXT NOT NULL,
     subject TEXT NOT NULL,
+    language TEXT NOT NULL DEFAULT 'hi',   -- language taught in this class, chosen by the teacher
     code TEXT NOT NULL UNIQUE,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
@@ -25,6 +26,9 @@ CREATE TABLE IF NOT EXISTS children (
     name TEXT NOT NULL,
     avatar TEXT NOT NULL DEFAULT '🦁',
     guardian_token TEXT,
+    class_language TEXT,
+    script_pref TEXT DEFAULT 'native',   -- how Chintu writes to this child: native | roman (Hinglish)
+    script_hist TEXT DEFAULT '',        -- the last 6 typed messages: r = Roman, n = native script
     language TEXT NOT NULL DEFAULT 'hi',
     sessions INTEGER NOT NULL DEFAULT 0,
     last_seen TEXT,
@@ -120,6 +124,59 @@ CREATE TABLE IF NOT EXISTS parent_settings (
     chat_enabled INTEGER NOT NULL DEFAULT 1,
     daily_limit INTEGER NOT NULL DEFAULT 40
 );
+-- Things the AI thinks may be wrong, for the teacher to review (e.g. a child calls an umbrella a cat).
+CREATE TABLE IF NOT EXISTS review_flags (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id TEXT NOT NULL,
+    class_id TEXT,
+    item_id TEXT NOT NULL,
+    kind TEXT NOT NULL,           -- confusion | ai_concern
+    said TEXT NOT NULL,
+    note TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open',   -- open | ok | wrong | dismissed
+    teacher_note TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+-- Words / concepts a teacher adds for Chintu to teach (homework or a concept), to everyone or one child.
+CREATE TABLE IF NOT EXISTS custom_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    class_id TEXT NOT NULL,
+    teacher_id TEXT NOT NULL,
+    word TEXT NOT NULL,
+    meaning TEXT,
+    emoji TEXT,
+    kind TEXT NOT NULL DEFAULT 'homework',   -- homework | concept
+    note TEXT,
+    assigned_to TEXT,                         -- child id, NULL = whole class
+    homework_id INTEGER,                      -- set when the word belongs to a homework assignment
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+-- Homework: games to play + keywords/concept; the child submits, the teacher reviews with stars and a note.
+CREATE TABLE IF NOT EXISTS homework (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    class_id TEXT NOT NULL,
+    teacher_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    note TEXT,
+    games TEXT NOT NULL DEFAULT '[]',     -- JSON list of game ids
+    due TEXT,
+    assigned_to TEXT,                     -- child id, NULL = whole class
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS homework_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    homework_id INTEGER NOT NULL,
+    child_id TEXT NOT NULL,
+    snapshot TEXT NOT NULL,               -- JSON: what the child did
+    stars INTEGER,
+    teacher_note TEXT,
+    reviewed_at TEXT,
+    seen INTEGER NOT NULL DEFAULT 0,
+    submitted_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (homework_id, child_id)
+);
 CREATE INDEX IF NOT EXISTS idx_games_child ON game_results (child_id);
 CREATE INDEX IF NOT EXISTS idx_turns_class ON turns (class_id, child_id);
 CREATE INDEX IF NOT EXISTS idx_memory_child ON memory (child_id, kind);
@@ -153,6 +210,17 @@ def init() -> None:
         kid_cols = {r[1] for r in c.execute("PRAGMA table_info(children)")}
         if "guardian_token" not in kid_cols:
             c.execute("ALTER TABLE children ADD COLUMN guardian_token TEXT")
+        if "class_language" not in kid_cols:
+            c.execute("ALTER TABLE children ADD COLUMN class_language TEXT")
+        for col, ddl in (("script_pref", "TEXT DEFAULT 'native'"), ("script_hist", "TEXT DEFAULT ''")):
+            if col not in kid_cols:
+                c.execute(f"ALTER TABLE children ADD COLUMN {col} {ddl}")
+        item_cols = {r[1] for r in c.execute("PRAGMA table_info(custom_items)")}
+        if "homework_id" not in item_cols:
+            c.execute("ALTER TABLE custom_items ADD COLUMN homework_id INTEGER")
+        class_cols = {r[1] for r in c.execute("PRAGMA table_info(classes)")}
+        if "language" not in class_cols:   # set by the teacher: the language taught in this class
+            c.execute("ALTER TABLE classes ADD COLUMN language TEXT NOT NULL DEFAULT 'hi'")
         import secrets
         for r in c.execute("SELECT id FROM children WHERE guardian_token IS NULL").fetchall():
             c.execute("UPDATE children SET guardian_token=? WHERE id=?", (secrets.token_urlsafe(12), r["id"]))
@@ -221,3 +289,17 @@ def child_turns_today(child_id: str) -> int:
         return c.execute(
             "SELECT COUNT(*) FROM messages WHERE child_id=? AND role='child' AND date(created_at)=date('now')", (child_id,)
         ).fetchone()[0]
+
+
+def add_flag(child_id: str, class_id: str | None, item_id: str, kind: str, said: str, note: str) -> None:
+    """Queue something for the teacher to review (once: the same open flag is not repeated)."""
+    with connect() as c:
+        dup = c.execute(
+            "SELECT 1 FROM review_flags WHERE child_id=? AND item_id=? AND kind=? AND said=? AND status='open'",
+            (child_id, item_id, kind, said),
+        ).fetchone()
+        if not dup:
+            c.execute(
+                "INSERT INTO review_flags (child_id, class_id, item_id, kind, said, note) VALUES (?,?,?,?,?,?)",
+                (child_id, class_id, item_id, kind, said[:80], note[:240]),
+            )

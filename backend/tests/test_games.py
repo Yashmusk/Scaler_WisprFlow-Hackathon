@@ -48,3 +48,8 @@ def test_quiet_achiever(client, world):  # noqa: F811
     finish(client, world, "match", ok)
     d = client.get(f"/api/class/{world['cid']}/dashboard", params={"teacher_id": world["tid"]}).json()
     assert [s["name"] for s in d["insights"]["quiet_achievers"]] == ["Riya"]
+
+
+def test_trace_game_scores(client, world):  # noqa: F811
+    r = finish(client, world, "trace", [{"item_id": "chhatri", "correct": True}, {"item_id": "billi", "correct": True}])
+    assert r["earned"] == 40 and r["points"]["total"] == 40
