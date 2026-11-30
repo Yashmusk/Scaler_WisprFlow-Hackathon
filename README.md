@@ -44,6 +44,32 @@ Context (not our own measurements): 24.80 crore students are enrolled in Indian 
 
 **Safety.** Every message is checked on the server, with or without an AI model. Self-harm or abuse-risk words get a **fixed, caring reply** (never improvised) with Childline 1098 and Tele-MANAS 14416, and an alert goes to the family and the teacher. Bad words are gently redirected. Phone numbers, emails and links are never saved.
 
+## Screenshots
+
+Taken from the live prototype on an Android phone and a laptop.
+
+**Student journey**
+
+<table>
+<tr>
+<td align="center" width="20%"><img src="docs/screens/s1.jpg" width="170" alt="Chintu calls first"><br><b>1. Chintu calls first</b><br>Greets the child by name and opens with a picture.</td>
+<td align="center" width="20%"><img src="docs/screens/s2.jpg" width="170" alt="Talks and teaches"><br><b>2. Talks and teaches</b><br>The child answers in Hindi; Chintu adds a fun fact and says the home word is right.</td>
+<td align="center" width="20%"><img src="docs/screens/s3.jpg" width="170" alt="Teacher's concept first"><br><b>3. Teacher's concept first</b><br>Homework comes first. Chintu opens the concept, not random cards.</td>
+<td align="center" width="20%"><img src="docs/screens/s4.jpg" width="170" alt="Games"><br><b>4. Then the games</b><br>Eight games with points, including tracing a word with a finger.</td>
+<td align="center" width="20%"><img src="docs/screens/s5.jpg" width="170" alt="Diary"><br><b>5. Sticker in the diary</b><br>Every learned word becomes a sticker.</td>
+</tr>
+</table>
+
+**Memory, teacher alert and parent page**
+
+<table>
+<tr>
+<td align="center" width="22%"><img src="docs/screens/s6.jpg" width="190" alt="Chintu's memory"><br><b>Chintu's memory</b><br>Visits, mastered words and a summary. The child or parent can delete it.</td>
+<td align="center" width="22%"><img src="docs/screens/s7.jpg" width="190" alt="Teacher alert"><br><b>Teacher alert</b><br>The teacher sees the worrying words and that the family was told.</td>
+<td align="center" width="56%"><img src="docs/screens/s8.jpg" width="520" alt="Parent page"><br><b>Parent page (private link)</b><br>"Please check on the child", the child's words, and one-tap Childline 1098 and Tele-MANAS 14416 buttons.</td>
+</tr>
+</table>
+
 ## Run it (one command)
 
 ```bash
