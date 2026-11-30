@@ -11,7 +11,7 @@
   --teal: #12b5a4; --teal-l: #dcf7f3; --pink: #ff5d8f; --pink-l: #ffe6ee; --yellow: #ffcf4a; --yellow-l: #fff3c9; --red: #e5484d; --red-l: #ffe9ea;
 }
 html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif; color: var(--ink); font-size: 19px; line-height: 1.36; }
+body { font-family: Candara, "Segoe UI", "Trebuchet MS", Arial, sans-serif; color: var(--ink); font-size: 19px; line-height: 1.36; }
 a { color: inherit; text-decoration: none; }
 
 .page { width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always; break-after: page;
@@ -98,6 +98,48 @@ a { color: inherit; text-decoration: none; }
 .p6 .num { margin: 12px 0; } .p6 .num span { font-size: 18.5px; } .p6 .card h3 { font-size: 23px !important; }
 .p16 .tile { padding: 18px 18px; } .p16 .tile small { font-size: 14.5px; } .p16 .tile b { font-size: 21px; } .p16 .tile span { font-size: 17px !important; }
 .p16 .card { padding: 20px 22px; } .p16 .card h3 { font-size: 25px; } .p16 .card p { font-size: 19.5px; }
+
+/* v4: Candara, lighter weights, content fills the page */
+body { font-size: 21px; }
+.foot { font-size: 15px; }
+.card p, .card li { font-size: 20px; } .card h3 { font-size: 25px; font-weight: 700; }
+.step p { font-size: 18px; } .step h4 { font-size: 22px; }
+.num span { font-size: 19px; } .layer span { font-size: 17px; } .layer b { font-size: 21px; }
+.stat span { font-size: 18px; } .note { font-size: 20px; font-weight: 400; }
+.chat { font-size: 20px; font-weight: 400; }
+.quote { font-weight: 400; font-size: 27px; } .quote em { font-weight: 700; }
+.head h2 { font-weight: 700; } .head p { font-size: 22px; }
+.stat b { font-weight: 700; } .src { font-size: 14.5px; }
+.card p b, .card li b, .num span b, .note b, .quote b, .step p b, .phone .m b, .cover b { font-weight: 400; color: #5b34d6; }
+.cover .quote b { color: inherit; }
+.event b { font-weight: 400; color: var(--ink); }
+.linkbox b { font-weight: 700; font-size: 20px; } .linkbox small { font-weight: 400; letter-spacing: 1px; }
+.tile small { font-weight: 700; } .tile b { font-size: 21px; } .tile span { font-size: 17px !important; }
+.mfunnel b { font-weight: 700; } .mfunnel span { font-size: 18px; }
+.phone .m { font-weight: 400; font-size: 17px; } .phone .bar { font-weight: 700; }
+.tag { font-weight: 700; }
+.num i { font-weight: 700; }
+.logo { font-weight: 800; }
+.card { display: flex; flex-direction: column; justify-content: center; }
+.body { display: flex; flex-direction: column; }
+.body > .grid, .body > .flow, .body > .tiles, .body > .card { flex: 1 1 auto; }
+.body > .note, .body > .src { flex: none; }
+.body > div[style*="grid-template-columns"] { flex: 1 1 auto; }
+.flow .step { display: flex; flex-direction: column; justify-content: center; }
+.flow .step .n { margin-bottom: 10px; }
+.p5 .body > div:first-child > div:first-child { display: flex; flex-direction: column; justify-content: space-between; }
+.p5 .phone { align-self: center; } .p5 .num span { font-size: 22px; }
+.p13 .body > div:first-child > div:first-child { justify-content: space-between; }
+.p13 .mfunnel b { font-size: 26px; } .p13 .mfunnel span { font-size: 19px; }
+.last .body > div:first-child > div:first-child { display: flex; flex-direction: column; justify-content: space-between; }
+.roomy .card p { font-size: 22px; } .roomy .card h3 { font-size: 27px; }
+.roomy2 .card li, .roomy2 .card p { font-size: 22px; }
+.p6 .layer span { font-size: 18px; } .p6 .layer b { font-size: 23px; }
+.p16 .tile b { font-size: 23px; } .p16 .tile span { font-size: 18px !important; }
+.tag { align-self: flex-start; }
+.p13 .card li { font-size: 23px; margin: 8px 0; } .p13 .card h3 { font-size: 28px; }
+.linkbox b, .linkbox small { color: #fff !important; }
+.last .body { bottom: 64px; }
 </style>
 </head>
 <body>
@@ -167,7 +209,7 @@ a { color: inherit; text-decoration: none; }
     </div>
     <p class="src" style="margin-top:8px">Sources: UDISE+ 2023-24; ASER 2024; NEP 2020. These show the size of the foundational-learning gap; we have not measured the effect ourselves.</p>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>2</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>2</span></div>
 </section>
 
 <!-- 3. PROBLEM IN DETAIL -->
@@ -196,7 +238,7 @@ a { color: inherit; text-decoration: none; }
       <div class="card"><h3>Families left out</h3><p>Elders speak the dialect but cannot help with school words.</p></div>
     </div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>3</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>3</span></div>
 </section>
 
 <!-- 4. TARGET AUDIENCE -->
@@ -218,7 +260,7 @@ a { color: inherit; text-decoration: none; }
       <div class="stat" style="border-left-color:var(--teal)"><b>0 typing</b><span>needed to take part: speak and listen</span></div>
     </div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>4</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>4</span></div>
 </section>
 
 <!-- 5. SOLUTION -->
@@ -247,7 +289,7 @@ a { color: inherit; text-decoration: none; }
       </div>
     </div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>5</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>5</span></div>
 </section>
 
 <!-- 6. SYSTEM ARCHITECTURE -->
@@ -279,7 +321,7 @@ a { color: inherit; text-decoration: none; }
       </div>
     </div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>6</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>6</span></div>
 </section>
 
 <!-- 7. WORKFLOW: TEACHER -> CHILD -> TEACHER -->
@@ -306,7 +348,7 @@ a { color: inherit; text-decoration: none; }
     </div>
     <div class="note" style="margin-top:16px">The teacher sees on the dashboard who has not started, who is in progress, who submitted, and who needs support.</div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>7</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>7</span></div>
 </section>
 
 <!-- 8. FEATURES CHILD -->
@@ -327,7 +369,7 @@ a { color: inherit; text-decoration: none; }
       <div class="card t-pink"><h3>🔥 Streaks and revision</h3><p>Daily streak, goals, and spaced revision of older words.</p></div>
     </div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>8</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>8</span></div>
 </section>
 
 <!-- 9. FEATURES TEACHER / FAMILY -->
@@ -363,7 +405,7 @@ a { color: inherit; text-decoration: none; }
       <div class="card t-pink"><h3>🌐 Two separate pages</h3><p>Students open the main link. Teachers open <b>/teacher</b>. No switching, no confusion.</p></div>
     </div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>9</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>9</span></div>
 </section>
 
 <!-- 10. USP -->
@@ -382,7 +424,7 @@ a { color: inherit; text-decoration: none; }
     </div>
     <div class="note" style="margin-top:16px">Free to run: AI keys are optional, and with no keys the app still opens and works in a scripted mode.</div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>10</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>10</span></div>
 </section>
 
 <!-- 11. VOICE / WISPR -->
@@ -419,7 +461,7 @@ a { color: inherit; text-decoration: none; }
       </div>
     </div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>11</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>11</span></div>
 </section>
 
 <!-- 12. SAFETY: EMERGENCY FLOW -->
@@ -428,15 +470,15 @@ a { color: inherit; text-decoration: none; }
   <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Safety</b></div></div>
   <div class="head"><h2>If a child says something worrying, the family is told</h2><p>Self-harm, abuse risk and bad words are checked on the server, with or without an AI model.</p></div>
   <div class="body">
-    <svg viewBox="0 0 1184 482" style="width:1184px;height:482px;font-family:'Segoe UI','Trebuchet MS',Arial,sans-serif">
+    <svg viewBox="0 0 1184 482" style="width:1184px;height:482px;font-family:Candara,'Segoe UI',Arial,sans-serif">
       <rect x="0" y="150" width="236" height="170" rx="22" fill="#fff" stroke="#e4daf6" stroke-width="2"/>
       <text x="118" y="196" text-anchor="middle" font-size="42">🧒</text>
-      <text x="118" y="236" text-anchor="middle" font-size="20" font-weight="800" fill="#2d1f4e">Child says</text>
-      <text x="118" y="262" text-anchor="middle" font-size="20" font-weight="800" fill="#2d1f4e">something worrying</text>
+      <text x="118" y="236" text-anchor="middle" font-size="20" font-weight="700" fill="#2d1f4e">Child says</text>
+      <text x="118" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="#2d1f4e">something worrying</text>
       <text x="118" y="292" text-anchor="middle" font-size="16" fill="#5d557a">to Chintu, in any language</text>
       <rect x="318" y="130" width="268" height="210" rx="22" fill="#2d1f4e"/>
       <text x="452" y="176" text-anchor="middle" font-size="38">🛡️</text>
-      <text x="452" y="216" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">Safety check</text>
+      <text x="452" y="216" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Safety check</text>
       <text x="452" y="244" text-anchor="middle" font-size="16.5" fill="#d9d0f5">Rule-based, on the server</text>
       <text x="452" y="268" text-anchor="middle" font-size="16.5" fill="#d9d0f5">Runs even with no AI key</text>
       <text x="452" y="298" text-anchor="middle" font-size="16.5" fill="#ffcf4a" font-weight="700">Never improvised</text>
@@ -446,20 +488,20 @@ a { color: inherit; text-decoration: none; }
       <path d="M586 270 C640 270 640 410 690 410" stroke="#e5484d" stroke-width="5" fill="none" marker-end="url(#ahr)"/>
       <rect x="692" y="0" width="492" height="128" rx="20" fill="#fff" stroke="#e4daf6" stroke-width="2"/>
       <rect x="692" y="0" width="492" height="9" rx="4" fill="#ff9a1f"/>
-      <text x="712" y="40" font-size="21" font-weight="800" fill="#2d1f4e">1  Child: a caring fixed reply</text>
+      <text x="712" y="40" font-size="21" font-weight="700" fill="#2d1f4e">1  Child: a caring fixed reply</text>
       <text x="712" y="68" font-size="17" fill="#3f3760">“Thank you for telling me. Please tell Mummy,</text>
       <text x="712" y="91" font-size="17" fill="#3f3760">Papa or your teacher right now.” Tap to call</text>
       <text x="712" y="114" font-size="17" fill="#3f3760">Childline 1098 or Tele-MANAS 14416.</text>
       <rect x="692" y="150" width="492" height="170" rx="20" fill="#fff" stroke="#e4daf6" stroke-width="2"/>
       <rect x="692" y="150" width="492" height="9" rx="4" fill="#e5484d"/>
-      <text x="712" y="190" font-size="21" font-weight="800" fill="#2d1f4e">2  Parent: instant alert, in their language</text>
+      <text x="712" y="190" font-size="21" font-weight="700" fill="#2d1f4e">2  Parent: instant alert, in their language</text>
       <text x="712" y="218" font-size="17" fill="#3f3760">The child’s own words, a WhatsApp message and the</text>
       <text x="712" y="241" font-size="17" fill="#3f3760">parent page (optional webhook). The parent then</text>
       <text x="712" y="264" font-size="17" fill="#3f3760">calls the child or the school.</text>
-      <text x="712" y="298" font-size="17" font-weight="800" fill="#e5484d">📞 Next: an automated voice call to the parent</text>
+      <text x="712" y="298" font-size="17" font-weight="700" fill="#e5484d">📞 Next: an automated voice call to the parent</text>
       <rect x="692" y="342" width="492" height="128" rx="20" fill="#fff" stroke="#e4daf6" stroke-width="2"/>
       <rect x="692" y="342" width="492" height="9" rx="4" fill="#7c4dff"/>
-      <text x="712" y="382" font-size="21" font-weight="800" fill="#2d1f4e">3  Teacher: alert on the dashboard</text>
+      <text x="712" y="382" font-size="21" font-weight="700" fill="#2d1f4e">3  Teacher: alert on the dashboard</text>
       <text x="712" y="410" font-size="17" fill="#3f3760">So the school can follow up in person. Bad words</text>
       <text x="712" y="433" font-size="17" fill="#3f3760">only get a gentle redirect, no alarm.</text>
       <text x="0" y="400" font-size="17" font-weight="700" fill="#5d557a">Chintu never asks for an address,</text>
@@ -467,11 +509,11 @@ a { color: inherit; text-decoration: none; }
       <text x="0" y="446" font-size="17" font-weight="700" fill="#5d557a">Parents can pause chat or delete memory.</text>
     </svg>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>12</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>12</span></div>
 </section>
 
 <!-- 13. MARKET -->
-<section class="page">
+<section class="page p13">
   <div class="bubble b1"></div><div class="bubble b2"></div>
   <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Market</b></div></div>
   <div class="head"><h2>Addressable market: TAM, SAM, first target</h2><p>One verified number, and honest placeholders for what we have not computed yet.</p></div>
@@ -494,7 +536,7 @@ a { color: inherit; text-decoration: none; }
     </div>
     <p class="src" style="margin-top:10px">Sources: UDISE+ 2023-24; NEP 2020; Census 2011 language tables (to be used for sizing).</p>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>13</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>13</span></div>
 </section>
 
 <!-- 14. BUSINESS -->
@@ -513,7 +555,7 @@ a { color: inherit; text-decoration: none; }
       <div class="card t-yellow"><h3>Pricing, honestly</h3><p>No price is set yet. We will set it from pilot data: cost per active child and what a state or CSR budget per school can support. No revenue or user numbers are claimed today.</p></div>
     </div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>14</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>14</span></div>
 </section>
 
 <!-- 15. SCOPE + LAUNCH -->
@@ -550,7 +592,7 @@ a { color: inherit; text-decoration: none; }
     </div>
     <div class="note" style="margin-top:14px">Runs on free tiers today (Groq, Gemini, free neural voices); every part has a fallback. Teachers join with a class code, families with a WhatsApp link.</div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>15</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>15</span></div>
 </section>
 
 <!-- 16. TECH STACK -->
@@ -575,11 +617,11 @@ a { color: inherit; text-decoration: none; }
       <div class="card t-teal"><h3>✅ Tested</h3><p>115 automated tests. Starts with no keys and shows its main screen.</p></div>
     </div>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>16</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>16</span></div>
 </section>
 
 <!-- 17. SUMMARY + LINKS -->
-<section class="page cover">
+<section class="page cover last">
   <div class="bubble b1"></div><div class="bubble b2"></div>
   <div class="top"><div class="logo"><span>B</span><span>o</span><span>l</span><span>o</span><span>n</span><span>a</span></div><div class="event"><b>Summary</b></div></div>
   <div class="head"><h2>Say it in your own boli, and see that it is right</h2><p>Teachers see concept versus word. Families stay in the loop. Safety is built in.</p></div>
@@ -601,7 +643,7 @@ a { color: inherit; text-decoration: none; }
     </div>
     <p style="font-size:17px; margin-top:12px; color:var(--soft)"><b style="color:var(--ink)">Code:</b> github.com/Yashmusk/Scaler_WisprFlow-Hackathon &nbsp;·&nbsp; <b style="color:var(--ink)">Run:</b> docker compose up, then open localhost:3000 &nbsp;·&nbsp; <b style="color:var(--ink)">Demo class:</b> BOL-DEMO</p>
   </div>
-  <div class="foot"><span class="pill">bolona</span><span>17</span></div>
+  <div class="foot"><span>Scaler x Wispr Flow Hackathon · India Runs on Voice</span><span>17</span></div>
 </section>
 
 </body>
