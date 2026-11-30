@@ -31,7 +31,10 @@ def _url() -> str:
 
 
 def _headers() -> dict:
-    return {"Authorization": f"Bearer {config.SUPABASE_SERVICE_KEY}", "apikey": config.SUPABASE_SERVICE_KEY}
+    key = config.SUPABASE_SERVICE_KEY
+    if key.startswith("sb_"):   # new-style sb_secret_ keys are not JWTs: they go in the apikey header only
+        return {"apikey": key}
+    return {"Authorization": f"Bearer {key}", "apikey": key}   # legacy service_role JWT
 
 
 def restore() -> bool:
