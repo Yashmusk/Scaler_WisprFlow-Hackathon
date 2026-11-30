@@ -203,6 +203,16 @@ def connect():
         conn.close()
 
 
+def homework_for_item(item_id: str) -> dict | None:
+    """The homework a teacher's custom word/concept belongs to (title + game ids), or None."""
+    import json
+    if not item_id.startswith("c_") or not item_id[2:].isdigit():
+        return None
+    with connect() as c:
+        row = c.execute("SELECT h.id, h.title, h.games FROM custom_items i JOIN homework h ON h.id=i.homework_id WHERE i.id=? AND h.active=1", (int(item_id[2:]),)).fetchone()
+    return {"id": row["id"], "title": row["title"], "games": json.loads(row["games"])} if row else None
+
+
 def init() -> None:
     Path(config.DB_PATH).parent.mkdir(parents=True, exist_ok=True)
     with connect() as c:

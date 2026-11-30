@@ -40,7 +40,7 @@ function SafetyCard({ info, kidToken, onClose }) {
   )
 }
 
-export default function Chat({ kid, classId, onClass, mock, t }) {
+export default function Chat({ kid, classId, onClass, mock, t, onGames }) {
   const [data, setData] = useState(null)
   const [phase, setPhase] = useState('ring')
   const [idx, setIdx] = useState(0)
@@ -211,6 +211,7 @@ export default function Chat({ kid, classId, onClass, mock, t }) {
       {party > 0 && <Confetti key={party} n={30} />}
       {safety && <SafetyCard info={safety} kidToken={kid.guardian_token} onClose={() => setSafety(null)} />}
       {classPicker}
+      {data.homework_only && <div className="remember pop">📚 Homework from your teacher first!</div>}
       {remembers.length > 0 && <div className="remember pop">🧠 Chintu remembers: {remembers.map((w) => <b key={w}>{w}</b>)}</div>}
 
       <div className="stage">
@@ -227,7 +228,8 @@ export default function Chat({ kid, classId, onClass, mock, t }) {
 
       {done ? (
         <div className="done-row">
-          {!blocked && <button className={`btn ${rec ? 'btn-green' : 'btn-ghost'}`} disabled={busy && !rec} onClick={sayWord}>{rec ? '⏹ Done' : `🎤 Say “${item?.textbook}”`}</button>}
+          {!blocked && item?.homework?.games?.length > 0 && onGames && <button className="btn btn-green big" onClick={onGames}>🎮 Play the homework game</button>}
+          {!blocked && item?.kind !== 'concept' && <button className={`btn ${rec ? 'btn-green' : 'btn-ghost'}`} disabled={busy && !rec} onClick={sayWord}>{rec ? '⏹ Done' : `🎤 Say “${item?.textbook}”`}</button>}
           {!blocked && <button className="btn btn-primary big" disabled={busy} onClick={nextTopic}>{t('newTopic')}</button>}
           {!blocked && hasOld && <button className="btn btn-ghost" disabled={busy} onClick={revise}>🔁 Revise an old word</button>}
         </div>

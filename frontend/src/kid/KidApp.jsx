@@ -236,7 +236,7 @@ export default function KidApp() {
         ) : !kid ? (
           <Welcome langs={langs} ui={ui} t={t} onChangeLang={changeUi} onJoined={joined} />
         ) : tab === 'play' ? (
-          <Chat kid={kid} classId={classId} onClass={pickClass} mock={mock} t={t} />
+          <Chat kid={kid} classId={classId} onClass={pickClass} mock={mock} t={t} onGames={() => nav('games')} />
         ) : tab === 'games' ? (
           <Games kid={kid} classId={classId} streak={streak} onTalk={() => nav('play')} onPoints={refreshProgress} />
         ) : tab === 'diary' ? (

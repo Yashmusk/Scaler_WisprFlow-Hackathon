@@ -74,9 +74,10 @@ async def start(b: StartIn):
     if blocked:
         return {"say": style.render(blocked, style.current(b.child_id)), "spoken": blocked, "blocked": True}
     v = core.view(item, cls, home)
-    say = chat.scripted_open(lang.lesson, v)
+    concept = item.get("kind") == "concept"
+    say = chat.scripted_open_concept(lang.lesson, v) if concept else chat.scripted_open(lang.lesson, v)
     with db.connect() as c:
-        if c.execute("SELECT 1 FROM turns WHERE child_id=? AND item_id=? AND outcome='mastered'", (b.child_id, item["id"])).fetchone():
+        if not concept and c.execute("SELECT 1 FROM turns WHERE child_id=? AND item_id=? AND outcome='mastered'", (b.child_id, item["id"])).fetchone():
             say = chat.scripted_open_again(lang.lesson, v)   # a revision: "remember, you taught me this?"
     if config.HAS_LLM and (lang.level in ("ai", "dialect") or lang.lesson not in ("hi", "en") or child["sessions"] > 1):
         try:
@@ -150,21 +151,29 @@ async def turn(t: TurnIn, background: BackgroundTasks):
     concerns: list[str] = []
     say = None
 
+    concept = item.get("kind") == "concept"
+    hw = db.homework_for_item(item["id"]) if item.get("custom") else None
     llm_ok = False
     if config.HAS_LLM:
         history = mem_ctx.get("recent", []) + [f"child: {heard}"]
         known = [w for ws in v["dialects"].values() for w in ws if w != v["textbook"]][:4]
         try:
-            r = await asyncio.wait_for(chat.converse(lang, cls, child["name"], v, memory.render(mem_ctx), history, t.step, known, item.get("note", "") + (" This is a school concept: explain it in tiny steps with an everyday example a 7-year-old knows." if item.get("kind") == "concept" else "")), 20)
+            r = await asyncio.wait_for(chat.converse(lang, cls, child["name"], v, memory.render(mem_ctx), history, t.step, known, item.get("note", ""), concept, (hw or {}).get("games")), 20)
         except asyncio.TimeoutError:
             r = None
         if r:
             say, done, facts, concerns = r["reply"], r["topic_done"], r["facts"], r["concerns"]
             llm_ok = True
             # the LLM must not invent words: only keep a home word the child really said, and not from a question or a guess
+            if concept:
+                r["home_words"] = []
             new_homes = [] if chat.uncertain(heard) else [w for w in r["home_words"] if chat.is_real_word(w) and chat.grounded(w, heard)]
             if not safety.reply_is_safe(say):
                 say, done, llm_ok = safety.text(lang.lesson, "redirect"), False, False
+    if say is None and concept:
+        gl = ", ".join(chat.GAME_LABELS.get(g, g) for g in (hw or {}).get("games", []))
+        say = f"{v['textbook']}: {item.get('note') or v['meaning']}" + (f" 🎮 Now play: {gl}!" if gl else "")
+        done = True
     if say is None:
         if lang.lesson in ("hi", "en"):
             s = chat.scripted_reply(lang.lesson, v, t.step, heard, m.kind, m.word, t.home_word, L, t.tries)
@@ -174,7 +183,9 @@ async def turn(t: TurnIn, background: BackgroundTasks):
         else:
             say = L["retry_ask"]
             next_step = t.step
-    if llm_ok and lang.lesson in ("hi", "en"):   # keep the LLM on the plan: it must share the school word, and not drag on
+    if llm_ok and concept:
+        done = t.step >= 3 or (done and t.step >= 2)
+    elif llm_ok and lang.lesson in ("hi", "en"):   # keep the LLM on the plan: it must share the school word, and not drag on
         S = chat.script_for(lang.lesson)
         if t.step >= 3:
             w = chat.scripted_reply(lang.lesson, v, 2, heard, m.kind, m.word, home_word or (new_homes[0] if new_homes else None), L, 0)
@@ -183,7 +194,7 @@ async def turn(t: TurnIn, background: BackgroundTasks):
             say = f"{say} {S['reveal_line'].format(tb=v['textbook'])}"
         if t.step < 2:
             done = False   # the school word has not been shared yet
-    if lang.lesson in ("hi", "en") and t.step <= 1 and chat.denial(heard):
+    if not concept and lang.lesson in ("hi", "en") and t.step <= 1 and chat.denial(heard):
         # "no / I don't have it / I don't know": never ask the same thing again. Say it's fine and move to the next part.
         S = chat.script_for(lang.lesson)
         concept = v.get("concept_q") if lang.lesson == "hi" and v.get("concept_q") else S["concept"]
@@ -224,6 +235,9 @@ async def turn(t: TurnIn, background: BackgroundTasks):
 
     outcome = "mastered" if (m.kind == "textbook" and t.step >= 1) else ("knew_textbook" if m.kind == "textbook" else None)
     if outcome == "mastered":
+        memory.add(t.child_id, "learned", v["textbook"], item["id"])
+    if done and item.get("custom") and outcome is None:
+        outcome = "covered"   # the teacher's word / concept has been talked through
         memory.add(t.child_id, "learned", v["textbook"], item["id"])
     with db.connect() as c:
         c.execute(

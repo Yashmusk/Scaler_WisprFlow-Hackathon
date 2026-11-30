@@ -133,3 +133,19 @@ def test_homework_words_come_first_and_status_is_reported(client, world):  # noq
     assert set(status.values()) <= {"homework", "stumbled", "new", "mastered"}
     r = client.get(f"/api/items?child_id={world['kid']}&class_id={world['cid']}").json()
     assert all("status" in i for i in r["items"])
+
+
+def test_concept_homework_replaces_cards_until_done(client, world):  # noqa: F811
+    r = client.post(f"/api/class/{world['cid']}/homework", json={
+        "teacher_id": world["tid"], "title": "Transpiration", "note": "Plants lose water through leaves", "kind": "concept", "games": ["trace"]})
+    assert r.status_code == 200, r.text
+    items = client.get(f"/api/items?child_id={world['kid']}&class_id={world['cid']}").json()
+    assert items["homework_only"] and len(items["items"]) == 1                      # no umbrella cards, only the concept
+    it = items["items"][0]
+    assert it["kind"] == "concept" and it["textbook"] == "Transpiration" and it["homework"]["games"] == ["trace"]
+    s = client.post("/api/chat/start", json={"child_id": world["kid"], "class_id": world["cid"], "item_id": it["id"]}).json()
+    assert "Transpiration" in s["say"] or "ट्रांसपिरेशन" in s["say"] or "Transpiration" in s["spoken"]
+    t = chat(client, world, "ok", item=it["id"], typed=True, step=0)               # no LLM in tests: explains from the teacher's note and finishes
+    assert t["done"] and "trace" in t["say"].lower() or "Trace" in t["say"]
+    after = client.get(f"/api/items?child_id={world['kid']}&class_id={world['cid']}").json()
+    assert not after["homework_only"] and len(after["items"]) > 1                   # homework done: normal cards are back

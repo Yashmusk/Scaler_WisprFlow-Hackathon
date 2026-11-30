@@ -218,7 +218,9 @@ def items(child_id: str, class_id: str | None = None):
     lang = home   # Chintu speaks the home boli; `cls` is the language of the school words
     out = []
     ordered, status = memory.priority_order(child_id, core.items_for(class_subject(class_id), class_id or None, child_id))
-    for it in ordered:
+    pending = [it for it in ordered if status[it["id"]] == "homework"]
+    homework_only = bool(pending)
+    for it in (pending or ordered):
         v = core.view(it, cls, home)
         example = next((w for ws in v["dialects"].values() for w in ws if w != v["textbook"]), None)
         sents = it.get("sentences", {})
@@ -226,12 +228,12 @@ def items(child_id: str, class_id: str | None = None):
         out.append({
             "id": v["id"], "emoji": v["emoji"], "textbook": v["textbook"], "meaning": v["meaning"],
             "chapter": v["chapter"], "home_example": example, "sentence": sentence,
-            "custom": bool(it.get("custom")), "kind": it.get("kind"), "status": status[it["id"]],
+            "custom": bool(it.get("custom")), "kind": it.get("kind"), "status": status[it["id"]], "homework": db.homework_for_item(it["id"]),
         })
     from .routes_chat import chat_ready
 
     return {"items": out, "q_ask": lines.get(lang.lesson)["q_ask"], "lang": {"code": lang.code, "tts": lang.tts},
-            "chat_ready": chat_ready(lang)}
+            "chat_ready": chat_ready(lang), "homework_only": homework_only}
 
 
 # ---------- proactive greeting: Chintu speaks first ----------

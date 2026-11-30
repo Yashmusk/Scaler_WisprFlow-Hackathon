@@ -234,7 +234,7 @@ const STATUS = { not_started: '⏳ Not started', in_progress: '🟡 In progress'
 
 // Homework: games to play + keywords and a concept; students submit; the teacher reviews with stars and a note.
 function HomeworkPanel({ teacher, classId, students }) {
-  const blank = { title: '', note: '', keywords: '', games: [], due: '', child_id: '' }
+  const blank = { kind: 'keywords', title: '', note: '', keywords: '', games: [], due: '', child_id: '' }
   const [list, setList] = useState([])
   const [f, setF] = useState(blank)
   const [rev, setRev] = useState({})
@@ -249,7 +249,7 @@ function HomeworkPanel({ teacher, classId, students }) {
     setError('')
     try {
       await api.createHomework(classId, {
-        teacher_id: teacher.teacher_id, title: f.title, note: f.note, games: f.games, due: f.due || null, child_id: f.child_id || null,
+        teacher_id: teacher.teacher_id, kind: f.kind, title: f.title, note: f.note, games: f.games, due: f.due || null, child_id: f.child_id || null,
         keywords: f.keywords.split(/[\n,]/).map((s) => s.trim()).filter(Boolean),
       })
       setF(blank); load()
@@ -268,7 +268,11 @@ function HomeworkPanel({ teacher, classId, students }) {
       <h3>📝 Homework</h3>
       <p className="sub">Pick games to play today, add keywords and a concept for Chintu to teach. Students submit when they are done; you review and send stars and a note, which pops up for them.</p>
       <form className="custom-form" onSubmit={add}>
-        <input value={f.title} onChange={set('title')} placeholder="Title (e.g. Rainy day words)" maxLength={80} required />
+        <div className="game-picks">
+          <label className={`pick ${f.kind === 'keywords' ? 'on' : ''}`}><input type="radio" name="hwkind" checked={f.kind === 'keywords'} onChange={() => setF({ ...f, kind: 'keywords' })} /> 🖼️ Keywords (picture cards)</label>
+          <label className={`pick ${f.kind === 'concept' ? 'on' : ''}`}><input type="radio" name="hwkind" checked={f.kind === 'concept'} onChange={() => setF({ ...f, kind: 'concept' })} /> 💡 Concept (Chintu explains it first)</label>
+        </div>
+        <input value={f.title} onChange={set('title')} placeholder={f.kind === 'concept' ? 'Concept name (e.g. Transpiration, Photosynthesis)' : 'Title (e.g. Rainy day words)'} maxLength={80} required />
         <input type="date" value={f.due} onChange={set('due')} title="Due date (optional)" />
         <select value={f.child_id} onChange={set('child_id')}>
           <option value="">👥 Whole class</option>
@@ -281,8 +285,10 @@ function HomeworkPanel({ teacher, classId, students }) {
             </label>
           ))}
         </div>
-        <textarea value={f.keywords} onChange={set('keywords')} placeholder="Keywords for Chintu to teach (one per line or comma separated)" rows={2} />
-        <textarea value={f.note} onChange={set('note')} placeholder="Concept / what should Chintu focus on? (e.g. Ask when they wear a raincoat and how it differs from an umbrella)" maxLength={400} rows={2} />
+        {f.kind === 'keywords' && <textarea value={f.keywords} onChange={set('keywords')} placeholder="Keywords for Chintu to teach (one per line or comma separated)" rows={2} />}
+        <textarea value={f.note} onChange={set('note')} maxLength={400} rows={2}
+          placeholder={f.kind === 'concept' ? 'Explain it your way, or leave empty and Chintu explains it simply (e.g. Plants lose water through tiny holes in their leaves)' : 'What should Chintu focus on? (e.g. Ask when they wear a raincoat and how it differs from an umbrella)'} />
+        {f.kind === 'concept' && <p className="fine">Chintu explains the concept first (no picture cards), then sends the child to the games you ticked above.</p>}
         <button className="btn btn-primary" disabled={!f.title.trim()}>＋ Give homework</button>
       </form>
       {error && <div className="error">{error}</div>}

@@ -25,6 +25,7 @@ SCRIPT = {
         "same": "अरे, घर में भी वही नाम!",
         "concept": "तुम इसका क्या करते हो?",
         "reveal_line": "वैसे, किताब में इसे {tb} कहते हैं।",
+        "open_concept": "आज हम कुछ नया सीखेंगे: {word} {emoji}! मैं तुम्हें आसानी से समझाऊँगा। तैयार हो?",
         "skip": "कोई बात नहीं! चलो, मैं तुम्हें कुछ मज़ेदार बताता हूँ।",
         "wrap_both": "पता है? किताब में इसे {tb} कहते हैं, और तुम्हारे घर में {home}। दोनों सही हैं! 🎉 अगली बार फिर बात करेंगे?",
         "wrap_one": "पता है? किताब में इसे {tb} कहते हैं। 🎉 बहुत मज़ा आया, अगली बार फिर बात करेंगे?",
@@ -37,11 +38,20 @@ SCRIPT = {
         "same": "Oh, the same name at home too!",
         "concept": "What do you do with it?",
         "reveal_line": "By the way, in the book it's called {tb}.",
+        "open_concept": "Today we will learn something new: {word} {emoji}! I will explain it in an easy way. Ready?",
         "skip": "That's okay! Let me tell you something fun.",
         "wrap_both": "Guess what? In the book it's called {tb}, and at your home it's {home}. Both are right! 🎉 Shall we chat again next time?",
         "wrap_one": "Guess what? In the book it's called {tb}. 🎉 I had so much fun, let's chat again next time!",
     },
 }
+
+
+GAME_LABELS = {"quiz": "Picture Quiz", "listen": "Listen & Pick", "memory": "Memory Flip", "complete": "Complete the Word", "sentence": "Make a Sentence",
+               "match": "Word Match", "bridge": "Boli Bridge", "trace": "Trace the Word"}
+
+
+def scripted_open_concept(lesson: str, v: dict) -> str:
+    return script_for(lesson)["open_concept"].format(word=v["textbook"], emoji=v["emoji"])
 
 
 def script_for(lesson: str) -> dict:
@@ -114,6 +124,25 @@ def grounded(word: str, heard: str) -> bool:
 
 
 # ---------- LLM chat ----------
+SYSTEM_CONCEPT = """You are Chintu, a friendly cartoon tiger cub who is TEACHING a young child (age 6-10) in India a school concept, in {lang} ({native}). Talk the way the child talks at home, in simple words and correct natural grammar. The school language is {cls} ({cls_native}).
+The concept to teach: "{tb}". {teacher}
+HOW YOU TEACH
+- Reply in 2-3 short, warm sentences. Use an everyday example a child knows (water, plants, rain, food, home). Never use big words without explaining them. Everything must be TRUE and simple.
+- Ask AT MOST ONE tiny question to check understanding. React to what the child said; if they are wrong, kindly say the right idea (never "wrong"). If they say they do not know, explain it again more simply.
+- Never repeat a sentence you already said.
+PLAN for the turn number you are given:
+- Turn 0 (the child's reply to your opener): explain the first small part of the idea with an everyday example, then one tiny question.
+- Turn 1: react, explain the next part, one tiny question.
+- Turn 2: react, finish the idea in one sentence ("so {tb} means ...") and say the school word "{tb}".
+- Turn 3 or later: praise the child warmly, {games_line}, and set topic_done to true.
+SAFETY: never criticise the child; no personal details; no scary, adult or political topics; no medical advice; never say you are human. If the child says something sad or worrying, be kind and tell them to talk to Mummy, Papa or a teacher.
+What you remember about this child (use it naturally): {memory}
+
+Reply as JSON only: {{"reply": "...", "home_words": [], "facts": [], "concerns": [], "topic_done": false}}
+- facts: short harmless facts the child shared. Otherwise [].
+- concerns: ONLY if the child states something clearly factually wrong about this topic. Otherwise []."""
+
+
 SYSTEM = """You are Chintu, a friendly cartoon tiger cub chatting with a young child (age 6-9) in India, in {lang} ({native}). That is the child's own home boli, so talk the way they talk at home, in simple words and CORRECT natural grammar. If you are not sure of a word in that boli, use a simple everyday Hindi word instead. Never mock or correct their boli.
 The language taught in the child's class is {cls} ({cls_native}): the school word for this topic is in that language.
 Write in the script of the language you speak.
@@ -145,8 +174,17 @@ Reply as JSON only: {{"reply": "...", "home_words": [], "facts": [], "concerns":
 
 
 async def converse(lang: Lang, cls: Lang, name: str, v: dict, memory_text: str, history: list[str], step: int, known_home: list[str],
-                   teacher_note: str = "") -> dict | None:
-    system = SYSTEM.format(
+                   teacher_note: str = "", concept: bool = False, games: list[str] | None = None) -> dict | None:
+    if concept:
+        gl = ", ".join(GAME_LABELS.get(g, g) for g in (games or []))
+        system = SYSTEM_CONCEPT.format(
+            lang=lang.name, native=lang.native, cls=cls.name, cls_native=cls.native, tb=v["textbook"],
+            teacher=(f"The teacher's own explanation to follow: {teacher_note}" if teacher_note else "Explain it from your own knowledge, as a good primary-school teacher would."),
+            games_line=(f"tell them to go and play the teacher's game(s): {gl}" if gl else "tell them to ask their teacher what to do next"),
+            memory=memory_text or "nothing yet (first chat)",
+        )
+    else:
+        system = SYSTEM.format(
         lang=lang.name, native=lang.native, cls=cls.name, cls_native=cls.native,
         teacher=(f"TEACHER'S INSTRUCTION for this topic (follow it in a child-friendly way): {teacher_note}\n" if teacher_note else ""),
         emoji=v["emoji"], meaning=v["meaning"], tb=v["textbook"],

@@ -88,8 +88,8 @@ def item_status(child_id: str, items: list[dict]) -> dict[str, str]:
     out = {}
     for it in items:
         o = last.get(it["id"], (0, ""))[1]
-        out[it["id"]] = ("homework" if it["id"].startswith("c_") and o != "mastered" else
-                         "stumbled" if o == "stumbled" else "mastered" if o in ("mastered", "knew_textbook") else "new")
+        out[it["id"]] = ("homework" if it["id"].startswith("c_") and o not in ("mastered", "covered") else
+                         "stumbled" if o == "stumbled" else "mastered" if o in ("mastered", "knew_textbook", "covered") else "new")
     return out
 
 
@@ -116,7 +116,10 @@ def pick_next_item(child_id: str, class_id: str | None, items: list[dict]) -> st
         if r["item_id"] not in last_outcome or r["last"] > last_outcome[r["item_id"]][0]:
             last_outcome[r["item_id"]] = (r["last"], r["outcome"])
     ages = {r["item_id"]: r["age"] for r in rows if r["outcome"] == "mastered"}
-    items, _ = priority_order(child_id, items)
+    items, st = priority_order(child_id, items)
+    pending = [it for it in items if st[it["id"]] == "homework"]
+    if pending:   # the teacher's homework comes first, and only that, until it is done
+        return pending[0]["id"]
     ids = [it["id"] for it in items]
     for iid in ids:   # the teacher's own words come first until the child has mastered them
         if iid.startswith("c_") and last_outcome.get(iid, (0, ""))[1] != "mastered":

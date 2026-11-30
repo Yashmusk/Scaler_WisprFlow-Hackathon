@@ -61,20 +61,23 @@ class HomeworkIn(BaseModel):
     note: str = Field(default="", max_length=400)        # the concept / instructions
     games: list[str] = Field(default_factory=list, max_length=8)
     keywords: list[str] = Field(default_factory=list, max_length=10)
+    kind: str = "keywords"                               # keywords = picture cards | concept = Chintu explains the idea
     due: str | None = None
     child_id: str | None = None                          # None = the whole class
 
 
 @router.post("/class/{class_id}/homework")
 def create_homework(class_id: str, b: HomeworkIn):
-    words = [w.strip() for w in b.keywords if w.strip()]
+    if b.kind not in ("keywords", "concept"):
+        raise HTTPException(400, "kind must be keywords or concept")
+    words = [w.strip() for w in b.keywords if w.strip()] if b.kind == "keywords" else []
     if any(len(w) > 40 for w in words):
         raise HTTPException(400, "each keyword must be at most 40 characters")
     if any(g not in GAMES for g in b.games):
         raise HTTPException(400, "unknown game")
     if b.due and not DATE.match(b.due):
         raise HTTPException(400, "due date must look like 2026-12-05")
-    if not b.games and not words and not b.note.strip():
+    if b.kind == "keywords" and not b.games and not words and not b.note.strip():
         raise HTTPException(400, "Add a game, a keyword or a note for the homework.")
     if safety.classify(" ".join([b.title, b.note, *words])):
         raise HTTPException(400, "Please keep homework child-friendly.")
@@ -86,6 +89,12 @@ def create_homework(class_id: str, b: HomeworkIn):
             "INSERT INTO homework (class_id, teacher_id, title, note, games, due, assigned_to) VALUES (?,?,?,?,?,?,?)",
             (class_id, b.teacher_id, b.title.strip(), b.note.strip(), json.dumps(list(dict.fromkeys(b.games))), b.due, b.child_id),
         ).lastrowid
+        if b.kind == "concept":
+            cur = c.execute(
+                "INSERT INTO custom_items (class_id, teacher_id, word, meaning, emoji, kind, note, assigned_to, homework_id) VALUES (?,?,?,?,?,?,?,?,?)",
+                (class_id, b.teacher_id, b.title.strip(), b.title.strip(), "💡", "concept", b.note.strip(), b.child_id, hid),
+            )
+            core.register_custom(c.execute("SELECT * FROM custom_items WHERE id=?", (cur.lastrowid,)).fetchone())
         for w in dict.fromkeys(words):
             cur = c.execute(
                 "INSERT INTO custom_items (class_id, teacher_id, word, meaning, emoji, kind, note, assigned_to, homework_id) VALUES (?,?,?,?,?,?,?,?,?)",
