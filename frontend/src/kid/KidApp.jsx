@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { api } from '../api'
 import Chintu from '../Chintu'
+import FlowTip from '../FlowTip'
 import { Bubbles, Confetti, LangSelect, Logo } from '../fx'
 import { LANG_TILES, makeT } from '../i18n'
 import { speak, stopSpeaking } from '../speech'
@@ -207,6 +208,7 @@ export default function KidApp() {
           </div>
         </div>
       )}
+      {kid && feedback.length === 0 && <FlowTip id="kid" title={t('flowTitle')} body={t('flowBody')} get={t('flowGet')} ok={t('flowOk')} />}
       <header className="kid-top">
         <Logo />
         {kid && (

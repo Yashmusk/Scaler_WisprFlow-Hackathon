@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api'
 import Chintu from '../Chintu'
 import { Bubbles, Logo } from '../fx'
+import FlowTip from '../FlowTip'
 import InstallCard from '../Install'
 
 const KEY = 'bolona.teacher'
@@ -473,6 +474,12 @@ export default function TeacherApp() {
   return (
     <div className="teacher-shell">
       <Bubbles />
+      {teacher && (
+        <FlowTip
+          id="teacher" title="🎙 Talk instead of typing" get="Get Wispr Flow" ok="Maybe later"
+          body="Use Wispr Flow to dictate homework titles, notes and feedback instead of typing: click any text box, press the Flow key and speak in Hindi, Hinglish or English. It is optional; everything here works without it."
+        />
+      )}
       <header className="kid-top">
         <div className="t-brand"><Logo /><span className="t-tag">for teachers</span></div>
         {teacher && <button className="me-chip" onClick={logout}>👩‍🏫 {teacher.name} · Sign out</button>}

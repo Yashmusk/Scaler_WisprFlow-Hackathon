@@ -11,6 +11,9 @@ export const STRINGS = {
     nav_talk: 'Talk', nav_games: 'Games', nav_diary: 'Diary', nav_me: 'Me', nav_settings: 'Settings',
     calling: 'Chintu is calling you! 📞', wants: 'He wants to chat with you, {name}!', pickup: '📞 Pick up!', newTopic: 'Chat about something new ▶',
     hintMic: 'Tap the mic and talk to Chintu in your own boli!', listening: 'Listening… speak, then tap the mic', typePh: '…or type here',
+    flowTitle: '🎙 Talk instead of typing',
+    flowBody: 'Wispr Flow is an app that turns your voice into text in any text box. Install it, tap a text box here, press its key and just speak, in Hindi, Hinglish or your own language. The mic button here works without it, so this is optional.',
+    flowGet: 'Get Wispr Flow', flowOk: 'Maybe later',
   },
   hi: {
     pickLang: 'अपनी भाषा चुनो', hello: 'नमस्ते दोस्त! मैं चिंटू हूँ 🐯', sub: 'आओ, शब्दों के खेल खेलें! पहले अपने बारे में बताओ।',
@@ -22,6 +25,9 @@ export const STRINGS = {
     nav_talk: 'बातें', nav_games: 'खेल', nav_diary: 'डायरी', nav_me: 'मैं', nav_settings: 'सेटिंग',
     calling: 'चिंटू तुम्हें फ़ोन कर रहा है! 📞', wants: 'वो तुमसे बात करना चाहता है, {name}!', pickup: '📞 फ़ोन उठाओ!', newTopic: 'कुछ नया बताओ ▶',
     hintMic: 'माइक दबाओ और चिंटू से अपनी बोली में बात करो!', listening: 'सुन रहा हूँ… बोलो, फिर माइक दबाओ', typePh: '…या यहाँ लिखो',
+    flowTitle: '🎙 लिखने की जगह बोलो',
+    flowBody: 'Wispr Flow एक ऐप है जो तुम्हारी आवाज़ को किसी भी टेक्स्ट बॉक्स में लिख देता है। इसे लगाओ, यहाँ लिखने वाले बॉक्स पर दबाओ, उसका बटन दबाओ और बस बोलो: हिंदी, हिंग्लिश या अपनी भाषा में। इसके बिना भी माइक बटन चलता है, इसलिए ये ज़रूरी नहीं है।',
+    flowGet: 'Wispr Flow लगाओ', flowOk: 'बाद में',
   },
   bn: {
     pickLang: 'তোমার ভাষা বেছে নাও', hello: 'হ্যালো বন্ধু! আমি চিন্টু 🐯', sub: 'এসো, শব্দের খেলা খেলি! আগে তোমার কথা বলো।',
