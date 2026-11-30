@@ -150,6 +150,7 @@ async def turn(t: TurnIn, background: BackgroundTasks):
     concerns: list[str] = []
     say = None
 
+    llm_ok = False
     if config.HAS_LLM:
         history = mem_ctx.get("recent", []) + [f"child: {heard}"]
         known = [w for ws in v["dialects"].values() for w in ws if w != v["textbook"]][:4]
@@ -159,9 +160,11 @@ async def turn(t: TurnIn, background: BackgroundTasks):
             r = None
         if r:
             say, done, facts, concerns = r["reply"], r["topic_done"], r["facts"], r["concerns"]
-            new_homes = r["home_words"]
+            llm_ok = True
+            # the LLM must not invent words: only keep a home word the child really said, and not from a question or a guess
+            new_homes = [] if chat.uncertain(heard) else [w for w in r["home_words"] if chat.grounded(w, heard)]
             if not safety.reply_is_safe(say):
-                say, done = safety.text(lang.lesson, "redirect"), False
+                say, done, llm_ok = safety.text(lang.lesson, "redirect"), False, False
     if say is None:
         if lang.lesson in ("hi", "en"):
             s = chat.scripted_reply(lang.lesson, v, t.step, heard, m.kind, m.word, t.home_word, L, t.tries)
@@ -171,6 +174,15 @@ async def turn(t: TurnIn, background: BackgroundTasks):
         else:
             say = L["retry_ask"]
             next_step = t.step
+    if llm_ok and lang.lesson in ("hi", "en"):   # keep the LLM on the plan: it must share the school word, and not drag on
+        S = chat.script_for(lang.lesson)
+        if t.step >= 3:
+            w = chat.scripted_reply(lang.lesson, v, 2, heard, m.kind, m.word, home_word or (new_homes[0] if new_homes else None), L, 0)
+            say, done = w["say"], True
+        elif t.step == 2 and v["textbook"] not in say:
+            say = f"{say} {S['reveal_line'].format(tb=v['textbook'])}"
+        if t.step < 2:
+            done = False   # the school word has not been shared yet
     if next_step >= MAX_STEPS:
         done = True
 

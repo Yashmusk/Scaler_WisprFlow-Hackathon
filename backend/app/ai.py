@@ -35,9 +35,13 @@ GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_STT_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
 
 
+_dead_models: set[str] = set()   # models that answered 404 ("no longer available to new users"): not tried again
+
+
 def _gemini_models() -> list[str]:
-    # If one model is overloaded (503) or slow, the next one is tried automatically.
-    return list(dict.fromkeys([config.GEMINI_MODEL, "gemini-2.5-flash-lite"]))
+    # If one model is overloaded (503), slow, or closed to this key (404), the next one is tried automatically.
+    pool = [config.GEMINI_MODEL, "gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-flash-latest"]
+    return [m for m in dict.fromkeys(pool) if m not in _dead_models]
 
 
 async def _gemini(parts: list[dict], system: str | None, temperature: float, max_tokens: int, json_mode: bool) -> str:
@@ -69,6 +73,8 @@ async def _gemini(parts: list[dict], system: str | None, temperature: float, max
                     last = f"empty reply from {model}"
                     continue
             last = f"Gemini {r.status_code}: {r.text[:160]}"
+            if r.status_code == 404:
+                _dead_models.add(model)
     raise AIError(last)
 
 

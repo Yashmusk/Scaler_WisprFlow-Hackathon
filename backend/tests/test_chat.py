@@ -112,3 +112,41 @@ def test_parent_controls_pause_and_daily_limit(client, world):  # noqa: F811
     g = client.get(f"/api/guardian/{token}").json()
     assert g["usage_today"] >= 1 and g["settings"]["daily_limit"] == 1
     assert client.get("/api/guardian/nope").status_code == 404
+
+
+def test_llm_helper_checks():
+    from app import chat as chatmod
+    assert chatmod.uncertain("इसको क्या कोट बोलते हैं या टीशर्ट") and chatmod.uncertain("shayad chhata?") and chatmod.uncertain("पता नहीं")
+    assert not chatmod.uncertain("hum ise chhata kahte hain")
+    assert chatmod.grounded("छाता", "hum ise chhata kahte hain") and not chatmod.grounded("कोट", "hum ise chhata kahte hain")
+
+
+def test_llm_cannot_invent_home_words_and_must_share_the_school_word(client, world, monkeypatch):  # noqa: F811
+    from app import chat as chatmod
+    from app import config
+    monkeypatch.setattr(config, "HAS_LLM", True)
+
+    async def fake(*a, **k):   # a careless model: invents a "home word" from a question and says goodbye far too early
+        return {"reply": "बहुत बढ़िया!", "home_words": ["कोट"], "facts": [], "concerns": [], "topic_done": True}
+
+    monkeypatch.setattr(chatmod, "converse", fake)
+    r = talk(client, world, "इसको क्या कोट बोलते हैं या टीशर्ट", step=1)
+    assert r["learned"] == [] and r["done"] is False                 # the invented word is dropped; too early to finish
+    r = talk(client, world, "बारिश में पहनते हैं", step=2)
+    assert "छतरी" in r["say"]                                        # the school word is always shared by turn 2
+    r = talk(client, world, "अच्छा", step=3)
+    assert r["done"] and "छतरी" in r["say"]                          # a fixed wrap-up: it never drags on
+    assert client.get(f"/api/kid/{world['kid']}/checks").json() == []   # nothing wrong was queued for the teacher or family
+
+
+def test_llm_home_word_the_child_really_said_is_kept(client, world, monkeypatch):  # noqa: F811
+    from app import chat as chatmod
+    from app import config
+    monkeypatch.setattr(config, "HAS_LLM", True)
+
+    async def fake(*a, **k):
+        return {"reply": "वाह!", "home_words": ["छाता"], "facts": [], "concerns": [], "topic_done": False}
+
+    monkeypatch.setattr(chatmod, "converse", fake)
+    r = talk(client, world, "hum ise chhata kahte hain", step=1)
+    assert [x["home"] for x in r["learned"]] == ["छाता"]

@@ -21,9 +21,9 @@ def _env(name: str, default: str = "") -> str:
 
 # Free keys: Gemini -> https://aistudio.google.com/apikey , Groq -> https://console.groq.com/keys
 GEMINI_API_KEY = _env("GEMINI_API_KEY")
-GEMINI_MODEL = _env("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = _env("GEMINI_MODEL", "gemini-3-flash-preview")
 GROQ_API_KEY = _env("GROQ_API_KEY")
-GROQ_CHAT_MODEL = _env("GROQ_CHAT_MODEL", "openai/gpt-oss-20b")
+GROQ_CHAT_MODEL = _env("GROQ_CHAT_MODEL", "openai/gpt-oss-120b")
 GROQ_STT_MODEL = _env("GROQ_STT_MODEL", "whisper-large-v3")
 
 # Optional, only if you have Wispr Flow API access.

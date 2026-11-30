@@ -1,16 +1,19 @@
 """Chintu's conversation: a short, natural chat about one picture/topic (not a quiz).
 
-* With a Gemini/Groq key an LLM talks, guided by the child's memory and strict safety rules.
+* With a Gemini/Groq key an LLM talks, guided by the child's memory, a fixed plan per turn and strict safety rules.
 * Without a key, a warm scripted chat runs in Hindi/English (the same shape: open -> what's it called at home
   -> a small question about it -> "both words are right").
-Either way the server stores new words and facts into the child's memory.
+Either way the server stores new words and facts into the child's memory, after checking the LLM did not make them up.
 """
 import json
+import re
 
 import httpx
+from rapidfuzz import fuzz
 
 from . import ai, safety
 from .languages import Lang
+from .matcher import phonetic_key
 
 # ---------- scripted chat (no LLM) ----------
 SCRIPT = {
@@ -21,6 +24,7 @@ SCRIPT = {
         "ask_home": "तुम्हारे घर में सब इसे क्या कहते हैं? मुझे सिखाओगे?",
         "same": "अरे, घर में भी वही नाम!",
         "concept": "तुम इसका क्या करते हो?",
+        "reveal_line": "वैसे, किताब में इसे {tb} कहते हैं।",
         "wrap_both": "पता है? किताब में इसे {tb} कहते हैं, और तुम्हारे घर में {home}। दोनों सही हैं! 🎉 अगली बार फिर बात करेंगे?",
         "wrap_one": "पता है? किताब में इसे {tb} कहते हैं। 🎉 बहुत मज़ा आया, अगली बार फिर बात करेंगे?",
     },
@@ -31,6 +35,7 @@ SCRIPT = {
         "ask_home": "What does everyone at home call it? Will you teach me?",
         "same": "Oh, the same name at home too!",
         "concept": "What do you do with it?",
+        "reveal_line": "By the way, in the book it's called {tb}.",
         "wrap_both": "Guess what? In the book it's called {tb}, and at your home it's {home}. Both are right! 🎉 Shall we chat again next time?",
         "wrap_one": "Guess what? In the book it's called {tb}. 🎉 I had so much fun, let's chat again next time!",
     },
@@ -71,10 +76,32 @@ def scripted_reply(lesson: str, v: dict, step: int, heard: str, kind: str, match
     return {"say": f"{react} {wrap}", "step": step + 1, "tries": 0, "home_word": home_word, "done": True}
 
 
+# ---------- checks on what the LLM extracts (it must not invent words the child never said) ----------
+UNSURE = ("?", "？", " या ", "क्या ", "kya ", " ya ", "शायद", "shayad", "maybe", "पता नहीं", "नहीं पता", "पता ना", "मालूम नहीं",
+          "pata nahi", "nahi pata", "not sure", "don't know", "dont know")
+
+
+def uncertain(text: str) -> bool:
+    """A question, a guess or 'I don't know': the child is not stating what they call it."""
+    t = f" {text.lower()} "
+    return any(m in t for m in UNSURE)
+
+
+def grounded(word: str, heard: str) -> bool:
+    """Does `word` (sounds-like, any script) really appear in what the child said?"""
+    k = phonetic_key(word)
+    return bool(k) and any(fuzz.ratio(phonetic_key(tok), k) >= 80 for tok in re.findall(r"[\wऀ-෿]+", heard))
+
+
 # ---------- LLM chat ----------
-SYSTEM = """You are Chintu, a friendly cartoon tiger cub chatting with a young child (age 6-9) in India, in {lang} ({native}). That is the child's own home boli, so talk the way they talk at home, in simple words. If you are not sure of a word in that boli, use a simple everyday Hindi word instead. Never mock or correct their boli.
+SYSTEM = """You are Chintu, a friendly cartoon tiger cub chatting with a young child (age 6-9) in India, in {lang} ({native}). That is the child's own home boli, so talk the way they talk at home, in simple words and CORRECT natural grammar. If you are not sure of a word in that boli, use a simple everyday Hindi word instead. Never mock or correct their boli.
 The language taught in the child's class is {cls} ({cls_native}): the school word for this topic is in that language.
-Write in the script of the language you speak. Speak in simple, short, warm sentences (at most 2). Ask only ONE easy question at a time.
+Write in the script of the language you speak.
+
+HOW YOU TALK
+- Reply in 1-2 short, warm sentences and ask AT MOST ONE easy question. React to what the child actually said. If the child asks YOU a question, answer it simply first.
+- NEVER repeat or rephrase a question you already asked, and never just echo the child's words back. Say only things that make sense (you do not "wear" an umbrella).
+- If the child says they don't know, say that's okay and give the answer yourself, then move on.
 
 SAFETY RULES (always):
 - Never criticise the child. Both the home word and the school word are right.
@@ -83,13 +110,18 @@ SAFETY RULES (always):
   gently steer back to the topic. Never say you are human. Never promise secrets.
 - If the child says something sad or worrying, be kind and tell them to talk to Mummy, Papa or a teacher.
 
-GOAL for this chat topic: {emoji} {meaning} (school word: "{tb}"). In about 5-6 turns: chat naturally about it (what they do with it,
-where they see it), learn what the child calls it at home if you don't know yet ({known}), gently share the school word, and
-then say a warm goodbye for this topic and set topic_done to true. If you cannot understand a word the child says, ask ONCE
-"are you sure? did I hear wrong?" before moving on.
+TOPIC: {emoji} {meaning}. The school word is "{tb}". Home words already known: {known}. The child is the teacher: do not say those home words yourself unless the child said them first.
+FOLLOW THIS PLAN for the turn number you are given:
+- Turn 0 (the child's first reply to your opener): react warmly. If no home word is known yet, ask what they call it at home.
+- Turn 1: react to their answer (if they did not know, say that is okay). Ask ONE easy question about it, such as when or how they see or use it.
+- Turn 2: react, then tell them "in the book it is called {tb}" and that the home word and "{tb}" are both right.
+- Turn 3 or later: say a warm goodbye for this topic and set topic_done to true.
 {teacher}What you remember about this child (use it naturally, never read it out like a list): {memory}
 
-Reply as JSON only: {{"reply": "...", "home_words": ["words the child used for this thing at home"], "facts": ["short harmless facts the child shared, e.g. has a cat named Moti"], "concerns": ["ONLY if the child states something clearly factually wrong about this topic, e.g. calls an umbrella an animal. Otherwise []"], "topic_done": false}}"""
+Reply as JSON only: {{"reply": "...", "home_words": [], "facts": [], "concerns": [], "topic_done": false}}
+- home_words: ONLY a word the child CLEARLY says is what they call this thing at home (like "we call it X"). Never take a word from a question, a guess, or "maybe / I don't know". Otherwise [].
+- facts: short harmless facts the child shared (like "has a cat named Moti"). Otherwise [].
+- concerns: ONLY if the child states something clearly factually wrong about this topic (like calling an umbrella an animal). Otherwise []."""
 
 
 async def converse(lang: Lang, cls: Lang, name: str, v: dict, memory_text: str, history: list[str], step: int, known_home: list[str],
@@ -100,9 +132,10 @@ async def converse(lang: Lang, cls: Lang, name: str, v: dict, memory_text: str, 
         emoji=v["emoji"], meaning=v["meaning"], tb=v["textbook"],
         known=", ".join(known_home) or "none yet", memory=memory_text or "nothing yet (first chat)",
     )
-    user = f"Child's name: {name}. Turn number: {step}. Conversation so far:\n" + "\n".join(history[-8:]) + "\nWrite Chintu's next reply."
+    user = (f"Child's name: {name}. This is turn {step} of the plan (0 = the child's first reply). Conversation so far:\n"
+            + "\n".join(history[-8:]) + "\nWrite Chintu's next reply.")
     try:
-        data = json.loads(await ai.complete(system, user, temperature=0.8, max_tokens=300, json_mode=True))
+        data = json.loads(await ai.complete(system, user, temperature=0.6, max_tokens=300, json_mode=True))
     except (ai.AIError, httpx.HTTPError, ValueError):
         return None
     if not isinstance(data, dict) or not isinstance(data.get("reply"), str) or not data["reply"].strip():
