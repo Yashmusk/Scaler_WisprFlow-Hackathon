@@ -17,4 +17,5 @@ ENV DB_PATH=/data/bolona.db
 RUN mkdir -p /data
 VOLUME /data
 EXPOSE 3000
-CMD ["uvicorn", "app.main:app", "--app-dir", "backend", "--host", "0.0.0.0", "--port", "3000"]
+# Hosts like Render set PORT; locally and in docker compose it stays 3000.
+CMD ["sh", "-c", "uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port ${PORT:-3000}"]
