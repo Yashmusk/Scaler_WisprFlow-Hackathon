@@ -367,6 +367,20 @@ table.words { width: 100%; border-collapse: collapse; min-width: 620px; }
 .dm-target { transition: background .2s, border-color .2s, transform .2s; }
 .dm-target:has(+ .dm-target.ok) { transform: none; }
 
+/* ---------- language picker (first screen) ---------- */
+.langpick { text-align: center; }
+.langpick .chintu { margin: 0 auto; }
+.hello-bubble { display: inline-block; margin: 4px auto 8px; font-weight: 600; }
+.lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0; }
+.lang-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 72px; border: 4px solid #fff; background: #fff; border-radius: 22px; box-shadow: 0 5px 0 #e0d0ff; transition: transform .15s, background .15s; }
+.lang-tile b { font-size: 1.45rem; line-height: 1.2; }
+.lang-tile small { color: var(--muted); font-size: .78rem; }
+.lang-tile:hover:not(:disabled) { transform: translateY(-3px) rotate(-1deg); background: #fff3fb; }
+.lang-tile.on { background: var(--pink); border-color: var(--pink); color: #fff; animation: pop .4s both; }
+.lang-tile.on small { color: #fff; }
+.lang-back { position: absolute; top: 12px; left: 12px; font-size: .8rem; padding: 3px 12px; }
+.welcome { position: relative; padding-top: 46px; }
+
 /* ---------- classroom mode, consent, goals, weekly report ---------- */
 .roster { background: #f4edff; border-radius: 22px; padding: 10px 12px; margin: 8px 0; }
 .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 6px 0; }

@@ -40,7 +40,7 @@ function SafetyCard({ info, kidToken, onClose }) {
   )
 }
 
-export default function Chat({ kid, classId, onClass, mock }) {
+export default function Chat({ kid, classId, onClass, mock, t }) {
   const [data, setData] = useState(null)
   const [phase, setPhase] = useState('ring')
   const [idx, setIdx] = useState(0)
@@ -164,9 +164,9 @@ export default function Chat({ kid, classId, onClass, mock }) {
           <div className="ring-pulse" /><div className="ring-pulse d2" />
           <Chintu mood="wave" size={210} className="float" />
         </div>
-        <h2 className="ring-title">चिंटू तुम्हें फ़ोन कर रहा है! 📞</h2>
-        <p className="sub">वो तुमसे बात करना चाहता है, {kid.name}!</p>
-        <button className="btn btn-green big shake" onClick={pickUp}>📞 फ़ोन उठाओ!</button>
+        <h2 className="ring-title">{t('calling')}</h2>
+        <p className="sub">{t('wants', { name: kid.name })}</p>
+        <button className="btn btn-green big shake" onClick={pickUp}>{t('pickup')}</button>
       </div>
     )
   }
@@ -192,7 +192,7 @@ export default function Chat({ kid, classId, onClass, mock }) {
 
       {done ? (
         <div className="done-row">
-          {!blocked && <button className="btn btn-primary big" disabled={busy} onClick={nextTopic}>कुछ नया बताओ ▶</button>}
+          {!blocked && <button className="btn btn-primary big" disabled={busy} onClick={nextTopic}>{t('newTopic')}</button>}
         </div>
       ) : (
         <div className="controls">
@@ -201,7 +201,7 @@ export default function Chat({ kid, classId, onClass, mock }) {
               <button className={`mic ${rec ? 'on' : ''}`} onClick={toggleMic} disabled={busy} aria-label={rec ? 'stop' : 'speak'}>{busy ? '…' : rec ? '■' : '🎤'}</button>
             </div>
           )}
-          <p className="hint">{rec ? 'सुन रहा हूँ… बोल लो, फिर माइक दबाओ' : (!mock || browserVoice) ? 'माइक दबाओ और चिंटू से बात करो: हिंदी, हिंग्लिश या अपनी बोली में!' : 'इस ब्राउज़र में आवाज़ नहीं चलती। बोलने के लिए Chrome या Edge खोलो, या यहाँ लिखकर बात करो:'}</p>
+          <p className="hint">{rec ? t('listening') : (!mock || browserVoice) ? t('hintMic') : 'इस ब्राउज़र में आवाज़ नहीं चलती। बोलने के लिए Chrome या Edge खोलो, या यहाँ लिखकर बात करो:'}</p>
           {mock && !browserVoice && (
             <div className="chips">
               {['हाँ', item?.home_example, item?.textbook].filter(Boolean).map((s) => <button key={s} className="chip" disabled={busy} onClick={() => send({ text: s })}>{s}</button>)}
@@ -209,7 +209,7 @@ export default function Chat({ kid, classId, onClass, mock }) {
           )}
           <button type="button" className="chip wispr-chip" onClick={() => document.querySelector('.typed input')?.focus()}>🎙 Use Wispr Flow: tap the box, press your Flow key, speak</button>
           <form className="typed" onSubmit={(e) => { e.preventDefault(); if (typed.trim() && !busy) { send({ text: typed, typed: true }); setTyped('') } }}>
-            <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="…या यहाँ लिखो (हिंग्लिश चलेगा)" autoFocus />
+            <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={t('typePh')} autoFocus />
           </form>
         </div>
       )}

@@ -49,7 +49,7 @@ It starts and shows the main screen **without any keys and without a `.env` file
 ## Try it in 3 minutes (demo class included)
 
 1. Open `/teacher` and click **Try the demo class**. It is already filled: Aarav submitted homework, Kabir has an AI review flag, Diya needs support, Meera scores well but is quiet.
-2. Open `/`, type the class code **BOL-DEMO**, and tap **Aarav** (classroom mode). Tap **फ़ोन उठाओ**, then say or type *"hum ise chhata kahe le"*.
+2. Open `/`, tap your language (Chintu says hello in it), type the class code **BOL-DEMO**, and tap **Aarav** (classroom mode). Tap **फ़ोन उठाओ**, then say or type *"hum ise chhata kahe le"*.
 3. **खेल (Games)** tab: play *Boli Bridge* (drag) and *Trace the Word*; see your 🔥 streak and today's goal.
 4. Back in `/teacher`: **Homework** → review Aarav's submission with stars and a note; it pops up for Aarav next time he opens the app.
 
