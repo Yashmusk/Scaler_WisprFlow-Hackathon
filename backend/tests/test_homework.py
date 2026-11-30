@@ -149,3 +149,13 @@ def test_concept_homework_replaces_cards_until_done(client, world):  # noqa: F81
     assert t["done"] and "trace" in t["say"].lower() or "Trace" in t["say"]
     after = client.get(f"/api/items?child_id={world['kid']}&class_id={world['cid']}").json()
     assert not after["homework_only"] and len(after["items"]) > 1                   # homework done: normal cards are back
+
+
+def test_concept_comes_before_keyword_cards(client, world):  # noqa: F811
+    base = {"teacher_id": world["tid"], "games": ["quiz"]}
+    client.post(f"/api/class/{world['cid']}/homework", json={**base, "title": "Rain words", "keywords": ["barsati"]})
+    client.post(f"/api/class/{world['cid']}/homework", json={**base, "title": "Respiration", "kind": "concept", "note": "We breathe in air"})
+    items = client.get(f"/api/items?child_id={world['kid']}&class_id={world['cid']}").json()["items"]
+    assert items[0]["kind"] == "concept"
+    g = client.post("/api/greet", json={"child_id": world["kid"], "class_id": world["cid"]}).json()
+    assert g["item_id"] == items[0]["id"]

@@ -98,7 +98,8 @@ def priority_order(child_id: str, items: list[dict]) -> tuple[list[dict], dict[s
     words, then older words for recall."""
     st = item_status(child_id, items)
     rank = {"homework": 0, "stumbled": 1, "new": 2, "mastered": 3}
-    return sorted(items, key=lambda it: rank[st[it["id"]]]), st
+    # inside the homework group a concept (Chintu explains it) comes before keyword cards
+    return sorted(items, key=lambda it: (rank[st[it["id"]]], 0 if it.get("kind") == "concept" else 1)), st
 
 
 def pick_next_item(child_id: str, class_id: str | None, items: list[dict]) -> str | None:
