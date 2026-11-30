@@ -162,7 +162,7 @@ async def turn(t: TurnIn, background: BackgroundTasks):
             say, done, facts, concerns = r["reply"], r["topic_done"], r["facts"], r["concerns"]
             llm_ok = True
             # the LLM must not invent words: only keep a home word the child really said, and not from a question or a guess
-            new_homes = [] if chat.uncertain(heard) else [w for w in r["home_words"] if chat.grounded(w, heard)]
+            new_homes = [] if chat.uncertain(heard) else [w for w in r["home_words"] if chat.is_real_word(w) and chat.grounded(w, heard)]
             if not safety.reply_is_safe(say):
                 say, done, llm_ok = safety.text(lang.lesson, "redirect"), False, False
     if say is None:
@@ -183,6 +183,11 @@ async def turn(t: TurnIn, background: BackgroundTasks):
             say = f"{say} {S['reveal_line'].format(tb=v['textbook'])}"
         if t.step < 2:
             done = False   # the school word has not been shared yet
+    if lang.lesson in ("hi", "en") and t.step <= 1 and chat.denial(heard):
+        # "no / I don't have it / I don't know": never ask the same thing again. Say it's fine and move to the next part.
+        S = chat.script_for(lang.lesson)
+        concept = v.get("concept_q") if lang.lesson == "hi" and v.get("concept_q") else S["concept"]
+        say, next_step, tries, done, new_homes, home_word = f"{S['skip']} {concept}", 2, 0, False, [], None
     if next_step >= MAX_STEPS:
         done = True
 

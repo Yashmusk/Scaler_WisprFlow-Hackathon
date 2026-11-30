@@ -150,3 +150,26 @@ def test_llm_home_word_the_child_really_said_is_kept(client, world, monkeypatch)
     monkeypatch.setattr(chatmod, "converse", fake)
     r = talk(client, world, "hum ise chhata kahte hain", step=1)
     assert [x["home"] for x in r["learned"]] == ["छाता"]
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("No, I don't have.", True), ("nhi ptaa", True), ("Hi, Pata.", True), ("pata nahi", True), ("नहीं", True),
+    ("hum ise chhata kahte hain", False), ("barish mein sar pe lagate hain", False),
+])
+def test_denial(text, expected):
+    from app import chat
+    assert chat.denial(text) is expected
+
+
+def test_not_words_are_never_learned():
+    from app import chat
+    assert not chat.is_real_word("Pata") and not chat.is_real_word("nahi pata") and chat.is_real_word("chhata")
+
+
+def test_no_answer_moves_on_instead_of_repeating(client, world):  # noqa: F811
+    # no LLM in tests: the scripted chat must also move on after "I don't have it" and never save it as a word
+    start = client.post("/api/chat/start", json={"child_id": world["kid"], "item_id": "chhatri"}).json()
+    r = client.post("/api/chat/turn", json={"child_id": world["kid"], "item_id": "chhatri", "step": 0, "tries": 0, "home_word": None, "text": "No, I don't have.", "typed": True}).json()
+    assert r["step"] == 2 and r["learned"] == [] and r["say"] != start["say"]
+    r2 = client.post("/api/chat/turn", json={"child_id": world["kid"], "item_id": "chhatri", "step": 1, "tries": 0, "home_word": None, "text": "nhi ptaa", "typed": True}).json()
+    assert r2["step"] == 2 and r2["learned"] == []

@@ -25,6 +25,7 @@ SCRIPT = {
         "same": "अरे, घर में भी वही नाम!",
         "concept": "तुम इसका क्या करते हो?",
         "reveal_line": "वैसे, किताब में इसे {tb} कहते हैं।",
+        "skip": "कोई बात नहीं! चलो, मैं तुम्हें कुछ मज़ेदार बताता हूँ।",
         "wrap_both": "पता है? किताब में इसे {tb} कहते हैं, और तुम्हारे घर में {home}। दोनों सही हैं! 🎉 अगली बार फिर बात करेंगे?",
         "wrap_one": "पता है? किताब में इसे {tb} कहते हैं। 🎉 बहुत मज़ा आया, अगली बार फिर बात करेंगे?",
     },
@@ -36,6 +37,7 @@ SCRIPT = {
         "same": "Oh, the same name at home too!",
         "concept": "What do you do with it?",
         "reveal_line": "By the way, in the book it's called {tb}.",
+        "skip": "That's okay! Let me tell you something fun.",
         "wrap_both": "Guess what? In the book it's called {tb}, and at your home it's {home}. Both are right! 🎉 Shall we chat again next time?",
         "wrap_one": "Guess what? In the book it's called {tb}. 🎉 I had so much fun, let's chat again next time!",
     },
@@ -85,6 +87,24 @@ def uncertain(text: str) -> bool:
     """A question, a guess or 'I don't know': the child is not stating what they call it."""
     t = f" {text.lower()} "
     return any(m in t for m in UNSURE)
+
+
+# words that are an answer like "no" / "I don't know" / a greeting, never the name of a thing
+NOT_WORDS = {"pata", "pta", "ptaa", "patta", "nahi", "nhi", "nahin", "na", "no", "haan", "han", "ha", "yes", "hi", "hello", "hey", "ok", "okay",
+             "accha", "acha", "theek", "thik", "dont", "don't", "know", "have", "kuch", "kya", "kyu", "kyun", "mujhe", "mereko", "hai", "hain",
+             "पता", "नहीं", "नही", "हाँ", "हां", "हैं", "है", "अच्छा", "ठीक", "हेलो", "हाय", "कुछ", "क्या", "मुझे"}
+DENY = {"no", "nahi", "nhi", "nahin", "नहीं", "नही", "pata", "pta", "ptaa", "पता", "dont", "don't", "idk", "na", "ना"}
+
+
+def denial(text: str) -> bool:
+    """'No', 'I don't have it', 'I don't know', 'nhi pta': the child has no word to give. Do not ask again."""
+    toks = re.findall(r"[\w'ऀ-෿]+", text.lower())
+    return bool(toks) and len(toks) <= 6 and any(t in DENY for t in toks)
+
+
+def is_real_word(word: str) -> bool:
+    toks = re.findall(r"[\w'ऀ-෿]+", word.lower())
+    return bool(toks) and not all(t in NOT_WORDS for t in toks)
 
 
 def grounded(word: str, heard: str) -> bool:
