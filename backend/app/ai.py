@@ -1,5 +1,5 @@
-"""Free-tier AI providers with automatic fallback. Speech: Wispr Flow first when a key is set, then Gemini, then Groq.
-Chat/memory: Gemini, then Groq.
+"""Free-tier AI providers with automatic fallback. Speech: Wispr Flow (if a key is set), then Groq Whisper, then Gemini.
+Chat/memory: Groq first (fast and dependable), then Gemini.
 
 Every function raises AIError only after all configured providers failed, so callers can fall back to
 scripted lines. With no keys at all nothing here is called.
@@ -59,6 +59,8 @@ async def _gemini(parts: list[dict], system: str | None, temperature: float, max
             mbody = body
             if model.startswith("gemini-2.5"):   # no hidden "thinking": it is slow and can eat the whole reply budget
                 mbody = {**body, "generationConfig": {**body["generationConfig"], "thinkingConfig": {"thinkingBudget": 0}}}
+            elif model.startswith("gemini-3"):
+                mbody = {**body, "generationConfig": {**body["generationConfig"], "thinkingConfig": {"thinkingLevel": "minimal"}}}
             try:
                 r = await client.post(
                     GEMINI_URL.format(model=model), json=mbody, headers={"x-goog-api-key": config.GEMINI_API_KEY}
@@ -102,18 +104,18 @@ async def complete(
 ) -> str:
     """One LLM call with fallback. Returns text (JSON text when json_mode)."""
     errors = []
-    if _gemini_ok():
-        try:
-            return await _gemini([{"text": user}], system, temperature, max_tokens, json_mode)
-        except (AIError, httpx.HTTPError) as e:
-            errors.append(str(e))
-            _gemini_failed()
     if config.GROQ_API_KEY:
         try:
             msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
             return await _groq_chat(msgs, temperature, max_tokens, json_mode)
         except (AIError, httpx.HTTPError) as e:
             errors.append(str(e))
+    if _gemini_ok():
+        try:
+            return await _gemini([{"text": user}], system, temperature, max_tokens, json_mode)
+        except (AIError, httpx.HTTPError) as e:
+            errors.append(str(e))
+            _gemini_failed()
     raise AIError("; ".join(errors) or "no LLM key configured")
 
 
@@ -129,22 +131,6 @@ async def transcribe(audio_b64: str, lang: Lang, hints: list[str]) -> str:
             return await wispr.transcribe(audio_b64, hints, lang.whisper or "hi")
         except (wispr.WisprError, httpx.HTTPError) as e:
             errors.append(str(e))
-    if _gemini_ok():
-        prompt = (
-            f"Transcribe this short audio of a child or elder speaking {lang.name}. "
-            f"Write exactly what was said in the native script of {lang.name}, with no translation and no "
-            f"extra commentary. Do not 'correct' dialect words. Words likely to appear: {', '.join(hints)}. "
-            "If there is no speech, reply with an empty string."
-        )
-        try:
-            text = await _gemini(
-                [{"text": prompt}, {"inline_data": {"mime_type": "audio/wav", "data": audio_b64}}],
-                None, 0.0, 200, False,
-            )
-            return _clean(text)
-        except (AIError, httpx.HTTPError) as e:
-            errors.append(str(e))
-            _gemini_failed()
     if config.GROQ_API_KEY:
         try:
             data = {"model": config.GROQ_STT_MODEL, "response_format": "json", "temperature": "0"}
@@ -162,6 +148,22 @@ async def transcribe(audio_b64: str, lang: Lang, hints: list[str]) -> str:
             errors.append(f"Groq STT {r.status_code}: {r.text[:160]}")
         except httpx.HTTPError as e:
             errors.append(str(e))
+    if _gemini_ok():
+        prompt = (
+            f"Transcribe this short audio of a child or elder speaking {lang.name}. "
+            f"Write exactly what was said in the native script of {lang.name}, with no translation and no "
+            f"extra commentary. Do not 'correct' dialect words. Words likely to appear: {', '.join(hints)}. "
+            "If there is no speech, reply with an empty string."
+        )
+        try:
+            text = await _gemini(
+                [{"text": prompt}, {"inline_data": {"mime_type": "audio/wav", "data": audio_b64}}],
+                None, 0.0, 200, False,
+            )
+            return _clean(text)
+        except (AIError, httpx.HTTPError) as e:
+            errors.append(str(e))
+            _gemini_failed()
     raise AIError("; ".join(errors) or "no speech provider configured")
 
 
