@@ -367,6 +367,19 @@ table.words { width: 100%; border-collapse: collapse; min-width: 620px; }
 .dm-target { transition: background .2s, border-color .2s, transform .2s; }
 .dm-target:has(+ .dm-target.ok) { transform: none; }
 
+/* ---------- classroom mode, consent, goals, weekly report ---------- */
+.roster { background: #f4edff; border-radius: 22px; padding: 10px 12px; margin: 8px 0; }
+.roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 6px 0; }
+.roster-kid { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 3px solid #fff; background: #fff; border-radius: 18px; padding: 8px 4px; font-weight: 700; box-shadow: 0 4px 0 #e0d0ff; }
+.roster-kid span { font-size: 1.8rem; }
+.roster-kid:hover:not(:disabled) { transform: translateY(-3px) rotate(-1.5deg); }
+.demo-chip { display: block; margin: 8px auto 0; background: #fff3c4; }
+.consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; text-align: left; }
+.consent input { width: 24px; height: 24px; margin-top: 2px; flex: none; }
+.goal-card { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; background: #fff3e0; border-color: #ffd9a8; }
+.weekly-card { background: #f0fbff; border-color: #c2ecff; }
+.weekly { white-space: pre-wrap; font: inherit; background: #fff; border-radius: 16px; padding: 10px 14px; margin: 6px 0; }
+
 /* ---------- homework + teacher popup ---------- */
 .hw-card { background: #fffaf0; border-color: #ffe08a; }
 .hw { padding: 8px 0; border-bottom: 2px dashed #ffe08a; }
@@ -425,6 +438,8 @@ table.words { width: 100%; border-collapse: collapse; min-width: 620px; }
 
 @media (max-width: 560px) {
   .kid-nav button { padding: 6px 9px; font-size: .78rem; gap: 3px; }
+  .kid-top { gap: 8px; }
+  .me-chip { font-size: .82rem; padding: 3px 10px 3px 6px; max-width: 68vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .gstat { grid-template-columns: 1fr; }
   :root { font-size: 16px; }
   .inline-form { grid-template-columns: 1fr; }

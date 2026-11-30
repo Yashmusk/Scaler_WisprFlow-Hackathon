@@ -83,19 +83,24 @@ def pick_next_item(child_id: str, class_id: str | None, items: list[dict]) -> st
         return None
     with db.connect() as c:
         rows = c.execute(
-            "SELECT item_id, outcome, MAX(id) AS last FROM turns WHERE child_id=? AND outcome IS NOT NULL GROUP BY item_id, outcome",
+            "SELECT item_id, outcome, MAX(id) AS last, (julianday('now') - julianday(MAX(created_at))) AS age FROM turns "
+            "WHERE child_id=? AND outcome IS NOT NULL GROUP BY item_id, outcome",
             (child_id,),
         ).fetchall()
     last_outcome: dict[str, tuple[int, str]] = {}
     for r in rows:
         if r["item_id"] not in last_outcome or r["last"] > last_outcome[r["item_id"]][0]:
             last_outcome[r["item_id"]] = (r["last"], r["outcome"])
+    ages = {r["item_id"]: r["age"] for r in rows if r["outcome"] == "mastered"}
     ids = [it["id"] for it in items]
     for iid in ids:   # the teacher's own words come first until the child has mastered them
         if iid.startswith("c_") and last_outcome.get(iid, (0, ""))[1] != "mastered":
             return iid
     for iid in ids:
         if last_outcome.get(iid, (0, ""))[1] == "stumbled":
+            return iid
+    for iid in ids:   # spaced revision: something mastered 2+ days ago comes back (at most once a day per word)
+        if last_outcome.get(iid, (0, ""))[1] == "mastered" and ages.get(iid, 0) >= 2:
             return iid
     for iid in ids:
         if iid not in last_outcome:

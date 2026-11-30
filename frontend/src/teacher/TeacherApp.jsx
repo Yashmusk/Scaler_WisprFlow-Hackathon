@@ -8,7 +8,7 @@ const KEY = 'bolona.teacher'
 const DIALECTS = ['bhojpuri', 'maithili', 'marwari', 'haryanvi', 'awadhi', 'other']
 
 // ---------- login (dev stage: any details work, nothing is checked yet) ----------
-function Login({ onIn }) {
+function Login({ onIn, onDemo }) {
   const [f, setF] = useState({ name: '', email: '', password: '' })
   const [error, setError] = useState('')
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
@@ -31,6 +31,9 @@ function Login({ onIn }) {
       <input id="tpass" type="password" value={f.password} onChange={set('password')} placeholder="••••••••" />
       {error && <div className="error">{error}</div>}
       <button className="btn btn-primary big" disabled={!f.name.trim()}>Sign in →</button>
+      <button type="button" className="btn btn-ghost big" onClick={async () => { try { onDemo(await api.demoSeed()) } catch (err) { setError(err.message) } }}>
+        👀 Try the demo class (already filled with students)
+      </button>
     </form>
   )
 }
@@ -340,6 +343,7 @@ function Dashboard({ teacher, classId, onBack, langs }) {
         <div className="code-box" title="Children enter this code to join">Class code <b>{data.class.code}</b></div>
         <CodeShare code={data.class.code} name={data.class.name} />
         <button className="btn btn-ghost small" onClick={load}>↻ Refresh</button>
+        <a className="btn btn-ghost small" href={`/api/class/${classId}/report.csv?teacher_id=${teacher.teacher_id}`} download>⬇ Report (CSV)</a>
       </div>
 
       <div className="kpis">
@@ -474,7 +478,7 @@ export default function TeacherApp() {
         {teacher && <button className="me-chip" onClick={logout}>👩‍🏫 {teacher.name} · Sign out</button>}
       </header>
       <main className="kid-main wide">
-        {!teacher ? <Login onIn={login} />
+        {!teacher ? <Login onIn={login} onDemo={(d) => { login({ teacher_id: d.teacher_id, name: d.name }); setClassId(d.class_id) }} />
           : classId ? <Dashboard teacher={teacher} classId={classId} langs={langs} onBack={() => setClassId(null)} />
           : <Classes teacher={teacher} subjects={subjects} langs={langs} onOpen={setClassId} />}
       </main>

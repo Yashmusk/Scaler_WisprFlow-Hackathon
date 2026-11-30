@@ -75,6 +75,9 @@ async def start(b: StartIn):
         return {"say": style.render(blocked, style.current(b.child_id)), "spoken": blocked, "blocked": True}
     v = core.view(item, cls, home)
     say = chat.scripted_open(lang.lesson, v)
+    with db.connect() as c:
+        if c.execute("SELECT 1 FROM turns WHERE child_id=? AND item_id=? AND outcome='mastered'", (b.child_id, item["id"])).fetchone():
+            say = chat.scripted_open_again(lang.lesson, v)   # a revision: "remember, you taught me this?"
     if config.HAS_LLM and (lang.level in ("ai", "dialect") or lang.lesson not in ("hi", "en") or child["sessions"] > 1):
         try:
             say = await asyncio.wait_for(ai.polish(say, lang, memory.render(memory.context(b.child_id)), purpose="opening a friendly chat about a picture"), 7)

@@ -16,6 +16,7 @@ from .languages import Lang
 SCRIPT = {
     "hi": {
         "open": "देखो {emoji}! मुझे ये बहुत पसंद है। क्या तुम्हारे घर में भी ये होता है?",
+        "open_again": "अरे, याद है? तुमने मुझे ये सिखाया था {emoji}। चलो देखें, अब भी याद है?",
         "react": ["वाह!", "अच्छा!", "सच में? 😮", "कितना मज़ा!"],
         "ask_home": "तुम्हारे घर में सब इसे क्या कहते हैं? मुझे सिखाओगे?",
         "same": "अरे, घर में भी वही नाम!",
@@ -25,6 +26,7 @@ SCRIPT = {
     },
     "en": {
         "open": "Look {emoji}! I really like this. Do you have one at home too?",
+        "open_again": "Hey, remember? You taught me this {emoji}. Let's see if you still remember!",
         "react": ["Wow!", "Oh nice!", "Really? 😮", "That's fun!"],
         "ask_home": "What does everyone at home call it? Will you teach me?",
         "same": "Oh, the same name at home too!",
@@ -41,6 +43,10 @@ def script_for(lesson: str) -> dict:
 
 def scripted_open(lesson: str, v: dict) -> str:
     return script_for(lesson)["open"].format(emoji=v["emoji"])
+
+
+def scripted_open_again(lesson: str, v: dict) -> str:
+    return script_for(lesson)["open_again"].format(emoji=v["emoji"])
 
 
 def scripted_reply(lesson: str, v: dict, step: int, heard: str, kind: str, matched: str | None, home_word: str | None,

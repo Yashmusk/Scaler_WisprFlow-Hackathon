@@ -63,7 +63,7 @@ export default function Me({ kid, langs, mock, classId, onKid, onClass, onLeave 
       </div>
 
       <div className="card">
-        <h3>📚 My classes</h3>
+        <h3>📚 मेरी क्लास</h3>
         {kid.classes.map((c) => (
           <button key={c.id} className={`class-row ${c.id === classId ? 'on' : ''}`} onClick={() => onClass(c.id)}>
             <b>{c.name}</b><span>{c.subject.toUpperCase()} · {c.teacher} · 📘 {(langs.find((l) => l.code === c.language) || {}).name}</span>
@@ -84,14 +84,14 @@ export default function Me({ kid, langs, mock, classId, onKid, onClass, onLeave 
       </div>
 
       <div className="card">
-        <h3>👨‍👩‍👧 My family — parents &amp; grandparents</h3>
+        <h3>👨‍👩‍👧 मेरा परिवार: मम्मी-पापा, दादा-दादी</h3>
         <p className="sub">Chintu can phone them, ask what they call things at home, and learn their words. They show up in your diary!</p>
         {kid.elders.length === 0 && <p className="muted">No one added yet.</p>}
         {kid.elders.map((e) => (
           <div key={e.id} className="elder">
             <span className="elder-emoji">{emojiFor(e.relation)}</span>
             <div className="elder-info"><b>{e.name}</b><span>{e.relation}{e.phone ? ` · ${e.phone}` : ''}</span></div>
-            <button className="btn btn-green small" onClick={() => setCalling(e)}>📞 Call</button>
+            <button className="btn btn-green small" onClick={() => setCalling(e)}>📞 फ़ोन करो</button>
             <button className="icon-btn" aria-label={`remove ${e.name}`} onClick={() => run(() => api.removeElder(kid.id, e.id))}>✕</button>
           </div>
         ))}
@@ -102,13 +102,13 @@ export default function Me({ kid, langs, mock, classId, onKid, onClass, onLeave 
           </select>
           <input value={elder.phone} onChange={(e) => setElder({ ...elder, phone: e.target.value })} placeholder="Phone (optional)" inputMode="tel" maxLength={20} />
           <LangSelect langs={langs} value={elder.language} onChange={(language) => setElder({ ...elder, language })} />
-          <button className="btn btn-pink" disabled={!elder.name.trim()}>＋ Add to family</button>
+          <button className="btn btn-pink" disabled={!elder.name.trim()}>＋ परिवार में जोड़ो</button>
         </form>
         <p className="fine">Calls are a demo: Chintu rings inside this app. A real phone call (for basic keypad phones) needs a telephony provider and is on the roadmap.</p>
       </div>
 
       <div className="card">
-        <h3>👪 Parent link</h3>
+        <h3>👪 पैरेंट लिंक</h3>
         <p className="sub">Send this private link to Mummy or Papa. They get safety alerts and can set daily chat limits.</p>
         <div className="inline">
           <button className="btn btn-teal" onClick={() => navigator.clipboard?.writeText(`${location.origin}/parent/${kid.guardian_token}`).then(() => setMsg('Parent link copied! 📋'))}>📋 Copy link</button>
@@ -120,7 +120,7 @@ export default function Me({ kid, langs, mock, classId, onKid, onClass, onLeave 
 
       {checks.length > 0 && (
         <div className="card">
-          <h3>🔍 Words to check with family</h3>
+          <h3>🔍 परिवार से पूछने वाले शब्द</h3>
           <p className="sub">Chintu didn't know these words. Ask Mummy, Papa or Dadi: is it right in your boli? Your teacher sees the answer too.</p>
           {checks.map((c) => {
             const yes = c.votes.filter((v) => v.verdict === 'correct').length
@@ -133,7 +133,7 @@ export default function Me({ kid, langs, mock, classId, onKid, onClass, onLeave 
                   <span>for {c.textbook}{c.status === 'approved' ? ' · ✅ teacher approved' : ''}</span>
                   {c.votes.length > 0 && <span>{yes > 0 && `👍 ${yes} said right `}{no > 0 && `👎 ${no} said no `}{c.votes.filter((v) => v.suggestion).map((v) => `· ${v.voter}: ${v.suggestion}`).join(' ')}</span>}
                 </div>
-                <button className="btn btn-green small" onClick={() => sendToFamily(c)}>📤 Ask family</button>
+                <button className="btn btn-green small" onClick={() => sendToFamily(c)}>📤 परिवार से पूछो</button>
               </div>
             )
           })}
@@ -143,7 +143,7 @@ export default function Me({ kid, langs, mock, classId, onKid, onClass, onLeave 
       <p className="fine">🧠 See everything Chintu remembers about you in the <b>Settings</b> tab.</p>
       {msg && <div className="ok-msg">{msg}</div>}
       {error && <div className="error">{error}</div>}
-      <button className="btn btn-ghost" onClick={onLeave}>↩ Not {kid.name}? Switch player</button>
+      <button className="btn btn-ghost" onClick={onLeave}>↩ {kid.name} नहीं हो? दूसरा खिलाड़ी</button>
     </div>
   )
 }

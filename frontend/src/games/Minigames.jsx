@@ -34,7 +34,7 @@ export function PictureQuiz({ items, onDone, onQuit }) {
   return (
     <GameFrame title="Picture Quiz" emoji="🖼️" round={i + 1} total={rounds.length} onQuit={onQuit}>
       <div className="big-emoji pop" key={cur.id}>{cur.emoji}</div>
-      <p className="hint">Which word is this?</p>
+      <p className="hint">ये कौन सा शब्द है?</p>
       <div className="opts">
         {options.map((o) => (
           <button key={o.id} className={`opt ${good === o.id ? 'good' : ''} ${wrong.includes(o.id) ? 'bad' : ''}`} onClick={() => pick(o)}>{o.textbook}</button>
@@ -68,7 +68,7 @@ export function ListenPick({ items, tts, onDone, onQuit }) {
   return (
     <GameFrame title="Listen & Pick" emoji="🔊" round={i + 1} total={rounds.length} onQuit={onQuit}>
       <button className="big-speaker" onClick={() => speak(cur.textbook, tts)} aria-label="hear again">🔊</button>
-      <p className="hint">Tap to hear Chintu again. Which picture is it?</p>
+      <p className="hint">चिंटू को फिर सुनो। कौन सी तस्वीर है?</p>
       <div className="opts pics">
         {options.map((o) => (
           <button key={o.id} className={`opt pic ${good === o.id ? 'good' : ''} ${wrong.includes(o.id) ? 'bad' : ''}`} onClick={() => pick(o)}>{o.emoji}</button>
@@ -110,7 +110,7 @@ export function MemoryFlip({ items, onDone, onQuit }) {
   }
   return (
     <GameFrame title="Memory Flip" emoji="🃏" round={Object.keys(done).length + 1} total={chosen.length} onQuit={onQuit}>
-      <p className="hint">Flip two cards. Match each picture with its word! · Moves: {moves}</p>
+      <p className="hint">दो कार्ड पलटो। हर तस्वीर को उसके शब्द से मिलाओ! · चालें: {moves}</p>
       <div className="cards">
         {cards.map((c) => {
           const up = open.includes(c.key) || done[c.id]
@@ -161,7 +161,7 @@ export function CompleteWord({ items, onDone, onQuit }) {
           <span key={k} className={`blank ${k === round.idx ? (filled ? 'filled' : 'empty') : ''}`}>{k === round.idx && !filled ? '?' : p}</span>
         ))}
       </div>
-      <p className="hint">Which letter is missing?</p>
+      <p className="hint">कौन सा अक्षर छूटा है?</p>
       <div className="opts">
         {round.options.map((o) => (
           <button key={o} className={`opt ${wrong.includes(o) ? 'bad' : ''}`} onClick={() => pick(o)}>{o}</button>
@@ -203,15 +203,15 @@ export function MakeSentence({ items, onDone, onQuit }) {
   return (
     <GameFrame title="Make a Sentence" emoji="🧱" round={i + 1} total={rounds.length} onQuit={onQuit}>
       <div className="big-emoji small pop" key={cur.id}>{cur.emoji}</div>
-      <p className="hint">Tap the words in the right order.</p>
+      <p className="hint">शब्दों को सही क्रम में दबाओ।</p>
       <div className={`sentence-line ${state || ''}`}>
-        {answer.length === 0 && <span className="muted">Your sentence…</span>}
+        {answer.length === 0 && <span className="muted">तुम्हारा वाक्य…</span>}
         {answer.map((k) => <button key={k} className="tok" onClick={() => setAnswer(answer.filter((x) => x !== k))}>{tokens.find((t) => t.k === k).w}</button>)}
       </div>
       <div className="opts tokens">
         {tokens.map((t) => <button key={t.k} className="tok pool" disabled={answer.includes(t.k)} onClick={() => setAnswer([...answer, t.k])}>{t.w}</button>)}
       </div>
-      <button className="btn btn-green big" disabled={answer.length !== tokens.length || state === 'good'} onClick={check}>Check ✔</button>
+      <button className="btn btn-green big" disabled={answer.length !== tokens.length || state === 'good'} onClick={check}>जाँचो ✔</button>
     </GameFrame>
   )
 }
@@ -227,7 +227,7 @@ export function WordMatch({ items, onDone, onQuit }) {
   const pairs = useMemo(() => sets[k].map((it) => ({ id: it.id, chip: it.textbook, target: { emoji: it.emoji } })), [sets, k])
   return (
     <GameFrame title="Word Match" emoji="🧩" round={k + 1} total={sets.length} onQuit={onQuit}>
-      <DragMatch key={k} pairs={pairs} hint="Drag each word onto the right picture."
+      <DragMatch key={k} pairs={pairs} hint="हर शब्द को सही तस्वीर पर खींचो।"
         onDone={(r) => { all.current = [...all.current, ...r]; if (k + 1 >= sets.length) onDone(all.current); else setK(k + 1) }} />
     </GameFrame>
   )
@@ -241,7 +241,7 @@ export function BoliBridge({ items, onDone, onQuit }) {
   )
   return (
     <GameFrame title="Boli Bridge" emoji="🌉" round={1} total={1} onQuit={onQuit}>
-      <DragMatch pairs={pairs} hint="Drag the home word 🏠 onto the school word 📘. Both are right!" onDone={onDone} />
+      <DragMatch pairs={pairs} hint="घर के शब्द 🏠 को स्कूल के शब्द 📘 पर खींचो। दोनों सही हैं!" onDone={onDone} />
     </GameFrame>
   )
 }
@@ -278,7 +278,7 @@ export function TraceWord({ items, tts, onDone, onQuit }) {
   const [res, setRes] = useState([])
   const [clears, setClears] = useState(0)
   const [cover, setCover] = useState(0)
-  const [msg, setMsg] = useState('Trace the dotted word with your finger!')
+  const [msg, setMsg] = useState('बिंदु वाले शब्द पर उँगली फेरो!')
   const [ok, setOk] = useState(false)
   const guide = useRef(null)
   const ink = useRef(null)
@@ -289,7 +289,7 @@ export function TraceWord({ items, tts, onDone, onQuit }) {
 
   useEffect(() => {
     let alive = true
-    setCover(0); setOk(false); setClears(0); setMsg('Trace the dotted word with your finger!')
+    setCover(0); setOk(false); setClears(0); setMsg('बिंदु वाले शब्द पर उँगली फेरो!')
     ink.current.getContext('2d').clearRect(0, 0, TW, TH)
     speak(cur.textbook, tts)
     document.fonts.ready.then(() => {
@@ -331,11 +331,11 @@ export function TraceWord({ items, tts, onDone, onQuit }) {
     const precision = inZone / inkN
     setCover(Math.round(coverage * 100))
     if (coverage >= 0.7 && precision >= 0.6) {
-      setOk(true); setMsg('Wow! Perfect tracing! ⭐')
+      setOk(true); setMsg('वाह! बहुत बढ़िया! ⭐')
       const next = [...res, { item_id: cur.id, correct: clears === 0 }]
       setTimeout(() => { if (i + 1 >= rounds.length) onDone(next); else { setRes(next); setI(i + 1) } }, 1200)
-    } else if (precision < 0.6) setMsg('Stay close to the dotted word 🙂')
-    else setMsg('Good! Keep tracing the rest of the word ✍️')
+    } else if (precision < 0.6) setMsg('बिंदुओं के पास रहो 🙂')
+    else setMsg('बढ़िया! बाकी शब्द पर भी फेरो ✍️')
   }
 
   const down = (e) => {
@@ -354,7 +354,7 @@ export function TraceWord({ items, tts, onDone, onQuit }) {
   const up = () => { if (drawing.current) { drawing.current = false; measure() } }
   const clear = () => {
     ink.current.getContext('2d').clearRect(0, 0, TW, TH)
-    setCover(0); setClears((n) => n + 1); setMsg('Fresh start! Trace the dotted word ✍️')
+    setCover(0); setClears((n) => n + 1); setMsg('फिर से शुरू! बिंदु वाले शब्द पर फेरो ✍️')
   }
 
   return (
@@ -368,8 +368,8 @@ export function TraceWord({ items, tts, onDone, onQuit }) {
       </div>
       <div className="lvl"><span style={{ width: `${Math.min(100, cover)}%` }} /></div>
       <div className="trace-actions">
-        <button className="btn btn-ghost" onClick={() => speak(cur.textbook, tts)}>🔊 Hear it</button>
-        <button className="btn btn-ghost" onClick={clear} disabled={ok}>🧽 Start again</button>
+        <button className="btn btn-ghost" onClick={() => speak(cur.textbook, tts)}>🔊 सुनो</button>
+        <button className="btn btn-ghost" onClick={clear} disabled={ok}>🧽 फिर से</button>
       </div>
     </GameFrame>
   )

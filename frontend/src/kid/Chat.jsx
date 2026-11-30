@@ -201,7 +201,7 @@ export default function Chat({ kid, classId, onClass, mock }) {
               <button className={`mic ${rec ? 'on' : ''}`} onClick={toggleMic} disabled={busy} aria-label={rec ? 'stop' : 'speak'}>{busy ? '…' : rec ? '■' : '🎤'}</button>
             </div>
           )}
-          <p className="hint">{rec ? 'सुन रहा हूँ… बोल लो, फिर माइक दबाओ' : (!mock || browserVoice) ? 'माइक दबाओ और चिंटू से बात करो: हिंदी, हिंग्लिश या अपनी बोली में!' : 'Type to chat with Chintu (no voice key yet):'}</p>
+          <p className="hint">{rec ? 'सुन रहा हूँ… बोल लो, फिर माइक दबाओ' : (!mock || browserVoice) ? 'माइक दबाओ और चिंटू से बात करो: हिंदी, हिंग्लिश या अपनी बोली में!' : 'इस ब्राउज़र में आवाज़ नहीं चलती। बोलने के लिए Chrome या Edge खोलो, या यहाँ लिखकर बात करो:'}</p>
           {mock && !browserVoice && (
             <div className="chips">
               {['हाँ', item?.home_example, item?.textbook].filter(Boolean).map((s) => <button key={s} className="chip" disabled={busy} onClick={() => send({ text: s })}>{s}</button>)}

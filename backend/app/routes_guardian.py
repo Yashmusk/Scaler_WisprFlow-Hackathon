@@ -26,7 +26,8 @@ def overview(token: str):
         ).fetchall()
         family = c.execute("SELECT name, relation FROM elders WHERE child_id=?", (cid,)).fetchall()
     return {
-        "child": {"name": child["name"], "avatar": child["avatar"], "language": child["language"], "sessions": child["sessions"]},
+        "child": {"name": child["name"], "avatar": child["avatar"], "language": child["language"], "sessions": child["sessions"],
+                  "consent_at": child["consent_at"]},
         "settings": db.parent_settings(cid),
         "usage_today": db.child_turns_today(cid),
         "alerts": [dict(a) for a in alerts],

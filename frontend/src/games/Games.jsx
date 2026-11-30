@@ -61,7 +61,7 @@ function Homework({ list, play, onTalk, submit, busy }) {
   )
 }
 
-export default function Games({ kid, classId, onPoints, onTalk }) {
+export default function Games({ kid, classId, onPoints, onTalk, streak }) {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const [game, setGame] = useState(null)
@@ -127,6 +127,13 @@ export default function Games({ kid, classId, onPoints, onTalk }) {
           <small>{pts.total} ⭐ points · {100 - pts.into_level} more for the next level</small>
         </div>
       </div>
+      {streak && (
+        <div className="card goal-card">
+          <b>🔥 {streak.streak} दिन लगातार</b>
+          <span>आज के काम: {streak.talked ? '✅' : '⬜'} चिंटू से बात · {streak.played ? '✅' : '⬜'} एक खेल</span>
+          {streak.goal_met && <span className="pill good">🎉 आज का लक्ष्य पूरा!</span>}
+        </div>
+      )}
       <Homework list={hw} play={setGame} onTalk={onTalk} submit={submitHw} busy={busy} />
       <p className="sub">हर सही जवाब पर ⭐ जीतो। गलत जवाब सिर्फ़ अभ्यास हैं, कोई ⭐ नहीं कटता!</p>
       <div className="game-grid">

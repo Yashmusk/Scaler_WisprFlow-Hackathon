@@ -100,11 +100,14 @@ class JoinIn(BaseModel):
     language: str = "hi"            # the language/boli spoken at home
     class_language: str | None = None   # the language taught in class (default: follows the home language)
     child_id: str | None = None   # present when an existing child joins one more class (another subject)
+    consent: bool = True          # a parent or teacher agreed (the sign-up screen asks)
 
 
 @router.post("/kid/join")
 def join(j: JoinIn):
     code = j.class_code.strip().upper()
+    if not j.consent and not j.child_id:
+        raise HTTPException(400, "A parent or teacher must say yes before a child signs up.")
     with db.connect() as c:
         cl = None
         if code:
@@ -121,7 +124,7 @@ def join(j: JoinIn):
 
             child_id = db.new_id()
             c.execute(
-                "INSERT INTO children (id, name, avatar, language, guardian_token, class_language) VALUES (?,?,?,?,?,?)",
+                "INSERT INTO children (id, name, avatar, language, guardian_token, class_language, consent_at) VALUES (?,?,?,?,?,?, datetime('now'))",
                 (child_id, j.name.strip(), j.avatar if j.avatar in AVATARS else AVATARS[0], languages.get(j.language).code,
                  secrets.token_urlsafe(12), languages.pair(j.language, j.class_language)[1].code if j.class_language else None),
             )

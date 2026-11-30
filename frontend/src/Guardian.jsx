@@ -11,6 +11,8 @@ export default function Guardian() {
   const [d, setD] = useState(null)
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
+  const [weekly, setWeekly] = useState(null)
+  useEffect(() => { api.weekly(token).then(setWeekly).catch(() => {}) }, [token])
   const load = useCallback(() => api.guardian(token).then(setD).catch((e) => setError(e.message)), [token])
   useEffect(() => { load() }, [load])
 
@@ -32,7 +34,7 @@ export default function Guardian() {
       <main className="kid-main wide guardian">
         {error ? <div className="card error">{error}</div> : !d ? <div className="center"><Chintu mood="sleepy" size={120} /></div> : (
           <>
-            <div className="card me-card"><Chintu mood="happy" size={90} /><div><h2>{d.child.avatar} {d.child.name}</h2><p className="sub">Parent view · अभिभावक पेज · {d.child.sessions} visits</p></div></div>
+            <div className="card me-card"><Chintu mood="happy" size={90} /><div><h2>{d.child.avatar} {d.child.name}</h2><p className="sub">Parent view · अभिभावक पेज · {d.child.sessions} visits{d.child.consent_at ? ` · consent given ${d.child.consent_at.slice(0, 10)}` : ''}</p></div></div>
 
             {serious.length > 0 && (
               <div className="card danger-card">
@@ -45,6 +47,17 @@ export default function Guardian() {
                   </div>
                 ))}
                 <p className="fine">Talk to your child gently and without blame. Bolona only noticed these words; it cannot know how your child feels.</p>
+              </div>
+            )}
+
+            {weekly && (
+              <div className="card weekly-card">
+                <h3>📊 इस हफ़्ते की रिपोर्ट · Weekly report</h3>
+                <pre className="weekly">{weekly.text_hi}</pre>
+                <div className="helplines">
+                  <button className="btn btn-green small" onClick={() => { const t = weekly.text_hi; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, '_blank', 'noopener') }}>📤 WhatsApp पर भेजो</button>
+                  <button className="btn btn-ghost small" onClick={() => navigator.clipboard?.writeText(weekly.text_en)}>📋 Copy in English</button>
+                </div>
               </div>
             )}
 

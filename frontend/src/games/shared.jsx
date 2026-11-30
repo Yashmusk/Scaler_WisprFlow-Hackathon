@@ -14,7 +14,7 @@ export function GameFrame({ title, emoji, round, total, onQuit, children }) {
   return (
     <div className="game">
       <div className="game-top">
-        <button className="chip" onClick={onQuit}>← Games</button>
+        <button className="chip" onClick={onQuit}>← खेल</button>
         <b>{emoji} {title}</b>
         <span className="pill">{Math.min(round, total)}/{total}</span>
       </div>

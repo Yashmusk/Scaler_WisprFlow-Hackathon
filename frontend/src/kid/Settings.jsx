@@ -40,7 +40,7 @@ export default function Settings({ kid, onLeave }) {
       <div className="diary-head">
         <Chintu mood="happy" size={100} />
         <div>
-          <h2>Chintu's memory 🧠</h2>
+          <h2>चिंटू की याद 🧠</h2>
           <p className="sub">Everything Chintu has saved about {m.name}, so every chat continues from where you stopped.</p>
         </div>
       </div>
@@ -52,17 +52,17 @@ export default function Settings({ kid, onLeave }) {
       </div>
 
       <div className="card">
-        <h3>📝 Summary</h3>
+        <h3>📝 सारांश</h3>
         <p>{m.summary || <span className="muted">Chintu writes a short summary after a few chats (needs a free Gemini or Groq key).</span>}</p>
-        <Group title="⭐ Words you know" items={m.learned} empty="None yet" />
-        <Group title="🏠 Home words you taught Chintu" items={m.home_words} empty="None yet" />
-        <Group title="💪 Still practising" items={m.struggles} empty="Nothing, great!" />
+        <Group title="⭐ जो शब्द तुम जानते हो" items={m.learned} empty="None yet" />
+        <Group title="🏠 घर के शब्द जो तुमने सिखाए" items={m.home_words} empty="None yet" />
+        <Group title="💪 अभी अभ्यास चाहिए" items={m.struggles} empty="Nothing, great!" />
         <Group title="🌈 Things Chintu knows about you" items={m.facts} empty="Chintu picks these up while you chat" />
-        <Group title="👵 Words from family" items={m.elder_words.map((e) => `${e.word} — ${e.who}`)} empty="Call a family member from the Me tab" />
+        <Group title="👵 परिवार से मिले शब्द" items={m.elder_words.map((e) => `${e.word} — ${e.who}`)} empty="Call a family member from the Me tab" />
       </div>
 
       <div className="card">
-        <h3>💬 Saved chat (last {m.messages.length})</h3>
+        <h3>💬 पुरानी बातें (last {m.messages.length})</h3>
         <div className="chat saved-chat">
           {m.messages.length === 0 && <span className="muted">No chat saved yet.</span>}
           {m.messages.map((x, i) => (
@@ -84,7 +84,7 @@ export default function Settings({ kid, onLeave }) {
       </div>
 
       <div className="card">
-        <h3>💾 Where is it stored?</h3>
+        <h3>💾 ये कहाँ रखा है?</h3>
         <p className="sub">On this app's server, in its database, linked to your child profile: {c.messages} chat lines, {c.memories} memories and {c.answers} answers. Your teacher sees only progress, not your chat.</p>
         {confirm ? (
           <div className="confirm-box">
@@ -96,8 +96,8 @@ export default function Settings({ kid, onLeave }) {
           </div>
         ) : (
           <div className="inline">
-            <button className="btn btn-ghost" onClick={() => setConfirm('memory')}>🧹 Clear Chintu's memory</button>
-            <button className="btn btn-ghost" onClick={() => setConfirm('all')}>🗑 Delete my data</button>
+            <button className="btn btn-ghost" onClick={() => setConfirm('memory')}>🧹 चिंटू की याद मिटाओ</button>
+            <button className="btn btn-ghost" onClick={() => setConfirm('all')}>🗑 मेरा डेटा हटाओ</button>
           </div>
         )}
         {error && <div className="error">{error}</div>}

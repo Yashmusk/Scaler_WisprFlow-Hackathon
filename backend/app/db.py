@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS children (
     guardian_token TEXT,
     class_language TEXT,
     script_pref TEXT DEFAULT 'native',   -- how Chintu writes to this child: native | roman (Hinglish)
+    consent_at TEXT,                    -- when a parent/teacher agreed to the child using Bolona
     script_hist TEXT DEFAULT '',        -- the last 6 typed messages: r = Roman, n = native script
     language TEXT NOT NULL DEFAULT 'hi',
     sessions INTEGER NOT NULL DEFAULT 0,
@@ -212,7 +213,7 @@ def init() -> None:
             c.execute("ALTER TABLE children ADD COLUMN guardian_token TEXT")
         if "class_language" not in kid_cols:
             c.execute("ALTER TABLE children ADD COLUMN class_language TEXT")
-        for col, ddl in (("script_pref", "TEXT DEFAULT 'native'"), ("script_hist", "TEXT DEFAULT ''")):
+        for col, ddl in (("script_pref", "TEXT DEFAULT 'native'"), ("script_hist", "TEXT DEFAULT ''"), ("consent_at", "TEXT")):
             if col not in kid_cols:
                 c.execute(f"ALTER TABLE children ADD COLUMN {col} {ddl}")
         item_cols = {r[1] for r in c.execute("PRAGMA table_info(custom_items)")}

@@ -11,9 +11,11 @@
 - **Chintu speaks the child's home boli and teaches the class language.** The teacher sets the class language (say Hindi); each child's home boli (say Gujarati) stays their own.
 - **Both words are right.** *"At your home it's छाता, in the book it's छतरी."* The home word is never corrected.
 - **It remembers.** Every child gets a memory (home words taught, words mastered, what is hard, small facts, a rolling summary). The next call continues from there. It is visible and deletable in **Settings**.
+- **One shared phone per class.** Enter the class code once and each child taps their own name (classroom mode). A parent or teacher must say yes before a child signs up (the time is recorded).
+- **Daily streak and goal, and revision.** A 🔥 streak and a simple daily goal (talk to Chintu, play a game) bring children back; words learned days ago come back for a quick "remember?" revision.
 - **Writes back the way the child writes.** If a child types Hinglish, Chintu's text appears in Roman letters; after 5 of 6 messages in another style it switches (the language itself never changes).
-- **For teachers:** a dashboard that sorts each word into *knows concept + word / knows concept, missing word / not yet*, flags answers the AI is unsure about (a child calling an umbrella a cat) for review, lets teachers add their own words and concepts, and **assign homework** (games to play + keywords) that students submit and the teacher reviews with **stars and a note that pops up for the student**.
-- **For parents and grandparents:** a private parent page (alerts, daily limit, pause, memory), a free in-app demo "call" to ask elders what they call things, and one-tap WhatsApp "is this word right in your boli?" checks.
+- **For teachers:** a dashboard that sorts each word into *knows concept + word / knows concept, missing word / not yet*, flags answers the AI is unsure about (a child calling an umbrella a cat) for review, lets teachers add their own words and concepts, download a **class report (CSV)**, and **assign homework** (games to play + keywords) that students submit and the teacher reviews with **stars and a note that pops up for the student**.
+- **For parents and grandparents:** a private parent page (alerts, daily limit, pause, memory, and a **weekly report you can send on WhatsApp**), a free in-app demo "call" to ask elders what they call things, and one-tap WhatsApp "is this word right in your boli?" checks.
 - **Safety:** every message is checked on the server. Self-harm or abuse-risk words get a fixed caring reply and an alert to the family in their own language, and show on the teacher dashboard. Bad words are gently redirected. Private details are never stored.
 - **8 games** with points and levels (drag-and-drop, trace-with-your-finger, complete the word, make a sentence, memory flip, quizzes).
 
@@ -44,12 +46,14 @@ It starts and shows the main screen **without any keys and without a `.env` file
 | Parents | `/parent/<token>` | Private link from the child's **Me** tab. |
 | Word checks | `/verify/<token>` | Link a child shares so family can confirm a word. |
 
-## Try it in 3 minutes
+## Try it in 3 minutes (demo class included)
 
-1. `/teacher` → sign in with any name → create a class (language Hindi) → **Copy code**.
-2. `/` → join with the code (home language *Bhojpuri*) → **Pick up** → say or type *"hum ise chhata kahe le"*.
-3. **Games** tab → play *Boli Bridge* (drag) and *Trace the Word*.
-4. Back in `/teacher` → see the word buckets → **Homework** → assign a game + a keyword → the child submits → send stars and a note → it pops up for the child.
+1. Open `/teacher` and click **Try the demo class**. It is already filled: Aarav submitted homework, Kabir has an AI review flag, Diya needs support, Meera scores well but is quiet.
+2. Open `/`, type the class code **BOL-DEMO**, and tap **Aarav** (classroom mode). Tap **फ़ोन उठाओ**, then say or type *"hum ise chhata kahe le"*.
+3. **खेल (Games)** tab: play *Boli Bridge* (drag) and *Trace the Word*; see your 🔥 streak and today's goal.
+4. Back in `/teacher`: **Homework** → review Aarav's submission with stars and a note; it pops up for Aarav next time he opens the app.
+
+To start from scratch instead: `/teacher` → sign in with any name → create a class → copy its code → join from `/`.
 
 ## Third-party services, cost and availability
 
@@ -75,7 +79,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 
 cd frontend && npm install && npm run dev      # http://localhost:5173, proxies /api to :8000
-cd backend && pytest                            # 88 tests, no keys needed
+cd backend && pytest                            # 95 tests, no keys needed
 ```
 
 ## Layout

@@ -10,6 +10,12 @@ Rules from the hackathon: **YouTube (public or unlisted), at most 3:00**, showin
 4. Do a dry run once. Close other tabs. Turn off notifications. Record the screen with the microphone on (OBS, or Windows Game Bar `Win+G`).
 5. Have Wispr Flow running (hold Alt to dictate) for the dictation moment.
 
+### Faster with the built-in demo class
+
+- **Teacher window:** on `/teacher` click **Try the demo class** (a filled class: Aarav submitted homework, Kabir has an AI review flag, Diya needs support, Meera is a quiet achiever).
+- **Child window:** on `/` type the class code **BOL-DEMO** and tap **Aarav** (classroom mode, no sign-up).
+- To show sign-up with the parent-consent tick, use a new name in the child window.
+
 ## Script (about 2:50)
 
 | Time | Show | Say |

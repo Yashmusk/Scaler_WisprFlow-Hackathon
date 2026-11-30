@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 from . import config, core, db, wispr
 from .routes_chat import router as chat_router
+from .routes_extras import router as extras_router
 from .routes_games import router as games_router
 from .routes_homework import router as homework_router
 from .routes_guardian import router as guardian_router
@@ -28,6 +29,7 @@ app.include_router(chat_router)
 app.include_router(guardian_router)
 app.include_router(review_router)
 app.include_router(homework_router)
+app.include_router(extras_router)
 app.include_router(verify_router)
 
 
