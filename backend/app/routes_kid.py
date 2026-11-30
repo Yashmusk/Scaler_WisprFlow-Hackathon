@@ -217,7 +217,8 @@ def items(child_id: str, class_id: str | None = None):
     home, cls = child_langs(child, class_id or None)
     lang = home   # Chintu speaks the home boli; `cls` is the language of the school words
     out = []
-    for it in core.items_for(class_subject(class_id), class_id or None, child_id):
+    ordered, status = memory.priority_order(child_id, core.items_for(class_subject(class_id), class_id or None, child_id))
+    for it in ordered:
         v = core.view(it, cls, home)
         example = next((w for ws in v["dialects"].values() for w in ws if w != v["textbook"]), None)
         sents = it.get("sentences", {})
@@ -225,7 +226,7 @@ def items(child_id: str, class_id: str | None = None):
         out.append({
             "id": v["id"], "emoji": v["emoji"], "textbook": v["textbook"], "meaning": v["meaning"],
             "chapter": v["chapter"], "home_example": example, "sentence": sentence,
-            "custom": bool(it.get("custom")), "kind": it.get("kind"),
+            "custom": bool(it.get("custom")), "kind": it.get("kind"), "status": status[it["id"]],
         })
     from .routes_chat import chat_ready
 

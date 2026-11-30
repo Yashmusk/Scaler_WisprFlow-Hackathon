@@ -77,6 +77,30 @@ def render(ctx: dict) -> str:
     return " ".join(parts)
 
 
+def item_status(child_id: str, items: list[dict]) -> dict[str, str]:
+    """homework (teacher's word not mastered yet) | stumbled | new | mastered, for every item."""
+    with db.connect() as c:
+        rows = c.execute("SELECT item_id, outcome, MAX(id) AS last FROM turns WHERE child_id=? AND outcome IS NOT NULL GROUP BY item_id, outcome", (child_id,)).fetchall()
+    last: dict[str, tuple[int, str]] = {}
+    for r in rows:
+        if r["item_id"] not in last or r["last"] > last[r["item_id"]][0]:
+            last[r["item_id"]] = (r["last"], r["outcome"])
+    out = {}
+    for it in items:
+        o = last.get(it["id"], (0, ""))[1]
+        out[it["id"]] = ("homework" if it["id"].startswith("c_") and o != "mastered" else
+                         "stumbled" if o == "stumbled" else "mastered" if o in ("mastered", "knew_textbook") else "new")
+    return out
+
+
+def priority_order(child_id: str, items: list[dict]) -> tuple[list[dict], dict[str, str]]:
+    """Teacher's homework words first (in the order the teacher added them), then words the child stumbled on, then new
+    words, then older words for recall."""
+    st = item_status(child_id, items)
+    rank = {"homework": 0, "stumbled": 1, "new": 2, "mastered": 3}
+    return sorted(items, key=lambda it: rank[st[it["id"]]]), st
+
+
 def pick_next_item(child_id: str, class_id: str | None, items: list[dict]) -> str | None:
     """Proactive choice for Chintu's first question: retry a stumble, else something new, else recall the oldest win."""
     if not items:
@@ -92,6 +116,7 @@ def pick_next_item(child_id: str, class_id: str | None, items: list[dict]) -> st
         if r["item_id"] not in last_outcome or r["last"] > last_outcome[r["item_id"]][0]:
             last_outcome[r["item_id"]] = (r["last"], r["outcome"])
     ages = {r["item_id"]: r["age"] for r in rows if r["outcome"] == "mastered"}
+    items, _ = priority_order(child_id, items)
     ids = [it["id"] for it in items]
     for iid in ids:   # the teacher's own words come first until the child has mastered them
         if iid.startswith("c_") and last_outcome.get(iid, (0, ""))[1] != "mastered":

@@ -133,8 +133,8 @@ SAFETY RULES (always):
 TOPIC: {emoji} {meaning}. The school word is "{tb}". Home words already known: {known}. The child is the teacher: do not say those home words yourself unless the child said them first.
 FOLLOW THIS PLAN for the turn number you are given:
 - Turn 0 (the child's first reply to your opener): react warmly. If no home word is known yet, ask what they call it at home.
-- Turn 1: react to their answer (if they did not know, say that is okay). Ask ONE easy question about it, such as when or how they see or use it.
-- Turn 2: react, then tell them "in the book it is called {tb}" and that the home word and "{tb}" are both right.
+- Turn 1: react to their answer (if they did not know, say that is okay). If the child named only one use, gently add the most important use in one short true sentence (for example: an umbrella is for playing in the rain AND it keeps us dry). Then ask ONE easy question about it, such as when or how they see or use it. Always teach something true and useful, never just praise.
+- Turn 2: react, then give one more simple fun fact about it (use the TEACHER'S INSTRUCTION if there is one), then tell them "in the book it is called {tb}" and that the home word and "{tb}" are both right.
 - Turn 3 or later: say a warm goodbye for this topic and set topic_done to true.
 {teacher}What you remember about this child (use it naturally, never read it out like a list): {memory}
 

@@ -132,6 +132,41 @@ export default function Chat({ kid, classId, onClass, mock, t }) {
     } catch (e) { setRec(null); setError(e.name === 'NotAllowedError' ? 'Please allow the microphone 🎤' : e.message) }
   }
 
+  // Pronunciation: the child says the school word; the same speech recogniser + matcher as practice judges it.
+  async function sayWord() {
+    if (rec) { rec.stop(); return }
+    setError('')
+    try {
+      stopSpeaking()
+      let body
+      if (browserVoice) {
+        const r = startListening({ lang: tts }); setRec(r)
+        const text = await r.done; setRec(null)
+        if (!text) { setError("सुनाई नहीं दिया। फिर से बोलो 🎤"); return }
+        body = { text }
+      } else {
+        const r = await startRecording({}); setRec(r)
+        const audio = await r.done; setRec(null)
+        body = { audio_b64: audio }
+      }
+      setBusy(true)
+      const r = await api.turn({ child_id: kid.id, class_id: classId || null, item_id: item.id, stage: 'ask', tries: 0, ...body })
+      setChat((c) => [...c, { who: 'child', text: r.heard || '…' }, { who: 'chintu', text: r.say }])
+      say(r.spoken || r.say)
+      if (r.match?.kind === 'textbook') { setParty((p) => p + 1); setMood('wow'); setTimeout(() => setMood('happy'), 1800) }
+    } catch (e) { setRec(null); setError(e.name === 'NotAllowedError' ? 'Please allow the microphone 🎤' : e.message) } finally { setBusy(false) }
+  }
+
+  const jump = async (i) => {
+    setError(''); setChat([]); setBusy(true)
+    try { await openTopic(i) } catch (e) { setError(e.message) } finally { setBusy(false) }
+  }
+  const revise = () => {
+    const olds = data.items.map((x, i) => [x, i]).filter(([x, i]) => x.status === 'mastered' && i !== idx)
+    if (olds.length) jump(olds[Math.floor(Math.random() * olds.length)][1])
+  }
+  const hasOld = data?.items.some((x, i) => x.status === 'mastered' && i !== idx)
+
   const nextTopic = async () => {
     setError(''); setChat([]); setBusy(true)
     try { await openTopic((idx + 1) % data.items.length) } catch (e) { setError(e.message) } finally { setBusy(false) }
@@ -192,7 +227,9 @@ export default function Chat({ kid, classId, onClass, mock, t }) {
 
       {done ? (
         <div className="done-row">
+          {!blocked && <button className={`btn ${rec ? 'btn-green' : 'btn-ghost'}`} disabled={busy && !rec} onClick={sayWord}>{rec ? '⏹ Done' : `🎤 Say “${item?.textbook}”`}</button>}
           {!blocked && <button className="btn btn-primary big" disabled={busy} onClick={nextTopic}>{t('newTopic')}</button>}
+          {!blocked && hasOld && <button className="btn btn-ghost" disabled={busy} onClick={revise}>🔁 Revise an old word</button>}
         </div>
       ) : (
         <div className="controls">

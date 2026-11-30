@@ -155,7 +155,7 @@ async def turn(t: TurnIn, background: BackgroundTasks):
         history = mem_ctx.get("recent", []) + [f"child: {heard}"]
         known = [w for ws in v["dialects"].values() for w in ws if w != v["textbook"]][:4]
         try:
-            r = await asyncio.wait_for(chat.converse(lang, cls, child["name"], v, memory.render(mem_ctx), history, t.step, known, item.get("note", "")), 20)
+            r = await asyncio.wait_for(chat.converse(lang, cls, child["name"], v, memory.render(mem_ctx), history, t.step, known, item.get("note", "") + (" This is a school concept: explain it in tiny steps with an everyday example a 7-year-old knows." if item.get("kind") == "concept" else "")), 20)
         except asyncio.TimeoutError:
             r = None
         if r:

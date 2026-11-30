@@ -123,3 +123,13 @@ def test_homework_validation_and_ownership(client, world):  # noqa: F811
     assert client.post(f"/api/homework/submissions/{sid_fake}/review", json={"teacher_id": world["tid"], "stars": 5}).status_code == 404
     assert client.post(f"/api/homework/submissions/1/review", json={"teacher_id": world["tid"], "stars": 9}).status_code == 422
     assert hid
+
+
+def test_homework_words_come_first_and_status_is_reported(client, world):  # noqa: F811
+    from app import core, memory
+    items = core.items_for(None, world["cid"], world["kid"])
+    ordered, status = memory.priority_order(world["kid"], items)
+    assert [status[i["id"]] for i in ordered] == sorted((status[i["id"]] for i in ordered), key=["homework", "stumbled", "new", "mastered"].index)
+    assert set(status.values()) <= {"homework", "stumbled", "new", "mastered"}
+    r = client.get(f"/api/items?child_id={world['kid']}&class_id={world['cid']}").json()
+    assert all("status" in i for i in r["items"])
